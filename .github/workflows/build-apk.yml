@@ -32,3 +32,13 @@ jobs:
           name: Z30-viewfinder-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 90
+
+      - name: Publish APK as Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0-$(date +%Y%m%d%H%M%S)"
+          gh release create "$TAG" app/build/outputs/apk/debug/*.apk \
+            --title "Z30 Viewfinder APK $TAG" \
+            --notes "Automated build from commit $GITHUB_SHA. 下载 .apk 文件安装即可。" \
+            --target "$GITHUB_SHA"
