@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Z30 构图取景器 PRO</title>
+<meta name="theme-color" content="#f6a821">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Z30取景器">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" href="./manifest.json">
+
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#151a21; --panel2:#1b222b; --line:#273040;
+    --ink:#e9eef5; --muted:#93a0b4;
+    --accent:#f6a821; --accent-soft:rgba(246,168,33,.14);
+    --ok:#3ecf8e; --ok-soft:rgba(62,207,142,.13);
+    --danger:#ff6b6b; --danger-soft:rgba(255,107,107,.13);
+    --stage:#05070a; --fov:#ffd24d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 92px}
+  sup{font-size:10px;color:var(--accent);font-weight:700;vertical-align:super}
+
+  /* ---------- 头部 ---------- */
+  .app-header{padding:6px 0 12px}
+  .app-header h1{font-size:20px;margin:0;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+  .badge-pro{font-size:10px;font-weight:800;color:var(--bg);background:var(--accent);
+    border-radius:5px;padding:1px 6px;letter-spacing:1px}
+  .app-header p{margin:4px 0 0;color:var(--muted);font-size:12px}
+
+  /* ---------- Tab ---------- */
+  .tab{display:none}
+  .tab.active{display:block;animation:fadeIn .22s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(13,17,23,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .tabbar button{background:none;border:0;color:var(--muted);font:inherit;font-size:11px;
+    display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;cursor:pointer}
+  .tabbar button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button.on{color:var(--accent)}
+  .tabbar button.on svg{stroke:var(--accent)}
+
+  /* ---------- 取景器 ---------- */
+  .stage{position:relative;width:100%;background:var(--stage);border-radius:14px;
+    overflow:hidden;aspect-ratio:3/2;box-shadow:0 8px 28px rgba(0,0,0,.5);
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .stage.ratio-3-2{aspect-ratio:3/2}
+  .stage.ratio-23{aspect-ratio:2/3}
+  .stage.ratio-1{aspect-ratio:1/1}
+  .stage.ratio-169{aspect-ratio:16/9}
+  .stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .stage img{display:none}
+  .stage.has-photo video{display:none}
+  .stage.has-photo img{display:block}
+  .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#7d8ba0;font-size:14px;text-align:center;padding:24px;line-height:1.9;pointer-events:none;gap:6px}
+  .stage.has-media .empty{display:none}
+  #guides,#spiralSvg,#cropSvg,#fovSvg,#edgeSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #guides{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9));transition:opacity .15s}
+  #guides line,#guides circle,#guides rect{vector-effect:non-scaling-stroke}
+  #spiralSvg path{vector-effect:non-scaling-stroke}
+  #cropSvg rect{vector-effect:non-scaling-stroke}
+  #edgeSvg{display:none}
+  .stage.edge-on #edgeSvg{display:block}
+  #edgeSvg rect,#edgeSvg path{vector-effect:non-scaling-stroke}
+  #fovSvg{display:none}
+  .stage.fov-on #fovSvg{display:block}
+  #fovSvg rect{vector-effect:non-scaling-stroke}
+  #fovLabel,#tapHint{position:absolute;left:50%;transform:translateX(-50%);display:none;
+    font-size:11px;background:rgba(0,0,0,.55);padding:2px 9px;border-radius:6px;
+    pointer-events:none;white-space:nowrap}
+  #fovLabel{bottom:34px;color:var(--fov)}
+  #fovLabel.on{display:block}
+  #tapHint{top:12px;color:#e8edf3}
+  .stage-label{position:absolute;left:10px;bottom:8px;color:#e8edf3;font-size:11px;
+    background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px;letter-spacing:.2px;pointer-events:none}
+  .level{position:absolute;right:10px;bottom:10px;width:52px;height:52px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.75);background:rgba(0,0,0,.32);display:none;pointer-events:none}
+  .level.on{display:block}
+  .level::before,.level::after{content:"";position:absolute;background:rgba(255,255,255,.4)}
+  .level::before{left:50%;top:4px;bottom:4px;width:1px}
+  .level::after{top:50%;left:4px;right:4px;height:1px}
+  .level .dot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;
+    border-radius:50%;background:#ffcf5c;border:1px solid #000;transition:transform .08s linear}
+  #levelDeg{position:absolute;right:12px;bottom:66px;display:none;color:#ffcf5c;font-size:12px;
+    font-weight:700;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;pointer-events:none}
+  #levelDeg.on{display:block}
+
+  /* ---------- 按钮与控件 ---------- */
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+  button,.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel2);
+    color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer;line-height:1.3;
+    transition:border-color .15s,background .15s}
+  button:hover,.btn:hover{border-color:#3d4a5e}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#151a21;font-weight:700}
+  button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .mini-btn{font-size:12px;padding:5px 10px}
+  .note{font-size:12px;color:#d9b06a;background:rgba(246,168,33,.1);border:1px solid rgba(246,168,33,.25);
+    border-radius:9px;padding:9px 11px;margin:8px 0 0;display:none}
+  .note.show{display:block}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin-top:12px}
+  .panel h2{font-size:15px;margin:0 0 4px}
+  .panel .sub{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;
+    font-size:13px;cursor:pointer;color:var(--muted);transition:all .15s}
+  .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+  .chip.small{padding:4px 10px;font-size:12px}
+  .slider{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+  .slider input{flex:1;accent-color:var(--accent)}
+  .swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+  .swatch.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+
+  /* ---------- 焦距条 ---------- */
+  .focal-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .focal{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);border-radius:9px;
+    padding:6px 9px;font-size:12px;cursor:pointer;text-align:center;color:var(--ink)}
+  .focal b{display:block;font-size:14px}
+  .focal span{color:var(--muted)}
+  .focal.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .focal.on span{color:var(--accent)}
+  #focalOut{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+  #topicTips{margin:10px 0 0;padding-left:20px;font-size:13px;color:#c9d2de}
+  #topicTips li{margin:5px 0}
+  #topicLink{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:9px;
+    padding:8px 10px;margin:10px 0 0;display:none}
+  #topicLink.show{display:block}
+
+  /* ---------- 检查清单 ---------- */
+  #checklist{list-style:none;margin:0;padding:0}
+  #checklist li{border-bottom:1px solid var(--line)}
+  #checklist li:last-child{border-bottom:0}
+  #checklist label{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;cursor:pointer;font-size:13px}
+  #checklist input[type=checkbox]{width:18px;height:18px;flex:0 0 auto;margin-top:2px;accent-color:var(--ok)}
+  #checklist li.done label{color:#5d6a7d;text-decoration:line-through}
+
+  /* ---------- 构图决策助手 ---------- */
+  #dqSteps .dq-q{font-size:14px;font-weight:600;margin:10px 0 8px}
+  #dqResult{background:var(--accent-soft);border:1px solid rgba(246,168,33,.35);border-radius:12px;
+    padding:12px;margin-top:10px;font-size:13px;line-height:1.8;display:none}
+  #dqResult.show{display:block}
+  #dqResult b{color:var(--accent);font-size:14px}
+
+  /* ---------- 微课 ---------- */
+  .lesson{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden}
+  .lesson summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;list-style:none}
+  .lesson summary::-webkit-details-marker{display:none}
+  .lesson summary .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .lesson summary .done-mark{margin-left:auto;color:var(--ok);font-size:12px;display:none}
+  .lesson.done summary .done-mark{display:inline}
+  .lesson .lesson-body{padding:0 14px 14px;font-size:13px;color:#c9d2de}
+  .lesson .lesson-body ul{margin:8px 0;padding-left:18px}
+  .lesson .lesson-body li{margin:6px 0}
+
+  /* ---------- 曝光模拟器 ---------- */
+  .sim-scene{width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+  .sim-scene svg{display:block;width:100%;height:100%}
+  .sim-controls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .sim-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sim-row .sim-name{flex:0 0 58px;font-size:12px;color:var(--muted)}
+  .sim-row .sim-name b{color:var(--ink);display:block;font-size:13px}
+  .ev-meter{position:relative;height:26px;background:linear-gradient(90deg,var(--danger-soft),var(--panel2) 40%,var(--ok-soft) 50%,var(--panel2) 60%,var(--danger-soft));
+    border:1px solid var(--line);border-radius:8px;margin-top:12px;overflow:hidden}
+  .ev-meter .ticks{position:absolute;inset:0;display:flex}
+  .ev-meter .ticks span{flex:1;border-left:1px solid var(--line);font-size:9px;color:var(--muted);padding:1px 0 0 3px}
+  .ev-meter .needle{position:absolute;top:0;bottom:0;width:3px;background:var(--accent);left:50%;transition:left .25s;box-shadow:0 0 6px var(--accent)}
+  #evVerdict{font-size:13px;margin:10px 0 0;font-weight:600}
+  #evVerdict.ok{color:var(--ok)} #evVerdict.over{color:var(--danger)} #evVerdict.under{color:#6aa6ff}
+  #simChallenge{background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px;line-height:1.7}
+  #simChallenge .st-ok{color:var(--ok);font-weight:700}
+
+  /* ---------- 景深计算器 ---------- */
+  #dofScale{width:100%;height:74px;display:block}
+  #dofOut{font-size:13px;line-height:1.8;color:#c9d2de;margin-top:8px}
+  #dofOut b{color:var(--accent)}
+
+  /* ---------- 光线时刻 ---------- */
+  #sunTimeline{width:100%;height:44px;display:block;margin-top:10px}
+  .sun-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .sun-badge{font-size:12px;border-radius:9px;padding:7px 11px;border:1px solid var(--line);background:var(--panel2);line-height:1.5}
+  .sun-badge b{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .sun-badge.now{border-color:var(--accent);background:var(--accent-soft)}
+  .sun-badge.now b{color:var(--accent)}
+
+  /* ---------- 拍摄灵感库 ---------- */
+  .idea{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
+  .idea:last-child{border-bottom:0}
+  .idea input{width:18px;height:18px;flex:0 0 auto;margin-top:2px;accent-color:var(--ok)}
+  .idea.done span{color:#5d6a7d;text-decoration:line-through}
+
+  /* ---------- 练习卡 / 日志 ---------- */
+  #practiceCard{background:var(--ok-soft);border:1px solid rgba(62,207,142,.3);border-radius:12px;
+    padding:14px;margin-top:10px;font-size:14px;line-height:1.8;color:#bfe9d4}
+  #practiceCard b{display:block;font-size:12px;color:var(--ok);margin-bottom:4px;letter-spacing:1px}
+  .practice-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .journal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .jstat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .jstat b{display:block;font-size:22px;color:var(--accent);line-height:1.2}
+  .jstat span{font-size:11px;color:var(--muted)}
+  #journalList{list-style:none;margin:10px 0 0;padding:0;font-size:12px;color:var(--muted)}
+  #journalList li{padding:6px 2px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
+  #journalList li:last-child{border-bottom:0}
+  .jbadges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .jbadge{font-size:11px;border-radius:999px;padding:4px 10px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  .jbadge.got{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+
+  /* ---------- 表格 / 其他 ---------- */
+  .kv{width:100%;border-collapse:collapse;font-size:13px}
+  .kv th,.kv td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .kv th{color:var(--muted);font-weight:600;white-space:nowrap;width:6.2em}
+  .kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+  details.sources summary{cursor:pointer;font-weight:600;font-size:14px}
+  details.sources ol{margin:10px 0 0;padding-left:20px;font-size:12px;color:var(--muted);word-break:break-all}
+  details.sources li{margin:8px 0}
+  footer{font-size:11px;color:#5d6a7d;text-align:center;margin-top:18px;line-height:1.7;padding-bottom:8px}
+  body.minimal .app-header, body.minimal .panel, body.minimal details.sources,
+  body.minimal footer, body.minimal .tabbar, body.minimal .slider{display:none}
+  body.minimal .wrap{padding-bottom:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-header">
+    <h1>Z30 构图取景器 <span class="badge-pro">PRO</span></h1>
+    <p>取景 · 学习 · 工具 · 玩练 —— 单文件离线，适配尼康 Z30（DX 画幅 / 16-50mm 套机头）</p>
+  </header>
+
+  <main>
+  <!-- ================= TAB 1 取景 ================= -->
+  <section id="tab-cam" class="tab active">
+    <div id="stage" class="stage ratio-3-2">
+      <video id="cam" autoplay playsinline muted></video>
+      <img id="photo" alt="已选择的参考照片">
+      <div id="empty" class="empty">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7d8ba0" stroke-width="1.6" stroke-linecap="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.6"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+        </svg>
+        <span>开启摄像头，或选择一张照片<br>叠加构图参考线 · 点击画面可隐藏参考线</span>
+      </div>
+      <svg id="guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg id="spiralSvg" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg id="cropSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg id="fovSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <svg id="edgeSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="1.2" y="1.2" width="97.6" height="97.6" fill="none" stroke="#ff5a5a"
+          stroke-width="1.6" stroke-opacity=".85" vector-effect="non-scaling-stroke"/>
+        <g stroke="#ff5a5a" stroke-width="2.4" stroke-opacity=".95" vector-effect="non-scaling-stroke">
+          <path d="M1.2 8 V1.2 H8" fill="none"/><path d="M92 1.2 H98.8 V8" fill="none"/>
+          <path d="M98.8 92 V98.8 H92" fill="none"/><path d="M8 98.8 H1.2 V92" fill="none"/>
+        </g>
+      </svg>
+      <div id="tapHint">参考线已隐藏 · 点击画面恢复</div>
+      <div id="fovLabel"></div>
+      <div id="level" class="level"><span class="dot" id="levelDot"></span></div>
+      <div id="levelDeg">0.0°</div>
+      <div class="stage-label" id="stageLabel">3:2 · DX 5568×3712</div>
+    </div>
+
+    <div class="actions">
+      <button id="btnCam" class="primary">开启摄像头</button>
+      <label class="btn" for="fileInput">选择照片</label>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+      <button id="btnFull">全屏</button>
+    </div>
+    <div class="actions">
+      <button id="btnEdge">边缘检查</button>
+      <button id="btnShot">保存练习快照</button>
+      <button id="btnLevel">手机水平仪</button>
+      <button id="btnMinimal">极简模式</button>
+    </div>
+    <p id="cameraNote" class="note"></p>
+
+    <section class="panel">
+      <h2>画幅比例 <sup>[1]</sup></h2>
+      <div class="chips" id="ratioChips"></div>
+    </section>
+
+    <section class="panel">
+      <h2>构图参考线</h2>
+      <p class="sub">选题材会自动推荐组合；点击画面可临时隐藏参考线看清真实效果。参考线颜色会同步到「保存练习快照」。</p>
+      <div class="chips" id="guideChips"></div>
+      <div class="slider">参考线浓度 <input id="opacity" type="range" min="20" max="100" value="70"></div>
+      <div class="slider" style="gap:12px">
+        <span>参考线颜色</span>
+        <button class="swatch on" data-color="#ffffff" style="background:#ffffff" title="白色"></button>
+        <button class="swatch" data-color="#f6a821" style="background:#f6a821" title="琥珀"></button>
+        <button class="swatch" data-color="#4fd1c5" style="background:#4fd1c5" title="青色"></button>
+      </div>
+      <div class="slider">社媒裁切预览
+        <div class="chips" id="cropChips" style="flex:1"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>题材构图速查 <sup>[4]</sup></h2>
+      <div class="chips" id="topicChips"></div>
+      <div id="topicLink"></div>
+      <ul id="topicTips"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>16-50mm 镜头焦距速查 <sup>[2]</sup></h2>
+      <p class="sub">点击焦距档位，画面出现黄色虚线框，示意该焦距大致框住手机画面中的哪一块（按等效视角比例估算）。</p>
+      <div class="focal-strip" id="focalStrip"></div>
+      <p id="focalOut">点击焦距档位（镜头实际焦距），按 1.5× 换算为 35mm 等效视角。再点一次取消。</p>
+    </section>
+
+    <section class="panel">
+      <h2>拍前检查清单</h2>
+      <p class="sub">按下快门前 10 秒过一遍，勾选结果自动记住。练熟之后只需一两秒。</p>
+      <ul id="checklist"></ul>
+      <div class="slider"><button id="btnCheckReset" class="mini-btn">清空勾选</button></div>
+    </section>
+  </section>
+
+  <!-- ================= TAB 2 学习 ================= -->
+  <section id="tab-learn" class="tab">
+    <section class="panel">
+      <h2>构图决策助手</h2>
+      <p class="sub">不知道该用什么构图？按两步回答，给你推荐构图法和使用要点，还能一键把参考线应用到取景器。</p>
+      <div id="dqSteps"></div>
+      <div id="dqResult"></div>
+    </section>
+
+    <section class="panel">
+      <h2>新手五节课</h2>
+      <p class="sub">每节课 3 分钟读完 + 1 个随手练习。完成一节点「完成打卡」，进度和练习记录会出现在「玩练」Tab 的拍摄日志里。</p>
+      <div id="lessonList"></div>
+    </section>
+  </section>
+
+  <!-- ================= TAB 3 工具 ================= -->
+  <section id="tab-tools" class="tab">
+    <section class="panel">
+      <h2>曝光三角互动模拟</h2>
+      <p class="sub">拖动三组档位，看画面亮度、背景虚化、飞鸟拖影、噪点如何变化。目标：让指针停中间（正确曝光）。</p>
+      <div class="sim-scene" id="simScene"></div>
+      <div class="sim-controls">
+        <div class="sim-row"><span class="sim-name"><b>光圈</b>景深/虚化</span><div class="chips" id="simApChips"></div></div>
+        <div class="sim-row"><span class="sim-name"><b>快门</b>凝固/拖影</span><div class="chips" id="simShChips"></div></div>
+        <div class="sim-row"><span class="sim-name"><b>ISO</b>感光度</span><div class="chips" id="simIsoChips"></div></div>
+      </div>
+      <div class="ev-meter"><div class="ticks"><span>-3</span><span>-2</span><span>-1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div><div class="needle" id="evNeedle"></div></div>
+      <p id="evVerdict">调整三要素，让指针回到中间</p>
+      <div id="simChallenge"></div>
+    </section>
+
+    <section class="panel">
+      <h2>景深计算器 <sup>[1][4]</sup></h2>
+      <p class="sub">按 Z30 的 DX 传感器（23.5×15.7mm）计算。先想虚化效果 → 选焦距和光圈 → 看清楚到底多大的范围是清晰的。</p>
+      <div class="slider">焦距 <div class="chips" id="dofFL" style="flex:1"></div></div>
+      <div class="slider">光圈 <div class="chips" id="dofAP" style="flex:1"></div></div>
+      <div class="slider">对焦距离 <input id="dofDist" type="range" min="0.3" max="10" step="0.1" value="2"><b id="dofDistOut" style="color:var(--ink);min-width:3.4em;text-align:right">2.0m</b></div>
+      <svg id="dofScale" viewBox="0 0 640 74" preserveAspectRatio="none"></svg>
+      <p id="dofOut"></p>
+    </section>
+
+    <section class="panel">
+      <h2>光线时刻 · 黄金时刻计算</h2>
+      <p class="sub">日出后与日落前的 1 小时左右是「黄金时刻」，光线柔和金黄，最适合拍风光人像；日落后 20-30 分钟是「蓝调时刻」，适合城市夜景。全程离线计算，不联网。</p>
+      <div class="actions" style="margin:0 0 6px">
+        <button id="btnGeo" class="primary mini-btn">定位我的位置</button>
+        <span style="font-size:12px;color:var(--muted);align-self:center" id="sunLoc">当前：北京（默认）· 今天</span>
+      </div>
+      <svg id="sunTimeline" viewBox="0 0 640 44" preserveAspectRatio="none"></svg>
+      <div class="sun-badges" id="sunBadges"></div>
+    </section>
+
+    <section class="panel">
+      <h2>手持安全快门速查 <sup>[4]</sup></h2>
+      <p class="sub">经验法则：快门不慢于 1/(1.5×焦距) 秒。低于建议值就找支撑、拉高 ISO，或开 VR 防抖。</p>
+      <table class="kv">
+        <tr><th>16mm 端</th><td>≥ 1/25s → 建议用 1/30s，日常手持没问题</td></tr>
+        <tr><th>24mm 端</th><td>≥ 1/36s → 建议用 1/60s</td></tr>
+        <tr><th>35mm 端</th><td>≥ 1/53s → 建议用 1/60s</td></tr>
+        <tr><th>50mm 端</th><td>≥ 1/75s → 建议用 1/100s</td></tr>
+        <tr><th>拍宠物/孩子</th><td>不管焦距，直接从 1/250s 起步</td></tr>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>新手参数速查（Z30 顶部模式拨盘）<sup>[5]</sup></h2>
+      <table class="kv">
+        <tr><th>AUTO</th><td>全自动，即取即拍。新手第一周建议就用它，先专注构图。</td></tr>
+        <tr><th>P 程序自动</th><td>相机自动定光圈和快门，日常记录的万能档。</td></tr>
+        <tr><th>A 光圈优先</th><td>你定光圈、相机配快门。<b>想虚化背景就用它</b>：调到最小 f 值（套机头广角端 f/3.5）[4]。</td></tr>
+        <tr><th>S 快门优先</th><td>你定快门、相机配光圈。拍宠物、孩子、运动：1/250s 起步[4]。</td></tr>
+        <tr><th>M 手动</th><td>光圈快门全手动，适合夜景等进阶场景，后期再学。</td></tr>
+        <tr><th>U1 / U2</th><td>自定义档：可把常用参数存进去一键切换[5]。</td></tr>
+      </table>
+      <p style="font-size:13px;margin:12px 0 0;color:#c9d2de;line-height:1.9">
+        <b>几个新手最常用的机内操作</b><br>
+        · 曝光补偿按钮（±）：口诀「白加黑减」——雪景白墙 +0.7~1EV，深色主体 -0.3~-1EV，拍完记得归零[4]<br>
+        · Fn1 键默认白平衡，Fn2 键默认对焦模式/对焦区域切换，都可在自定义设定里改[5]<br>
+        · 屏幕上的 i 键调出 i 菜单，快速改常用参数[5]<br>
+        · ISO 优先 AUTO；夜景手动拉高 ISO 保快门，Z30 支持 ISO 100-51200[1]
+      </p>
+    </section>
+  </section>
+
+  <!-- ================= TAB 4 玩练 ================= -->
+  <section id="tab-play" class="tab">
+    <section class="panel">
+      <h2>拍摄灵感库</h2>
+      <p class="sub">不知道拍什么？按分类挑一个场景出门拍，拍过的打勾记进度。36 个场景够拍很久，全部打勾你就是老手了。</p>
+      <div class="chips" id="ideaCats"></div>
+      <div id="ideaList" style="margin-top:6px"></div>
+      <p id="ideaProgress" style="font-size:12px;color:var(--muted);margin:10px 0 0"></p>
+    </section>
+
+    <section class="panel">
+      <h2>构图练习卡 <sup>[4]</sup></h2>
+      <p class="sub">不知道拍什么时抽一张，按卡片要求完成 1 张照片，然后打卡记录，攒成你的练习足迹。</p>
+      <div id="practiceCard"><b>今日练习</b><span id="practiceText">点击「换一张」抽练习任务</span></div>
+      <div class="practice-row">
+        <button id="btnPractice" class="primary mini-btn">换一张</button>
+        <button id="btnPracticeDone" class="mini-btn">✓ 完成打卡</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>拍摄日志</h2>
+      <p class="sub">练习打卡、游戏通关都会记在这里。连续天数别断——构图是练出来的。</p>
+      <div class="journal-stats">
+        <div class="jstat"><b id="jTotal">0</b><span>累计打卡</span></div>
+        <div class="jstat"><b id="jStreak">0</b><span>连续天数</span></div>
+        <div class="jstat"><b id="jWeek">0</b><span>最近 7 天</span></div>
+      </div>
+      <div class="jbadges" id="jBadges"></div>
+      <ul id="journalList"></ul>
+    </section>
+  </section>
+  </main>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <button class="on" data-tab="tab-cam"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></svg>取景</button>
+      <button data-tab="tab-learn"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 0 4 23.5z" transform="translate(0,-1)"/><path d="M9 7h6M9 11h6"/></svg>学习</button>
+      <button data-tab="tab-tools"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h3M11 16h9"/><circle cx="16" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg>工具</button>
+      <button data-tab="tab-play"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><path d="M15.5 11h.01M17.5 13h.01"/></svg>玩练</button>
+    </div>
+  </nav>
+
+  <details class="panel sources">
+    <summary>资料来源与口径</summary>
+    <ol>
+      <li>[1] 尼康官方 Z 30 产品规格页（23.5×15.7mm CMOS、2088 万像素；DX 5568×3712、1:1 3712×3712、
+        16:9 5568×3128；ISO 100-51200；无取景器、可翻转触摸屏）：https://imaging.nikon.com/lineup/mirrorless/z_30</li>
+      <li>[2] 尼康中国 Z 30 产品页（等效系数 1.5 倍；Z DX 16-50mm f/3.5-6.3 VR 适合视频博客、自拍、
+        日常点滴与美食，可贴近拍特写）：https://www.nikon.com.cn/sc_CN/product/mirrorless/z-30</li>
+      <li>[3] 尼康 Z 30 中文参考指南「d7：取景网格显示」：https://onlinemanual.nikonimglib.com/z30/zh-cn/09-05-29.html</li>
+      <li>[4] 构图法则、题材建议、快门/光圈/曝光补偿经验值、景深计算（弥散圆 c=0.020mm 为 APS-C 常用值）
+        属于通用摄影惯例，用于练习与提示，不是 Z30 专属功能，也不是尼康官方规格。</li>
+      <li>[5] 尼康 Z 30 官方参考指南（模式拨盘 AUTO/P/S/A/M/U1/U2；Fn1 默认白平衡、Fn2 默认对焦模式与
+        对焦区域选择；i 菜单；自定义控制 f2/g2）：https://onlinemanual.nikonimglib.com/z30/zh-cn/</li>
+      <li>[6] 黄金时刻/蓝调时刻按太阳高度角估算（黄金 ≈ 太阳高度 +6°～-4°，蓝调 ≈ -4°～-8°），
+        使用简化天文公式，未含大气折射与海拔修正，误差约 ±5 分钟；时区取设备本地时区。</li>
+    </ol>
+    <p style="font-size:12px;color:var(--muted);margin:10px 0 0">
+      手机摄像头取景仅用于构图练习与思路参考，实际取景范围以 Z30 显示屏为准。
+      焦距示意框、曝光模拟、景深计算均为教学估算，不替代实拍测试。
+    </p>
+  </details>
+
+  <footer>Z30 构图取景器 PRO · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
+</div>
+<script>
+(function(){
+'use strict';
+
+var $ = function(id){ return document.getElementById(id); };
+var stage = $('stage'), cam = $('cam'), photo = $('photo'),
+    guides = $('guides'), spiralSvg = $('spiralSvg'), cropSvg = $('cropSvg'),
+    label = $('stageLabel'), note = $('cameraNote'),
+    levelBox = $('level'), levelDot = $('levelDot'), levelDeg = $('levelDeg'),
+    fovLabel = $('fovLabel'), tapHint = $('tapHint'), topicLink = $('topicLink');
+var stream = null, photoUrl = null, levelOn = false,
+    baseGamma = null, baseBeta = null, guidesHidden = false;
+
+/* ================= 本地记忆 ================= */
+var STORE_KEY = 'z30tool-v3';
+var saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch(e){ saved = {}; }
+function save(){
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      ratio: currentRatio.key, active: active, opacity: +$('opacity').value,
+      gcolor: gcolor, crop: currentCrop, topic: currentTopic, focal: currentFocal,
+      checklist: checkState, lessons: lessonsDone, ideas: ideasDone
+    }));
+  } catch(e){}
+}
+
+/* ================= Tab 切换 ================= */
+var tabBtns = document.querySelectorAll('.tabbar button');
+tabBtns.forEach(function(b){
+  b.addEventListener('click', function(){
+    tabBtns.forEach(function(x){ x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.tab').forEach(function(t){
+      t.classList.toggle('active', t.id === b.dataset.tab);
+    });
+    window.scrollTo(0,0);
+  });
+});
+function gotoTab(id){
+  tabBtns.forEach(function(x){ x.classList.toggle('on', x.dataset.tab === id); });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.classList.toggle('active', t.id === id);
+  });
+  window.scrollTo(0,0);
+}
+
+/* ================= 画幅比例 ================= */
+var ratios = [
+  { key:'3:2',  cls:'ratio-3-2', text:'3:2 · DX 5568×3712',       tip:'DX 原生（横）[1]' },
+  { key:'2:3',  cls:'ratio-23',  text:'2:3 · 竖构图（竖持相机）',   tip:'竖拍人像' },
+  { key:'1:1',  cls:'ratio-1',   text:'1:1 · 3712×3712',          tip:'方画幅 [1]' },
+  { key:'16:9', cls:'ratio-169', text:'16:9 · 5568×3128',         tip:'宽画幅/视频 [1]' }
+];
+var currentRatio = ratios.filter(function(r){ return r.key === saved.ratio; })[0] || ratios[0];
+
+function renderRatios(){
+  var box = $('ratioChips');
+  box.innerHTML = '';
+  ratios.forEach(function(r){
+    var b = document.createElement('button');
+    b.className = 'chip' + (r.key === currentRatio.key ? ' on' : '');
+    b.textContent = r.key + '  ' + r.tip;
+    b.addEventListener('click', function(){
+      currentRatio = r;
+      stage.classList.remove('ratio-3-2','ratio-23','ratio-1','ratio-169');
+      stage.classList.add(r.cls);
+      label.textContent = r.text;
+      renderRatios();
+      drawAllOverlays();
+      save();
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ================= 参考线 ================= */
+var allGuides = [
+  { key:'thirds',    name:'三分法 3×3' },
+  { key:'grid4',     name:'四宫格 4×4' },
+  { key:'golden',    name:'黄金分割' },
+  { key:'spiral',    name:'黄金螺旋' },
+  { key:'center',    name:'中心构图' },
+  { key:'diagonal',  name:'对角线' },
+  { key:'vanish',    name:'汇聚线 · 消失点' },
+  { key:'frame',     name:'框中框' },
+  { key:'portrait',  name:'上三分 · 眼睛位' },
+  { key:'landscape', name:'下三分 · 地平线' }
+];
+var active = saved.active || { thirds:true, portrait:true };
+allGuides.forEach(function(g){ if(!(g.key in active)) active[g.key] = false; });
+var gcolor = saved.gcolor || '#ffffff';
+
+function renderGuideChips(){
+  var box = $('guideChips');
+  box.innerHTML = '';
+  allGuides.forEach(function(g){
+    var b = document.createElement('button');
+    b.className = 'chip' + (active[g.key] ? ' on' : '');
+    b.textContent = g.name;
+    b.addEventListener('click', function(){
+      active[g.key] = !active[g.key];
+      b.classList.toggle('on', active[g.key]);
+      drawAllOverlays();
+      save();
+    });
+    box.appendChild(b);
+  });
+}
+
+document.querySelectorAll('.swatch').forEach(function(s){
+  s.classList.toggle('on', s.dataset.color === gcolor);
+  s.addEventListener('click', function(){
+    gcolor = s.dataset.color;
+    document.querySelectorAll('.swatch').forEach(function(x){
+      x.classList.toggle('on', x === s);
+    });
+    drawAllOverlays();
+    save();
+  });
+});
+
+function line(x1,y1,x2,y2,extra,wd){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '
+    + 'stroke="'+gcolor+'" stroke-width="'+(wd||1.4)+'" stroke-opacity="'+(extra===undefined?1:extra)+'" />';
+}
+function circle(cx,cy,r,extra){
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+gcolor
+    +'" stroke-width="1.6" stroke-opacity="'+(extra===undefined?1:extra)+'" />';
+}
+
+/* 黄金螺旋：按当前画幅实际比例生成，弧线不变形、切线连续 */
+function buildSpiralPath(w, h, depth){
+  var portrait = h > w;
+  var W = portrait ? h : w, H = portrait ? w : h;
+  var phi = 0.6180339887;
+  var gw, gh;
+  if(W / H > 1.618034){ gh = H; gw = H * 1.618034; } else { gw = W; gh = W / 1.618034; }
+  var ox = (W - gw) / 2, oy = (H - gh) / 2;
+  var s1 = gh;
+  var C = {x:ox, y:oy};
+  var E = {x:ox, y:oy + s1};
+  var s = s1;
+  var rect = {x:ox + s1, y:oy, w:gw - s1, h:gh};
+  var sides = ['T','R','B','L'];
+  var arcs = [{E:E, C:C, s:s, exit:{x:ox + s1, y:oy}}];
+  E = {x:ox + s1, y:oy};
+  for(var i = 0; i < depth && Math.min(rect.w, rect.h) > 4; i++){
+    var side = sides[i % 4], sq, nxr;
+    if(side === 'T'){ sq = {x:rect.x, y:rect.y, s:rect.w}; nxr = {x:rect.x, y:rect.y+sq.s, w:rect.w, h:rect.h-sq.s}; }
+    else if(side === 'R'){ sq = {x:rect.x+rect.w-rect.h, y:rect.y, s:rect.h}; nxr = {x:rect.x, y:rect.y, w:rect.w-sq.s, h:rect.h}; }
+    else if(side === 'B'){ sq = {x:rect.x, y:rect.y+rect.h-rect.w, s:rect.w}; nxr = {x:rect.x, y:rect.y, w:rect.w, h:rect.h-sq.s}; }
+    else { sq = {x:rect.x, y:rect.y, s:rect.h}; nxr = {x:rect.x+sq.s, y:rect.y, w:rect.w-sq.s, h:rect.h}; }
+    if(Math.abs(sq.s - s * phi) > sq.s * 0.4) break;
+    var C2 = {x: E.x + (E.x - C.x) / s * sq.s, y: E.y + (E.y - C.y) / s * sq.s};
+    var rx = E.x - C2.x, ry = E.y - C2.y;
+    var exit2 = {x: C2.x + ry, y: C2.y - rx};
+    arcs.push({E:E, C:C2, s:sq.s, exit:exit2});
+    C = C2; E = exit2; s = sq.s;
+    rect = nxr;
+  }
+  function M(p){
+    if(!portrait) return {x: p.x, y: p.y};
+    return {x: p.y, y: W - p.x};
+  }
+  var d = '';
+  arcs.forEach(function(a, idx){
+    var e = M(a.E), ex = M(a.exit);
+    d += (idx === 0 ? 'M ' + e.x.toFixed(1) + ' ' + e.y.toFixed(1) + ' ' : '')
+       + 'A ' + a.s.toFixed(1) + ' ' + a.s.toFixed(1) + ' 0 0 0 '
+       + ex.x.toFixed(1) + ' ' + ex.y.toFixed(1) + ' ';
+  });
+  var o1 = M({x:ox, y:oy}), o2 = M({x:ox + gw, y:oy + gh});
+  return {d: d, box: {x: Math.min(o1.x,o2.x), y: Math.min(o1.y,o2.y),
+    w: Math.abs(o2.x-o1.x), h: Math.abs(o2.y-o1.y)}};
+}
+
+function drawSpiral(){
+  if(!active.spiral){ spiralSvg.innerHTML=''; spiralSvg.setAttribute('viewBox',''); spiralSvg.style.display='none'; return; }
+  var r = stage.getBoundingClientRect();
+  var W = 1000, H = Math.max(1, Math.round(1000 * r.height / r.width));
+  spiralSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  spiralSvg.setAttribute('preserveAspectRatio', 'none');
+  spiralSvg.style.display = 'block';
+  var sp = buildSpiralPath(W, H, 9);
+  spiralSvg.innerHTML =
+    '<rect x="'+sp.box.x.toFixed(1)+'" y="'+sp.box.y.toFixed(1)+'" width="'+sp.box.w.toFixed(1)+'" height="'+sp.box.h.toFixed(1)
+    +'" fill="none" stroke="'+gcolor+'" stroke-width="1" stroke-opacity=".35" vector-effect="non-scaling-stroke"/>'
+    + '<path d="'+sp.d+'" fill="none" stroke="'+gcolor+'" stroke-width="1.6" stroke-opacity=".9" '
+    + 'vector-effect="non-scaling-stroke" stroke-linecap="round"/>';
+}
+
+/* 社媒裁切预览框 */
+var crops = [
+  { key:'none', name:'关' },
+  { key:'1:1',  name:'1:1 方图' },
+  { key:'4:5',  name:'4:5 竖图' },
+  { key:'16:9', name:'16:9 宽图' }
+];
+var currentCrop = saved.crop || 'none';
+function renderCropChips(){
+  var box = $('cropChips');
+  box.innerHTML = '';
+  crops.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'chip small' + (c.key === currentCrop ? ' on' : '');
+    b.textContent = c.name;
+    b.addEventListener('click', function(){
+      currentCrop = c.key;
+      renderCropChips();
+      drawCrop();
+      save();
+    });
+    box.appendChild(b);
+  });
+}
+function drawCrop(){
+  if(currentCrop === 'none'){ cropSvg.innerHTML = ''; return; }
+  var rect = stage.getBoundingClientRect();
+  var W = rect.width, H = rect.height;
+  var r = currentCrop === '1:1' ? 1 : currentCrop === '4:5' ? 0.8 : 16/9;
+  var cw, ch;
+  if(W / H > r){ ch = H; cw = H * r; } else { cw = W; ch = W / r; }
+  var x = (W - cw) / 2 / W * 100, y = (H - ch) / 2 / H * 100;
+  var w = cw / W * 100, h = ch / H * 100;
+  cropSvg.innerHTML =
+    '<rect x="0" y="0" width="100" height="100" fill="rgba(0,0,0,.28)"/>'
+    + '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)
+    +'" fill="none" stroke="#f6a821" stroke-width="1.6" stroke-dasharray="5 3" vector-effect="non-scaling-stroke"/>';
+}
+
+function drawGuides(){
+  var s = '';
+  if(active.thirds){
+    s += line(33.333,0,33.333,100) + line(66.667,0,66.667,100)
+       + line(0,33.333,100,33.333) + line(0,66.667,100,66.667)
+       + circle(33.333,33.333,1.1,.85) + circle(66.667,33.333,1.1,.85)
+       + circle(33.333,66.667,1.1,.85) + circle(66.667,66.667,1.1,.85);
+  }
+  if(active.grid4){
+    s += line(25,0,25,100,.8) + line(50,0,50,100,.8) + line(75,0,75,100,.8)
+       + line(0,25,100,25,.8) + line(0,50,100,50,.8) + line(0,75,100,75,.8);
+  }
+  if(active.golden){
+    s += line(38.2,0,38.2,100,.9) + line(61.8,0,61.8,100,.9)
+       + line(0,38.2,100,38.2,.9) + line(0,61.8,100,61.8,.9);
+  }
+  if(active.center){
+    s += line(44,50,56,50) + line(50,44,50,56) + circle(50,50,2.2);
+  }
+  if(active.diagonal){
+    s += line(0,0,100,100,.85) + line(100,0,0,100,.85);
+  }
+  if(active.vanish){
+    s += line(0,0,50,50,.75) + line(100,0,50,50,.75)
+       + line(0,100,50,50,.75) + line(100,100,50,50,.75)
+       + circle(50,50,1.6);
+  }
+  if(active.frame){
+    s += '<rect x="7" y="7" width="86" height="86" fill="none" stroke="'+gcolor
+       +'" stroke-width="1.4" stroke-opacity=".7" stroke-dasharray="5 3" vector-effect="non-scaling-stroke"/>';
+  }
+  if(active.portrait){
+    s += line(0,33.333,100,33.333) + circle(33.333,33.333,1.8) + circle(66.667,33.333,1.8);
+  }
+  if(active.landscape){
+    s += line(0,66.667,100,66.667)
+       + circle(33.333,66.667,1.8) + circle(66.667,66.667,1.8);
+  }
+  guides.innerHTML = s;
+  applyGuideVisibility();
+  if(currentFocal) drawFov();
+}
+
+function applyGuideVisibility(){
+  guides.style.opacity = guidesHidden ? 0 : ($('opacity').value / 100);
+  spiralSvg.style.opacity = guidesHidden ? 0 : ($('opacity').value / 100);
+  tapHint.style.display = guidesHidden ? 'block' : 'none';
+}
+$('opacity').addEventListener('input', function(){ applyGuideVisibility(); save(); });
+
+stage.addEventListener('click', function(){
+  if(!stage.classList.contains('has-media')) return;
+  guidesHidden = !guidesHidden;
+  applyGuideVisibility();
+});
+
+function drawAllOverlays(){ drawGuides(); drawSpiral(); drawCrop(); drawFov(); }
+
+/* ================= 焦距取景示意 ================= */
+var focals = [
+  { f:16, zoom:'广角端', use:'官方称适合视频博客与自拍[2]；大场景注意画面边缘的透视拉伸[4]' },
+  { f:18, zoom:'广角端', use:'广角向标准过渡，适合交代环境的日常记录[4]' },
+  { f:24, zoom:'广角端', use:'接近传统 35mm 视角，适合街拍与旅行记录[4]' },
+  { f:28, zoom:'标准段', use:'标准视角，兼顾主体与环境，适合半身人像与美食[4]' },
+  { f:35, zoom:'标准段', use:'标准偏中长，主体占画面更大，背景更易简化[4]' },
+  { f:40, zoom:'中长端', use:'中长视角，背景更简洁，适合特写与静物[4]' },
+  { f:50, zoom:'长焦端', use:'官方称可贴近拍特写[2]；空间压缩明显，注意背景取舍[4]' }
+];
+var currentFocal = (typeof saved.focal === 'number') ? saved.focal : null;
+var focalStrip = $('focalStrip');
+
+function drawFov(){
+  var svg = $('fovSvg');
+  if(!currentFocal || guidesHidden){
+    svg.innerHTML = '';
+    stage.classList.remove('fov-on');
+    fovLabel.classList.remove('on');
+    return;
+  }
+  var feq = currentFocal * 1.5;
+  var size = Math.min(99.5, 2400 / feq);
+  var x = (100 - size) / 2, y = (100 - size) / 2;
+  svg.innerHTML = '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+size.toFixed(1)
+    +'" height="'+size.toFixed(1)+'" fill="none" stroke="#ffd24d" stroke-width="1.8" '
+    + 'stroke-dasharray="6 4" stroke-opacity=".95" vector-effect="non-scaling-stroke"/>';
+  fovLabel.textContent = currentFocal + 'mm（等效' + feq + 'mm）大约框住黄框范围 · 示意';
+  stage.classList.add('fov-on');
+  fovLabel.classList.add('on');
+}
+
+focals.forEach(function(item){
+  var f = item.f;
+  var b = document.createElement('button');
+  b.className = 'focal' + (currentFocal === f ? ' on' : '');
+  b.innerHTML = '<b>' + f + 'mm</b><span>≈' + (f*1.5) + 'mm</span>';
+  b.addEventListener('click', function(){
+    if(currentFocal === f){ currentFocal = null; b.classList.remove('on'); }
+    else {
+      currentFocal = f;
+      Array.prototype.forEach.call(focalStrip.children, function(c){ c.classList.remove('on'); });
+      b.classList.add('on');
+    }
+    $('focalOut').textContent = currentFocal === null
+      ? '已取消取景示意。'
+      : item.zoom + '：镜头实际焦距 ' + f + 'mm × 1.5 = 35mm 等效 ' + (f*1.5) + 'mm[2]。'
+        + item.use + '。手持安全快门 ≥1/' + Math.ceil(f*1.5) + 's[4]。';
+    drawFov();
+    save();
+  });
+  focalStrip.appendChild(b);
+});
+
+/* ================= 题材速查 ================= */
+var topics = [
+  { key:'portrait', name:'人像', rec:['thirds','portrait'], tips:[
+    '眼睛贴近上三分线，视线朝向的一侧留出更多空间[4]',
+    '主体落在左或右三分交点，比正中央更自然[4]',
+    '背景越干净，主体越突出；半身像避免关节正好切在画面边缘[4]',
+    'Z30 支持眼睛侦测自动对焦，可先对焦再调整构图[1][2]'
+  ]},
+  { key:'landscape', name:'风光 / 建筑', rec:['thirds','landscape'], tips:[
+    '地平线放在上或下三分线，天空与地面按 1:2 或 2:1 分配[4]',
+    '用道路、栏杆、河流作引导线，把视线引向主体[4]',
+    '建筑取景时用取景网格的竖线校准垂直边缘[3][4]',
+    '前景加入元素可增加纵深感[4]'
+  ]},
+  { key:'street', name:'街拍 / 日常', rec:['thirds','diagonal','frame'], tips:[
+    '先定背景再等人进入画面，主体与背景更容易分离[4]',
+    '利用门框、窗框作前景框，把视线引向主体（可用「框中框」参考线）[4]',
+    '在主体行进方向预留空间，画面更有动势[4]',
+    '16-50mm 官方文案称适合拍摄日常的点点滴滴[2]'
+  ]},
+  { key:'food', name:'美食 / 静物特写', rec:['thirds','center'], tips:[
+    '俯拍时让餐具与桌面纹理构成引导线[4]',
+    '主体放在三分交点，留白处用配菜或饮品平衡画面[4]',
+    '贴近拍摄时确认主体边缘完整、不被裁切（用「边缘检查」）[4]',
+    '官方文案提到 16-50mm 可拍「刚出炉的美味佳肴」并贴近拍特写[2]'
+  ]},
+  { key:'vlog', name:'自拍 / Vlog', rec:['center','thirds'], tips:[
+    '人物放在画面一侧，另一侧留文字或运动空间[4]',
+    '16:9 画幅便于视频平台使用，Z30 可输出 16:9 影像尺寸[1]',
+    'Z30 可翻转显示屏支持自拍取景[1][2]',
+    '16-50mm 官方文案称适合视频博客与自拍[2]'
+  ]},
+  { key:'pet', name:'宠物', rec:['thirds','portrait'], tips:[
+    '把眼睛放在上三分线附近，视线方向留白[4]',
+    '降低机位与宠物视线齐平，背景更干净[4]',
+    '用声音或玩具引导视线，再快速构图[4]',
+    '运动瞬间快门不够会糊：Z30 拨到 S 档从 1/250s 起步[4][5]',
+    '官方产品简介提到可捕捉宠物的戏剧化画面[2]'
+  ]},
+  { key:'lowlight', name:'夜景 / 室内', rec:['thirds','vanish'], tips:[
+    '把灯光、窗光作为引导线或明暗分割的依据[4]',
+    '利用大面积暗部做留白，让亮部主体更突出[4]',
+    'Z30 常用感光度 ISO 100-51200，官方称室内与夜间也可拍摄[1][2]',
+    '低光下先完成构图再按快门，减少重新取景[4]'
+  ]}
+];
+var currentTopic = saved.topic || 'portrait';
+
+function renderTopic(key, applyRec){
+  var t = topics.filter(function(x){ return x.key === key; })[0];
+  currentTopic = key;
+  var ul = $('topicTips');
+  ul.innerHTML = '';
+  t.tips.forEach(function(x){
+    var li = document.createElement('li'); li.textContent = x; ul.appendChild(li);
+  });
+  Array.prototype.forEach.call($('topicChips').children, function(c){
+    c.classList.toggle('on', c.dataset.key === key);
+  });
+  if(applyRec){
+    allGuides.forEach(function(g){ active[g.key] = t.rec.indexOf(g.key) >= 0; });
+    renderGuideChips();
+    drawAllOverlays();
+    var names = t.rec.map(function(k){
+      return allGuides.filter(function(g){ return g.key === k; })[0].name;
+    }).join(' + ');
+    topicLink.textContent = '已按「' + t.name + '」自动勾选参考线：' + names + '。可再手动增减。';
+    topicLink.classList.add('show');
+  } else {
+    topicLink.classList.remove('show');
+  }
+  save();
+}
+topics.forEach(function(t){
+  var b = document.createElement('button');
+  b.className = 'chip'; b.dataset.key = t.key; b.textContent = t.name;
+  b.addEventListener('click', function(){ renderTopic(t.key, true); });
+  $('topicChips').appendChild(b);
+});
+
+/* ================= 检查清单 ================= */
+var checkItems = [
+  { id:'subject',  t:'明确主体：这张照片的「主角」是谁/什么？一眼能看出来吗' },
+  { id:'position', t:'主体落在三分交点或中心？视线、运动方向前方留白了吗' },
+  { id:'edge',     t:'边缘检查：有没有重要元素被切掉（开着「边缘检查」看一圈）' },
+  { id:'bg',       t:'背景够干净吗？有没有电线、垃圾桶、路人抢镜' },
+  { id:'horizon',  t:'地平线 / 竖线平了吗（用水平仪或画面里的竖参考线）' },
+  { id:'exposure', t:'曝光补偿归零了吗（上一张如果调过 ±）' },
+  { id:'lead',     t:'引导线 / 前景 / 框中框，有没有一个能用的' }
+];
+var checkState = saved.checklist || {};
+function renderChecklist(){
+  var ul = $('checklist');
+  ul.innerHTML = '';
+  checkItems.forEach(function(it){
+    var li = document.createElement('li');
+    if(checkState[it.id]) li.className = 'done';
+    var lb = document.createElement('label');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = !!checkState[it.id];
+    cb.addEventListener('change', function(){
+      checkState[it.id] = cb.checked;
+      li.className = cb.checked ? 'done' : '';
+      save();
+    });
+    var span = document.createElement('span');
+    span.textContent = it.t;
+    lb.appendChild(cb); lb.appendChild(span);
+    li.appendChild(lb);
+    ul.appendChild(li);
+  });
+}
+$('btnCheckReset').addEventListener('click', function(){
+  checkState = {};
+  renderChecklist(); save();
+});
+
+/* ================= 摄像头 / 照片 ================= */
+function setNote(msg){
+  note.textContent = msg || '';
+  note.classList.toggle('show', !!msg);
+}
+function stopCamera(){
+  if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+}
+function startCamera(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setNote('当前环境不支持浏览器摄像头。可改用「选择照片」叠加参考线。');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video:{ facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080} },
+    audio:false
+  }).then(function(s){
+    stopCamera();
+    stream = s;
+    cam.srcObject = s;
+    if(photoUrl){ URL.revokeObjectURL(photoUrl); photoUrl = null; }
+    stage.classList.remove('has-photo','has-media');
+    stage.classList.add('has-media');
+    setNote('');
+    $('btnCam').textContent = '摄像头已开启';
+  }).catch(function(){
+    setNote('摄像头不可用：浏览器通常要求 HTTPS 或 localhost 环境。可改用「选择照片」叠加参考线。');
+  });
+}
+$('btnCam').addEventListener('click', startCamera);
+$('fileInput').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if(!f) return;
+  stopCamera();
+  if(photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = URL.createObjectURL(f);
+  photo.src = photoUrl;
+  stage.classList.remove('has-media');
+  stage.classList.add('has-media','has-photo');
+  setNote('');
+  $('btnCam').textContent = '开启摄像头';
+});
+$('btnFull').addEventListener('click', function(){
+  if(document.fullscreenElement){ document.exitFullscreen(); }
+  else if(stage.requestFullscreen){ stage.requestFullscreen(); }
+  else { setNote('当前浏览器不支持全屏，可将手机横屏后使用。'); }
+});
+$('btnEdge').addEventListener('click', function(){
+  var on = stage.classList.toggle('edge-on');
+  this.classList.toggle('on', on);
+  if(on) setNote('边缘检查已开启：红色框边缘出现重要元素被切掉时，后退一步或重新安排主体位置。');
+  else if(levelOn){ setNote('水平仪仍开启：黄点回中心即与基准齐平。'); }
+  else setNote('');
+});
+
+/* ================= 练习快照 ================= */
+function svgToImage(svgEl, W, H, ctx, done){
+  var clone = svgEl.cloneNode(true);
+  clone.setAttribute('width', W);
+  clone.setAttribute('height', H);
+  var blob = new Blob([new XMLSerializer().serializeToString(clone)], { type:'image/svg+xml' });
+  var url = URL.createObjectURL(blob);
+  var img = new Image();
+  img.onload = function(){ ctx.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url); done(); };
+  img.onerror = function(){ URL.revokeObjectURL(url); done(); };
+  img.src = url;
+}
+$('btnShot').addEventListener('click', function(){
+  var isPhoto = stage.classList.contains('has-photo');
+  var media = isPhoto ? photo : cam;
+  if(!stage.classList.contains('has-media')){
+    setNote('请先开启摄像头或选择照片，再保存快照。');
+    return;
+  }
+  var mw = media.videoWidth || media.naturalWidth;
+  var mh = media.videoHeight || media.naturalHeight;
+  if(!mw || !mh){ setNote('画面还没准备好，稍等一秒再试。'); return; }
+  var rect = stage.getBoundingClientRect();
+  var W = 1280, H = Math.round(W * rect.height / rect.width);
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext('2d');
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+  var s = Math.min(W / mw, H / mh);
+  var dw = mw * s, dh = mh * s;
+  ctx.drawImage(media, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  var layers = [guides, spiralSvg, cropSvg];
+  var i = 0;
+  (function next(){
+    if(i >= layers.length){
+      cv.toBlob(function(blob){
+        if(!blob){ setNote('生成快照失败，请重试。'); return; }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'z30-构图练习-' + Date.now() + '.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        setNote('快照已生成：带参考线的练习照片，可在相册/下载中查看。');
+      }, 'image/png');
+      return;
+    }
+    var el = layers[i++];
+    if(!el.innerHTML){ next(); return; }
+    svgToImage(el, W, H, ctx, next);
+  })();
+});
+
+/* ================= 极简模式 ================= */
+$('btnMinimal').addEventListener('click', function(){
+  var on = document.body.classList.toggle('minimal');
+  this.classList.toggle('on', on);
+  this.textContent = on ? '退出极简' : '极简模式';
+  if(on) gotoTab('tab-cam');
+  window.scrollTo(0,0);
+});
+
+/* ================= 水平仪 ================= */
+$('btnLevel').addEventListener('click', function(){
+  if(levelOn){
+    levelOn = false;
+    levelBox.classList.remove('on');
+    levelDeg.classList.remove('on');
+    this.classList.remove('on');
+    window.removeEventListener('deviceorientation', onOrient);
+    return;
+  }
+  function enable(){
+    baseGamma = null; baseBeta = null;
+    levelOn = true;
+    levelBox.classList.add('on');
+    levelDeg.classList.add('on');
+    $('btnLevel').classList.add('on');
+    window.addEventListener('deviceorientation', onOrient);
+    setNote('水平仪已开启：保持当前姿态为基准，把黄点移回中心即与基准齐平。读数来自手机传感器，非 Z30 机内水平仪。');
+  }
+  var DOE = window.DeviceOrientationEvent;
+  if(DOE && typeof DOE.requestPermission === 'function'){
+    DOE.requestPermission().then(function(res){
+      if(res === 'granted') enable();
+      else setNote('未获得动作传感器权限，水平仪不可用。参考线功能不受影响。');
+    });
+  } else if(DOE){ enable(); }
+  else { setNote('此设备不提供方向传感器，水平仪不可用。'); }
+});
+function onOrient(e){
+  if(e.gamma === null || e.beta === null) return;
+  if(baseGamma === null){ baseGamma = e.gamma; baseBeta = e.beta; }
+  var roll = e.gamma - baseGamma;
+  var dx = Math.max(-16, Math.min(16, roll * 1.2));
+  var dy = Math.max(-16, Math.min(16, (e.beta - baseBeta) * 1.2));
+  levelDot.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+  levelDeg.textContent = Math.abs(roll) < 0.5 ? '已水平' : roll.toFixed(1) + '°';
+}
+
+/* ================= 构图决策助手 ================= */
+var dqTree = {
+  q0:{ q:'第一步：画面里最主要的是什么？', opts:[
+    {t:'一个人 / 动物', next:'p'},
+    {t:'一片风景 / 建筑', next:'l'},
+    {t:'静物 / 美食', next:'f'},
+    {t:'街景 / 人在环境里', next:'s'} ]},
+  p:{ q:'第二步：想强调什么？', opts:[
+    {t:'情绪特写（脸 / 眼神）', res:{name:'人像三分法 · 眼睛位', rec:['thirds','portrait'],
+      tips:['眼睛压上三分线，脸朝向的一侧多留白','背景简化，避开杂乱','特写用 50mm 端贴近拍更干净']}},
+    {t:'环境人像（半身 / 全身）', res:{name:'三分法 + 框中框', rec:['thirds','frame'],
+      tips:['人放三分交点，手、脚等关节别切在边缘','找门窗、廊柱做前景框','人与环境大约 1:2 的画面比例更舒服']}},
+    {t:'奔跑 / 跳跃的瞬间', res:{name:'三分法 + 视线留白', rec:['thirds'],
+      tips:['运动方向前方留出更多空间','Z30 拨 S 档，快门 1/250s 起步定格','主体略偏离中心更有动势']}} ]},
+  l:{ q:'第二步：天空和地面哪个更精彩？', opts:[
+    {t:'云霞 / 天色', res:{name:'地平线放下三分线', rec:['thirds','landscape'],
+      tips:['天空占 2/3，地平线压在下三分线上','前景加一个剪影或小物体，画面更有层次']}},
+    {t:'地面 / 前景细节', res:{name:'地平线放上三分线', rec:['thirds','landscape'],
+      tips:['地面占 2/3，前景放三分交点','用倒影、纹理强化地面细节']}},
+    {t:'有路 / 河 / 栏杆做引导', res:{name:'引导线 · 汇聚线', rec:['thirds','vanish'],
+      tips:['引导线从画面角落伸向主体或消失点','消失点放在三分交点比放正中更耐看']}} ]},
+  f:{ q:'第二步：想要什么感觉？', opts:[
+    {t:'干净极简', res:{name:'中心 / 负空间', rec:['center','thirds'],
+      tips:['主体居中 + 大面积留白','背景纯色或大幅虚化，只选一个拍摄角度（俯拍或平拍）']}},
+    {t:'生活氛围', res:{name:'三分交点 + 框中框', rec:['thirds','frame'],
+      tips:['主体放三分交点，用配菜或道具平衡画面','桌面纹理、餐具边缘都能当引导线']}} ]},
+  s:{ q:'第二步：想要什么感觉？', opts:[
+    {t:'街道纵深', res:{name:'引导线 · 汇聚线', rec:['vanish','thirds'],
+      tips:['站在街道中线，让路沿伸向消失点','等一个人走进三分交点再按快门']}},
+    {t:'几何 / 秩序感', res:{name:'对角线 + 框中框', rec:['diagonal','frame'],
+      tips:['楼梯、桥、光影斜穿画面','建筑正面找重复的窗或拱门做画中画']}},
+    {t:'人与城市的关系', res:{name:'负空间 · 留白', rec:['thirds'],
+      tips:['人小小地放在三分交点，大面积建筑或天空做留白','先定背景再等人走进来']}} ]}
+};
+var dqCurrent = 'q0';
+function dqRender(){
+  var node = dqTree[dqCurrent];
+  var html = '<div class="dq-q">' + node.q + '</div><div class="chips">';
+  node.opts.forEach(function(o, i){ html += '<button class="chip" data-i="' + i + '">' + o.t + '</button>'; });
+  html += '</div>';
+  $('dqSteps').innerHTML = html;
+  $('dqResult').classList.remove('show');
+  Array.prototype.forEach.call($('dqSteps').querySelectorAll('.chip'), function(b){
+    b.addEventListener('click', function(){
+      var o = node.opts[+b.dataset.i];
+      if(o.next){ dqCurrent = o.next; dqRender(); return; }
+      dqCurrent = 'q0';
+      dqRender();
+      var r = o.res;
+      var box = $('dqResult');
+      box.innerHTML = '<b>推荐：' + r.name + '</b><br>'
+        + r.tips.map(function(x){ return '· ' + x; }).join('<br>')
+        + '<div class="practice-row"><button class="mini-btn primary" id="dqApply">把这些参考线用到取景器</button></div>';
+      box.classList.add('show');
+      $('dqApply').addEventListener('click', function(){
+        allGuides.forEach(function(g){ active[g.key] = r.rec.indexOf(g.key) >= 0; });
+        renderGuideChips();
+        drawAllOverlays();
+        topicLink.classList.remove('show');
+        save();
+        gotoTab('tab-cam');
+        setNote('已应用「' + r.name + '」推荐参考线，开启摄像头或选择照片即可对照构图。');
+      });
+    });
+  });
+}
+dqRender();
+
+/* ================= 新手五节课 ================= */
+var lessons = [
+  { t:'先想清楚「拍什么」', body:[
+      '举起相机前先问一句：这张照片的主角是什么？是一棵树、一个人，还是一片光影？',
+      '主角明确了，才能决定把它放哪里、背景留多少。',
+      '新手最常见的废片，不是技术差，是画面里同时有 3 个「主角」。'],
+    task:'练习：今天拍 2 张照片，每张按快门前说出主角是谁。' },
+  { t:'三分法：先模仿再打破', body:[
+      '把主体放在三分线或交点上，是最稳的起步构图。',
+      '人像把眼睛放上三分线；风光把地平线放上/下三分线。',
+      '练熟之后你会发现：什么时候故意居中、什么时候打破三分，才有意义。'],
+    task:'练习：用「三分法」参考线拍 3 张不同题材的照片。' },
+  { t:'靠近一点：焦距与景深', body:[
+      '「拍得不够好，是因为离得不够近」——先用脚走近，再考虑变焦。',
+      '想背景虚化：A 档 + 最小光圈（套机头 f/3.5）+ 走近主体 + 拉开主体与背景的距离。',
+      '工具 Tab 的「景深计算器」可以精确算清楚虚化范围。'],
+    task:'练习：同一个主体，分别用 16mm 和 50mm 各拍一张，对比背景变化。' },
+  { t:'边缘与背景：细节决定成败', body:[
+      '按快门前扫一圈画面四边：有没有切手、切脚、切半个脑袋？',
+      '背景里的电线杆、垃圾桶、路人，拍完才发现是新手最大痛点。',
+      '用「边缘检查」按钮养成扫边习惯，比后期裁剪省心得多。'],
+    task:'练习：拍 1 张人物照，刻意检查边缘和背景后再按快门。' },
+  { t:'光线：摄影是用光画画', body:[
+      '顺光（太阳在背后）：颜色鲜、好拍，但平淡；侧光：立体感强，适合人像和建筑。',
+      '逆光（太阳在主体后面）：剪影和轮廓光最出情绪，注意对焦在主体上。',
+      '日出后、日落前的黄金时刻光线最柔和，工具 Tab 的「光线时刻」能算出具体时间。'],
+    task:'练习：同一主体分别拍顺光和逆光各 1 张，对比情绪差异。' }
+];
+var lessonsDone = saved.lessons || {};
+var lessonList = $('lessonList');
+lessons.forEach(function(L, i){
+  var det = document.createElement('details');
+  det.className = 'lesson' + (lessonsDone[i] ? ' done' : '');
+  det.innerHTML = '<summary><span class="num">' + (i+1) + '</span>' + L.t
+    + '<span class="done-mark">✓ 已完成</span></summary>'
+    + '<div class="lesson-body"><ul>' + L.body.map(function(x){ return '<li>' + x + '</li>'; }).join('')
+    + '</ul><p style="margin:8px 0 0;color:var(--accent)">' + L.task + '</p>'
+    + '<div class="practice-row"><button class="mini-btn primary" data-done="' + i + '">完成打卡</button></div></div>';
+  lessonList.appendChild(det);
+});
+lessonList.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-done]');
+  if(!b) return;
+  var i = +b.dataset.done;
+  lessonsDone[i] = true;
+  b.textContent = '✓ 已记录';
+  b.disabled = true;
+  b.closest('.lesson').classList.add('done');
+  addJournal('课程', '完成第 ' + (i+1) + ' 课「' + lessons[i].t + '」');
+  save();
+});
+
+/* ================= 曝光三角模拟器 ================= */
+var simScene = $('simScene');
+simScene.innerHTML =
+ '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">'
+ + '<defs>'
+ + '<linearGradient id="simSky" x1="0" y1="0" x2="0" y2="1">'
+ + '<stop offset="0" stop-color="#6fb5e8"/><stop offset="1" stop-color="#e8f2fb"/></linearGradient>'
+ + '<filter id="simNoiseF"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>'
+ + '<feColorMatrix type="saturate" values="0"/></filter>'
+ + '<filter id="simBirdF" x="-50%" y="-50%" width="200%" height="200%">'
+ + '<feGaussianBlur id="simBirdBlur" stdDeviation="0"/></filter>'
+ + '</defs>'
+ + '<g id="simAll">'
+ + '<rect width="300" height="200" fill="url(#simSky)"/>'
+ + '<circle cx="52" cy="38" r="16" fill="#ffe9a8"/>'
+ + '<path d="M0 150 L70 92 L130 150 Z" fill="#7a97b5"/>'
+ + '<path d="M80 150 L160 80 L240 150 Z" fill="#65819f"/>'
+ + '<rect y="150" width="300" height="50" fill="#5a9a5e"/>'
+ + '<g id="simTrees">'
+ + '<rect x="218" y="128" width="4" height="22" fill="#5a4632"/>'
+ + '<circle cx="220" cy="122" r="12" fill="#3f7a48"/>'
+ + '<rect x="246" y="132" width="3" height="18" fill="#5a4632"/>'
+ + '<circle cx="248" cy="127" r="9" fill="#38703f"/>'
+ + '<rect x="180" y="134" width="3" height="16" fill="#5a4632"/>'
+ + '<circle cx="182" cy="130" r="8" fill="#44854d"/>'
+ + '</g>'
+ + '<g id="simBirds" filter="url(#simBirdF)">'
+ + '<path d="M150 70 Q155 64 160 70 Q165 64 170 70" stroke="#2a323c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+ + '<path d="M178 84 Q182 79 186 84 Q190 79 194 84" stroke="#2a323c" stroke-width="2" fill="none" stroke-linecap="round"/>'
+ + '</g>'
+ + '</g>'
+ + '<rect id="simNoise" width="300" height="200" filter="url(#simNoiseF)" opacity="0"/>'
+ + '</svg>';
+
+var simAp  = [1.8, 2.8, 4, 5.6, 8, 11, 16];
+var simSh  = [1000, 500, 250, 125, 60, 30, 8];   /* 1/x 秒 */
+var simIso = [100, 200, 400, 800, 1600, 3200, 6400];
+var sim = { ap:8, sh:125, iso:200 };
+var E0 = 8*8/( (1/125) * 200 );   /* 正确曝光基准：f/8 · 1/125s · ISO200 */
+
+function chipRow(boxId, values, fmt, current, onPick){
+  var box = $(boxId);
+  box.innerHTML = '';
+  values.forEach(function(v){
+    var b = document.createElement('button');
+    b.className = 'chip small' + (v === current ? ' on' : '');
+    b.textContent = fmt(v);
+    b.addEventListener('click', function(){
+      onPick(v);
+      box.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+    box.appendChild(b);
+  });
+}
+function simUpdate(){
+  var E = sim.ap * sim.ap / ((1/sim.sh) * sim.iso);
+  var stops = Math.log2(E / E0);
+  var b = Math.pow(2, stops * 0.5);
+  b = Math.max(0.12, Math.min(3.2, b));
+  $('simAll').style.filter = 'brightness(' + b.toFixed(3) + ')';
+  /* 背景虚化 */
+  var treeBlur = Math.max(0, Math.min(7, 20 / sim.ap - 1.1));
+  $('simTrees').style.filter = 'blur(' + treeBlur.toFixed(1) + 'px)';
+  /* 飞鸟拖影 */
+  var birdBlur = Math.max(0, Math.min(9, (sim.sh / 250 - 1) * 0.6 * 6));
+  birdBlur = sim.sh >= 500 ? 0 : Math.min(9, (1000 / sim.sh - 4) * 0.45);
+  document.getElementById('simBirdBlur').setAttribute('stdDeviation', birdBlur.toFixed(2));
+  /* 噪点 */
+  var noiseOp = { 100:0, 200:0, 400:0, 800:.06, 1600:.13, 3200:.22, 6400:.34 }[sim.iso] || 0;
+  $('simNoise').setAttribute('opacity', noiseOp);
+  /* EV 指针与判定 */
+  $('evNeedle').style.left = (Math.max(0, Math.min(100, (stops + 3) / 6 * 100))) + '%';
+  var v = $('evVerdict');
+  v.className = '';
+  if(stops > 1.2){ v.textContent = '过曝 ' + stops.toFixed(1) + 'EV：画面太亮，收小光圈 / 提快门 / 降 ISO'; v.classList.add('over'); }
+  else if(stops < -1.2){ v.textContent = '欠曝 ' + stops.toFixed(1) + 'EV：画面太暗，开大光圈 / 放慢快门 / 升 ISO'; v.classList.add('under'); }
+  else { v.textContent = '曝光正确（偏差 ' + (stops >= 0 ? '+' : '') + stops.toFixed(1) + 'EV）'; v.classList.add('ok'); }
+  simCheckChallenge(stops);
+}
+function fmtSh(v){ return v >= 100 ? '1/' + v : '1/' + v; }
+
+chipRow('simApChips', simAp, function(v){ return 'f/' + v; }, sim.ap, function(v){ sim.ap = v; simUpdate(); });
+chipRow('simShChips', simSh, function(v){ return '1/' + v; }, sim.sh, function(v){ sim.sh = v; simUpdate(); });
+chipRow('simIsoChips', simIso, function(v){ return String(v); }, sim.iso, function(v){ sim.iso = v; simUpdate(); });
+
+var challenges = [
+  { t:'定格飞鸟：快门 ≥1/500s，曝光基本正确', check:function(st){ return sim.sh >= 500 && Math.abs(st) <= 1; } },
+  { t:'风景全景清晰：光圈 ≥f/11，曝光基本正确', check:function(st){ return sim.ap >= 11 && Math.abs(st) <= 1; } },
+  { t:'手持夜景：快门 ≥1/60s，ISO ≥3200，曝光基本正确', check:function(st){ return sim.sh >= 60 && sim.iso >= 3200 && Math.abs(st) <= 1; } },
+  { t:'奶油虚化：光圈 ≤f/2.8 且背景明显虚化，曝光正确', check:function(st){ return sim.ap <= 2.8 && Math.abs(st) <= 1; } },
+  { t:'低噪街头：ISO ≤400，快门 ≥1/250s，曝光正确', check:function(st){ return sim.iso <= 400 && sim.sh >= 250 && Math.abs(st) <= 1; } }
+];
+var challengeIdx = -1, challengeOk = false;
+function newChallenge(){
+  challengeIdx = Math.floor(Math.random() * challenges.length);
+  challengeOk = false;
+  renderChallenge();
+}
+function renderChallenge(ok){
+  $('simChallenge').innerHTML = '<b style="color:var(--accent)">挑战</b>　' + challenges[challengeIdx].t
+    + (ok ? '　<span class="st-ok">✓ 达成！点「新挑战」继续</span>' : '');
+}
+function simCheckChallenge(st){
+  var ok = challenges[challengeIdx].check(st);
+  if(ok && !challengeOk){
+    challengeOk = true;
+    renderChallenge(true);
+    addJournal('曝光挑战', '达成：' + challenges[challengeIdx].t);
+  } else if(!ok){ challengeOk = false; renderChallenge(false); }
+}
+var btnNewCh = document.createElement('button');
+btnNewCh.className = 'mini-btn';
+btnNewCh.textContent = '新挑战';
+btnNewCh.style.marginTop = '8px';
+btnNewCh.addEventListener('click', newChallenge);
+$('simChallenge').after(btnNewCh);
+newChallenge();
+simUpdate();
+
+/* ================= 景深计算器 ================= */
+var dofFL = [16, 24, 35, 50];
+var dofAP = [3.5, 5.6, 8, 11, 16, 22];
+var dof = { f:35, n:5.6, s:2 };
+var COC = 0.02;   /* mm，DX APS-C 常用弥散圆 */
+
+function maxAperture(f){ return 3.5 + (6.3 - 3.5) * (f - 16) / 34; }
+function dofCalc(f, N, s){
+  var fm = f / 1000;                         /* m */
+  var H = (f * f) / (N * COC) / 1000;        /* m 超焦距 */
+  var near = s * (H - fm) / (H + s - 2 * fm);
+  var far = (H - s) > 0 ? s * (H - fm) / (H - s) : Infinity;
+  return { H: H, near: near, far: far };
+}
+function renderDofChips(){
+  var fl = $('dofFL');
+  fl.innerHTML = '';
+  dofFL.forEach(function(f){
+    var b = document.createElement('button');
+    b.className = 'chip small' + (f === dof.f ? ' on' : '');
+    b.textContent = f + 'mm';
+    b.addEventListener('click', function(){
+      dof.f = f;
+      renderDofChips();
+      dofRender();
+    });
+    fl.appendChild(b);
+  });
+  var ap = $('dofAP');
+  ap.innerHTML = '';
+  var maxAp = maxAperture(dof.f);
+  dofAP.forEach(function(n){
+    var b = document.createElement('button');
+    b.className = 'chip small' + (n === dof.n ? ' on' : '');
+    b.textContent = 'f/' + n;
+    b.disabled = n < maxAp - 0.01;
+    b.title = n < maxAp ? '套机头 ' + dof.f + 'mm 端最大只能开到 f/' + maxAp.toFixed(1) : '';
+    b.addEventListener('click', function(){
+      dof.n = n;
+      renderDofChips();
+      dofRender();
+    });
+    ap.appendChild(b);
+  });
+}
+function dofX(sM){
+  /* 对数刻度 0.3 → 20m，Infinity → 右端 */
+  var W = 640;
+  if(!isFinite(sM)) return W - 2;
+  var clamped = Math.max(0.3, Math.min(20, sM));
+  return W * Math.log(clamped / 0.3) / Math.log(20 / 0.3);
+}
+function dofRender(){
+  $('dofDistOut').textContent = dof.s.toFixed(1) + 'm';
+  var r = dofCalc(dof.f, dof.n, dof.s);
+  var s = $('dofScale');
+  var ticks = [0.3, 0.5, 1, 2, 3, 5, 10, 20];
+  var svg = '<rect x="0" y="30" width="640" height="8" rx="4" fill="#1b222b"/>'
+    + '<rect x="0" y="30" width="640" height="8" rx="4" fill="none" stroke="#273040"/>';
+  ticks.forEach(function(t){
+    var x = dofX(t);
+    svg += '<line x1="'+x+'" y1="24" x2="'+x+'" y2="44" stroke="#3d4a5e" stroke-width="1"/>'
+         + '<text x="'+x+'" y="58" font-size="10" fill="#93a0b4" text-anchor="middle">'+t+'m</text>';
+  });
+  svg += '<text x="638" y="58" font-size="10" fill="#93a0b4" text-anchor="end">∞</text>';
+  /* 景深范围条 */
+  var x1 = dofX(r.near), x2 = dofX(r.far);
+  if(x2 < x1){ var tmp = x1; x1 = x2; x2 = tmp; }
+  svg += '<rect x="'+x1.toFixed(1)+'" y="29" width="'+Math.max(3, x2 - x1).toFixed(1)
+       +'" height="10" rx="5" fill="rgba(62,207,142,.55)"/>';
+  /* 对焦点 */
+  svg += '<circle cx="'+dofX(dof.s).toFixed(1)+'" cy="34" r="5" fill="#f6a821" stroke="#151a21" stroke-width="1.5"/>';
+  s.innerHTML = svg;
+  var fmt = function(v){ return !isFinite(v) ? '∞' : v.toFixed(2) + 'm'; };
+  var advice;
+  var total = (!isFinite(r.far) ? '∞' : (r.far - r.near).toFixed(2) + 'm');
+  if(!isFinite(r.far)) advice = '背景一直到无穷远都在清晰范围内（超焦距对焦法），适合风光。';
+  else if(r.far - r.near < 0.15) advice = '景深极浅：只能清晰对焦很小一片，适合特写，注意对焦必须精准（建议开眼睛侦测 AF）。';
+  else if(r.far - r.near < 0.8) advice = '浅景深：背景明显虚化，适合单人半身、美食特写。';
+  else if(r.far - r.near < 3) advice = '中等景深：拍双人合影、宠物全身都安全。';
+  else advice = '大景深：前后景都清晰，适合风光、建筑、街拍。';
+  $('dofOut').innerHTML = '当前组合 <b>' + dof.f + 'mm · f/' + dof.n + ' · 对焦 ' + dof.s.toFixed(1)
+    + 'm</b><br>清晰范围：<b>' + fmt(r.near) + ' ～ ' + fmt(r.far) + '</b>（总深 ' + total
+    + '）｜超焦距 <b>' + r.H.toFixed(1) + 'm</b><br>' + advice
+    + '<span style="color:var(--muted)">（按 c=0.02mm 估算[4]）</span>';
+}
+$('dofDist').addEventListener('input', function(){
+  dof.s = parseFloat(this.value);
+  dofRender();
+});
+renderDofChips();
+dofRender();
+
+/* ================= 光线时刻 ================= */
+var sunLoc = { lat: 39.9042, lon: 116.4074, label: '北京（默认）' };
+function sunDecl(doy){
+  var g = 2 * Math.PI / 365 * (doy - 1 + (14 - 1) / 365);
+  return 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g)
+       - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g)
+       - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+}
+function sunEot(doy){
+  var g = 2 * Math.PI / 365 * (doy - 1);
+  return 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g)
+       - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+}
+function hourAngle(latRad, decl, h0){
+  var cosH = (Math.sin(h0) - Math.sin(latRad) * Math.sin(decl)) / (Math.cos(latRad) * Math.cos(decl));
+  if(cosH > 1 || cosH < -1) return null;
+  return Math.acos(cosH);
+}
+function fmtH(h){
+  h = ((h % 24) + 24) % 24;
+  var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  if(mm === 60){ hh = (hh + 1) % 24; mm = 0; }
+  return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+}
+function sunCompute(){
+  var now = new Date();
+  var doy = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
+          - Date.UTC(now.getFullYear(), 0, 0)) / 86400000);
+  var latR = sunLoc.lat * Math.PI / 180;
+  var decl = sunDecl(doy);
+  var eot = sunEot(doy);
+  var tz = -now.getTimezoneOffset() / 60;
+  var solarNoon = (720 - 4 * sunLoc.lon - eot) / 60 + tz;   /* 本地钟点 */
+  function evTime(h0deg, rise){
+    var H = hourAngle(latR, decl, h0deg * Math.PI / 180);
+    if(H === null) return null;
+    return solarNoon + (rise ? -H : H) * 12 / Math.PI;
+  }
+  var sunrise = evTime(-0.833, true), sunset = evTime(-0.833, false);
+  var gAmS = evTime(-4, true),  gAmE = evTime(6, true);
+  var gPmS = evTime(6, false),  gPmE = evTime(-4, false);
+  var bAmS = evTime(-8, true),  bPmE = evTime(-8, false);
+  /* 当前太阳高度 */
+  var nowH = now.getHours() + now.getMinutes() / 60;
+  var omega = (nowH - solarNoon) * Math.PI / 12;
+  var alt = Math.asin(Math.sin(latR) * Math.sin(decl) + Math.cos(latR) * Math.cos(decl) * Math.cos(omega));
+  var altDeg = alt * 180 / Math.PI;
+  var status, statusCls;
+  if(altDeg >= 6){ status = '☀ 白天 · 光线偏硬，注意阴影'; statusCls = 'day'; }
+  else if(altDeg >= -4){ status = '🌅 黄金时刻 · 光线最柔和，快出去拍！'; statusCls = 'golden'; }
+  else if(altDeg >= -8){ status = '🌆 蓝调时刻 · 适合城市夜景与灯光'; statusCls = 'blue'; }
+  else { status = '🌙 夜晚 · 手持注意安全快门，或上三脚架'; statusCls = 'night'; }
+  /* 时间轴 */
+  var seg = [
+    { a: 0, b: bAmS, c: '#10141c' },
+    { a: bAmS, b: gAmS, c: '#34518c' },
+    { a: gAmS, b: gAmE, c: '#f6a821' },
+    { a: gAmE, b: gPmS, c: '#4a6ea8' },
+    { a: gPmS, b: gPmE, c: '#f6a821' },
+    { a: gPmE, b: bPmE, c: '#34518c' },
+    { a: bPmE, b: 24, c: '#10141c' }
+  ];
+  var svg = '<rect x="0" y="12" width="640" height="20" rx="6" fill="#10141c"/>';
+  seg.forEach(function(s){
+    if(s.a === null || s.b === null || s.b <= s.a) return;
+    var x1 = Math.max(0, s.a / 24 * 640), x2 = Math.min(640, s.b / 24 * 640);
+    if(x2 <= x1) return;
+    svg += '<rect x="'+x1.toFixed(1)+'" y="12" width="'+(x2-x1).toFixed(1)+'" height="20" fill="'+s.c+'" rx="0"/>';
+  });
+  svg += '<rect x="0" y="12" width="640" height="20" rx="6" fill="none" stroke="#273040"/>';
+  svg += '<line x1="'+(nowH/24*640).toFixed(1)+'" y1="6" x2="'+(nowH/24*640).toFixed(1)+'" y2="38" stroke="#e9eef5" stroke-width="2"/>';
+  [0,6,12,18,24].forEach(function(h){
+    svg += '<text x="'+(h/24*640).toFixed(0)+'" y="42" font-size="10" fill="#93a0b4" text-anchor="middle">'+h+'时</text>';
+  });
+  $('sunTimeline').innerHTML = svg;
+  /* 徽章 */
+  function badge(name, t, isNow){
+    return '<div class="sun-badge' + (isNow ? ' now' : '') + '"><b>' + name + '</b>'
+      + (t === null ? '极昼/极夜，无此时段' : fmtH(t)) + '</div>';
+  }
+  var html = badge('蓝调（晨）', bAmS, false)
+    + badge('黄金时刻（晨）', gAmS, false) + '<div class="sun-badge now"><b>现在</b>' + status + '</div>'
+    + badge('黄金时刻（昏）', gPmS, false) + badge('蓝调（昏）', bPmE, false);
+  $('sunBadges').innerHTML = html;
+  $('sunLoc').textContent = '当前：' + sunLoc.label + ' · ' + (sunLoc.lat.toFixed(1) + '°N ' + sunLoc.lon.toFixed(1) + '°E');
+}
+$('btnGeo').addEventListener('click', function(){
+  if(!navigator.geolocation){
+    setNote('浏览器不支持定位，可继续使用默认城市估算。');
+    return;
+  }
+  var btn = this;
+  btn.textContent = '定位中…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    sunLoc = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: '我的位置' };
+    sunCompute();
+    btn.textContent = '定位我的位置';
+    setNote('');
+  }, function(){
+    btn.textContent = '定位我的位置';
+    setNote('定位失败或被拒绝（页面为本地文件时浏览器可能禁止定位），继续用默认城市估算。');
+  }, { timeout: 8000 });
+});
+sunCompute();
+
+/* ================= 拍摄灵感库 ================= */
+var ideas = [
+  { c:'人像', t:'窗边自然光半身像（脸朝窗，光比柔和）' },
+  { c:'人像', t:'逆光剪影：轮廓清晰、背景亮' },
+  { c:'人像', t:'回头瞬间的抓拍（连拍提高成功率）' },
+  { c:'人像', t:'低角度仰拍全身像，背景只剩天空' },
+  { c:'人像', t:'镜面/玻璃反光里的自己或他人' },
+  { c:'人像', t:'手部特写：写字、端杯、系鞋带' },
+  { c:'风光', t:'日出或日落时压住地平线的剪影' },
+  { c:'风光', t:'雨后路面积水里的城市倒影' },
+  { c:'风光', t:'等风来：云层变化的同一机位连拍' },
+  { c:'风光', t:'一棵树的清晨与黄昏对比' },
+  { c:'风光', t:'雾天极简：大面积留白 + 一个小主体' },
+  { c:'风光', t:'前景构图：花草枝叶虚化压在画面下沿' },
+  { c:'街拍', t:'斑马线上行人的节奏与排列' },
+  { c:'街拍', t:'雨天五彩的伞（高处俯拍更好看）' },
+  { c:'街拍', t:'橱窗玻璃反射出的另一条街' },
+  { c:'街拍', t:'夜宵摊 / 早餐店的烟火气' },
+  { c:'街拍', t:'墙面光影 + 路人走进光里的瞬间' },
+  { c:'街拍', t:'等电梯 / 排队人群的几何排列' },
+  { c:'静物美食', t:'俯拍早餐：餐具按三分法摆位' },
+  { c:'静物美食', t:'咖啡杯 + 书 + 窗光的安静角落' },
+  { c:'静物美食', t:'逆光拍玻璃瓶的通透轮廓' },
+  { c:'静物美食', t:'果蔬按颜色渐变排列' },
+  { c:'静物美食', t:'旧物件的年代感（单光+暗背景）' },
+  { c:'静物美食', t:'窗口单侧光下的一束花' },
+  { c:'夜景', t:'车流轨迹（找栏杆或台面稳住手机/相机）' },
+  { c:'夜景', t:'霓虹灯牌在地面积水里的倒影' },
+  { c:'夜景', t:'路灯下被拉长的人影' },
+  { c:'夜景', t:'店内暖光与窗外冷色的冷暖对比' },
+  { c:'夜景', t:'月亮 + 前景剪影（楼宇/树枝）' },
+  { c:'夜景', t:'雨夜地面反光的城市色块' },
+  { c:'创意玩法', t:'同一场景拍早中晚三个时辰' },
+  { c:'创意玩法', t:'一天只拍「圆形」的东西' },
+  { c:'创意玩法', t:'拍一组完全对称的照片' },
+  { c:'创意玩法', t:'把所有主体都拍成剪影' },
+  { c:'创意玩法', t:'一天只拍「框中框」' },
+  { c:'创意玩法', t:'用一张照片讲一个完整的小故事' }
+];
+var ideaCats = ['全部','人像','风光','街拍','静物美食','夜景','创意玩法'];
+var ideaCat = '全部';
+var ideasDone = saved.ideas || {};
+function updateIdeaProgress(){
+  var n = ideas.filter(function(_, i){ return ideasDone[i]; }).length;
+  $('ideaProgress').textContent = '已拍 ' + n + ' / ' + ideas.length + ' 个场景'
+    + (n === ideas.length ? ' —— 全部打勾，太强了！' : '，挑一个今天就能拍的出发吧。');
+}
+function renderIdeas(){
+  var cb = $('ideaCats');
+  cb.innerHTML = '';
+  ideaCats.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'chip small' + (c === ideaCat ? ' on' : '');
+    b.textContent = c;
+    b.addEventListener('click', function(){ ideaCat = c; renderIdeas(); });
+    cb.appendChild(b);
+  });
+  var list = $('ideaList');
+  list.innerHTML = '';
+  ideas.forEach(function(it, i){
+    if(ideaCat !== '全部' && it.c !== ideaCat) return;
+    var div = document.createElement('div');
+    div.className = 'idea' + (ideasDone[i] ? ' done' : '');
+    var ic = document.createElement('input');
+    ic.type = 'checkbox'; ic.checked = !!ideasDone[i];
+    ic.addEventListener('change', function(){
+      ideasDone[i] = ic.checked;
+      div.classList.toggle('done', ic.checked);
+      updateIdeaProgress();
+      save();
+    });
+    var sp = document.createElement('span');
+    sp.textContent = it.t;
+    div.appendChild(ic); div.appendChild(sp);
+    list.appendChild(div);
+  });
+  updateIdeaProgress();
+}
+renderIdeas();
+
+/* ================= 练习卡 ================= */
+var practices = [
+  '只允许用「中心构图」拍 3 张，感受主体居中什么时候好看、什么时候呆板',
+  '拍一张主体正好落在左上三分交点的照片，注意视线方向留白',
+  '找一个门框、窗框或树枝当「框中框」，把主体框起来',
+  '把变焦环拧到 50mm，贴近主体拍一张特写，让背景简化到只剩色块',
+  '蹲下来用低角度拍一张，比较和平时站姿拍摄背景的差别',
+  '拍一张「引导线指向主体」的照片：路、栏杆、走廊都可以',
+  '竖持相机（2:3）拍一张人像，眼睛压在上三分线',
+  '拍一张大面积留白（负空间超过 2/3）的照片，主体越小越要注意边缘',
+  '拍一张「先定背景再等人走进来」的街拍练习',
+  '同一场景用 16mm 和 50mm 各拍一张，对比视角和背景的变化',
+  '在黄金时刻拍一张逆光剪影（参考「光线时刻」面板的时间）',
+  '用景深计算器选一组参数，拍一张背景奶油虚化的人像'
+];
+var currentPractice = null;
+$('btnPractice').addEventListener('click', function(){
+  var i = Math.floor(Math.random() * practices.length);
+  currentPractice = practices[i];
+  $('practiceText').textContent = currentPractice;
+});
+$('btnPracticeDone').addEventListener('click', function(){
+  if(!currentPractice){
+    setNote('先点「换一张」抽个练习任务，完成后再打卡。');
+    gotoTab('tab-cam');
+    return;
+  }
+  addJournal('练习卡', currentPractice);
+  currentPractice = null;
+  $('practiceText').textContent = '打卡成功！点「换一张」继续下一张。';
+});
+
+/* ================= 拍摄日志 ================= */
+var JKEY = 'z30journal';
+function loadJournal(){
+  try { return JSON.parse(localStorage.getItem(JKEY) || '[]') || []; }
+  catch(e){ return []; }
+}
+function addJournal(type, text){
+  var j = loadJournal();
+  j.unshift({ d: new Date().toISOString().slice(0,10), t: type, n: text });
+  if(j.length > 200) j.length = 200;
+  try { localStorage.setItem(JKEY, JSON.stringify(j)); } catch(e){}
+  renderJournal();
+}
+function renderJournal(){
+  var j = loadJournal();
+  $('jTotal').textContent = j.length;
+  var dates = {};
+  j.forEach(function(x){ dates[x.d] = true; });
+  /* 连续天数：从今天（或昨天）往前数 */
+  var streak = 0;
+  var d = new Date();
+  function ds(dt){ return dt.toISOString().slice(0,10); }
+  if(!dates[ds(d)]){ d.setDate(d.getDate() - 1); }
+  while(dates[ds(d)]){ streak++; d.setDate(d.getDate() - 1); }
+  $('jStreak').textContent = streak;
+  var week = 0, cutoff = Date.now() - 7 * 86400000;
+  j.forEach(function(x){ if(new Date(x.d + 'T12:00:00').getTime() >= cutoff) week++; });
+  $('jWeek').textContent = week;
+  /* 徽章 */
+  var badges = [[3,'新手 3 练'],[10,'小有所成 10 练'],[30,'构图达人 30 练'],[100,'百炼成钢 100 练']];
+  $('jBadges').innerHTML = badges.map(function(b){
+    var got = j.length >= b[0];
+    return '<span class="jbadge' + (got ? ' got' : '') + '">' + (got ? '🏅 ' : '🔒 ') + b[1] + '（' + Math.min(j.length, b[0]) + '/' + b[0] + '）</span>';
+  }).join('');
+  /* 最近 6 条 */
+  $('journalList').innerHTML = j.slice(0, 6).map(function(x){
+    return '<li><span>【' + x.t + '】' + x.n + '</span><span style="white-space:nowrap">' + x.d.slice(5) + '</span></li>';
+  }).join('') || '<li>还没有记录，去抽一张练习卡吧</li>';
+}
+renderJournal();
+
+/* ================= 初始化 ================= */
+stage.classList.remove('ratio-3-2','ratio-23','ratio-1','ratio-169');
+stage.classList.add(currentRatio.cls);
+label.textContent = currentRatio.text;
+renderRatios();
+renderGuideChips();
+renderCropChips();
+renderTopic(currentTopic, false);
+renderChecklist();
+drawAllOverlays();
+if(currentFocal){
+  $('focalOut').textContent = '已开启 ' + currentFocal + 'mm（等效 ' + (currentFocal*1.5)
+    + 'mm）取景示意，再点一次该档位可取消。';
+}
+window.addEventListener('resize', drawAllOverlays);
+/* PWA：http(s) 环境下注册离线缓存（本地 file:// 打开时自动跳过） */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+
+})();
+</script>
+</body>
+</html>
