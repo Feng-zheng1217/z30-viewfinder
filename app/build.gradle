@@ -14,9 +14,22 @@ android {
         versionName "1.1"
     }
 
+    signingConfigs {
+        app {
+            storeFile file('../z30.keystore')
+            storePassword 'z30viewfinder2026'
+            keyAlias 'z30'
+            keyPassword 'z30viewfinder2026'
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig signingConfigs.app
+        }
         release {
             minifyEnabled false
+            signingConfig signingConfigs.app
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
