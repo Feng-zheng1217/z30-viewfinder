@@ -1,0 +1,193 @@
+"""交互冒烟测试：静态一致性检查 + 无头 Edge 渲染后模拟点击，覆盖曝光三角模拟器、灵感库、构图方案、安全快门、EV 速查表、课程。
+
+用法（仓库根目录）：
+  1) python -m http.server 8391 --bind 127.0.0.1 --directory .
+  2) python tests/smoke_test.py        # 输出 SUMMARY 与所有 FAIL / JSERR 行
+"""
+import re, subprocess, sys, os, json
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
+
+# ---------- 静态一致性 ----------
+guides_blk = src[src.find('/* ================= 参考线'): src.find('/* ================= 焦距取景示意')]
+guides = set(re.findall(r"key\s*:\s*'(\w+)'", guides_blk))
+sp_blk = src[src.find('/* ================= 场景参数速查'): src.find('/* ================= 检查清单')]
+skeys = set(re.findall(r"key\s*:\s*'(\w+)'", sp_blk))
+idea_blk = src[src.find('/* ================= 拍摄灵感库'): src.find('/* ================= 构图方案推荐')]
+sc_used = re.findall(r"sc:'(\w+)'", idea_blk)
+g_used = set(re.findall(r"'(\w+)'", ' '.join(re.findall(r"g:\[([^\]]+)\]", idea_blk))))
+print('ideas:', len(sc_used), '| unresolved scene keys:', sorted(set(sc_used) - skeys), '| unresolved guide keys:', sorted(g_used - guides))
+csc_blk = src[src.find('var compSchemes'): src.find('var cscCats')]
+cg = set(re.findall(r"'(\w+)'", ' '.join(re.findall(r"g:\[([^\]]+)\]", csc_blk))))
+print('schemes:', len(re.findall(r"key:'(\w+)', name", csc_blk)), '| unresolved guide keys:', sorted(cg - guides))
+mini_blk = src[src.find('var cscMini'): src.find('var compSchemes')]
+print('scheme keys without mini svg:', sorted(set(re.findall(r"key:'(\w+)', name", csc_blk)) - set(re.findall(r"^\s+(\w+): '<rect", mini_blk, re.M))))
+
+# ---------- 注入交互测试 ----------
+TEST_JS = r'''
+try {
+  var R = [];
+  function T(name, ok, info){ R.push((ok ? 'PASS' : 'FAIL') + ' | ' + name + (info ? ' | ' + info : '')); }
+  window.addEventListener('error', function(e){ R.push('JSERR | ' + e.message + ' @' + e.lineno); });
+  function clickEl(el){ el.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  function chip(box, txt){ var f = null; Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(c){ if(c.textContent === txt) f = c; }); return f; }
+  function stopsText(){ return [$('simApStop').textContent, $('simShStop').textContent, $('simIsoStop').textContent].join(' / '); }
+  function num(t){ var m = /([+\-−]?\d+\.?\d*)EV/.exec(t); return m ? parseFloat(m[1].replace('−','-')) : NaN; }
+
+  /* A-D 曝光三角模拟器 */
+  Object.keys(simScenes).forEach(function(k){
+    var a = simScenes[k].auto, sc = simScenes[k];
+    clickEl(Array.prototype.filter.call($('simSceneChips').children, function(c){ return c.dataset.k === k; })[0]);
+    T('sim[' + k + '] scene chip on', Array.prototype.filter.call($('simSceneChips').children, function(c){ return c.classList.contains('on'); })[0].dataset.k === k);
+    var ref = $('simRef').textContent;
+    T('sim[' + k + '] 参考行文案', ref.indexOf('f/' + a.n + ' · 1/' + a.t + 's · ISO' + a.iso) >= 0, ref.slice(0, 40));
+    T('sim[' + k + '] 参考值均有对应档位', !!chip($('simApChips'), 'f/' + a.n) && !!chip($('simShChips'), '1/' + a.t) && !!chip($('simIsoChips'), String(a.iso)));
+    T('sim[' + k + '] svg 图层齐全', !!document.getElementById('simAll') && !!document.getElementById('sTrees') && !!document.getElementById('sBokeh') && !!document.getElementById('sMove') && !!document.getElementById('sStreak') && !!document.getElementById('sNoise') && !!document.getElementById('sHL'), 'e0=' + sc.e0);
+    /* 打乱 */
+    clickEl($('simApChips').children[0]); clickEl($('simShChips').children[6]); clickEl($('simIsoChips').children[0]);
+    var pv = $('evVerdict').textContent;
+    clickEl(btnSimAuto);
+    T('sim[' + k + '] 一键正确曝光→ok', $('evVerdict').classList.contains('ok'), pv.slice(0, 22) + ' => ' + $('evVerdict').textContent);
+    T('sim[' + k + '] 三项偏差均为 ±0', /±0/.test($('simApStop').textContent) && /±0/.test($('simShStop').textContent) && /±0/.test($('simIsoStop').textContent), stopsText());
+    /* 分参数偏差之和 == 总偏差 */
+    var idx = simAp.indexOf(a.n), n2 = simAp[Math.min(simAp.length - 1, idx + 1)];
+    clickEl(chip($('simApChips'), 'f/' + n2));
+    var expAp = -2 * Math.log(n2 / a.n) / Math.LN2;
+    var gotAp = num($('simApStop').textContent);
+    var total = Math.abs(num($('evVerdict').textContent));
+    var sum = num($('simApStop').textContent) + num($('simShStop').textContent) + num($('simIsoStop').textContent);
+    T('sim[' + k + '] 光圈单步偏差准确', Math.abs(gotAp - expAp) < 0.06, 'expect ' + expAp.toFixed(2) + ' got ' + gotAp);
+    T('sim[' + k + '] 分项之和≈总偏差', Math.abs(Math.abs(sum) - total) < 0.11, 'sum=' + sum.toFixed(2) + ' total=' + total + ' (' + $('evVerdict').textContent + ')');
+    var all = document.getElementById('simAll');
+    T('sim[' + k + '] 亮度滤镜已应用', /brightness\(/.test(all.style.filter), all.style.filter);
+    clickEl(btnSimAuto);
+    var eqBtn = $('simEq').querySelector('.chip');
+    if(eqBtn){
+      clickEl(eqBtn);
+      T('sim[' + k + '] 等效曝光切换后仍正确', $('evVerdict').classList.contains('ok'), eqBtn.textContent + ' => ' + $('evVerdict').textContent);
+    } else T('sim[' + k + '] 等效曝光有候选', false, $('simEq').textContent.slice(0, 40));
+    clickEl(btnSimAuto);
+  });
+
+  /* A2 切场景体验 + 挑战可解性 */
+  Object.keys(simScenes).forEach(function(k){
+    /* 先把参数打乱到离谱，再切场景：应立即回到参考曝光 */
+    clickEl($('simApChips').children[0]); clickEl($('simShChips').children[6]); clickEl($('simIsoChips').children[0]);
+    var others = Object.keys(simScenes).filter(function(x){ return x !== simSceneKey; });
+    clickEl(Array.prototype.filter.call($('simSceneChips').children, function(c){ return c.dataset.k === others[0]; })[0]);
+    T('sim[' + others[0] + '] 切场景后直接回到参考曝光', $('evVerdict').classList.contains('ok') && $('simApChips').querySelector('.on') && $('simShChips').querySelector('.on') && $('simIsoChips').querySelector('.on'), $('evVerdict').textContent);
+    /* 连抽 12 次「新挑战」：每一题在当前参数下都不应已经达成 */
+    var preDone = 0;
+    for(var r = 0; r < 12; r++){ newChallenge(); if(simScenes[simSceneKey].ch[challengeIdx].c(simStops())) preDone++; }
+    T('sim[' + others[0] + '] 新挑战不会白送达成', preDone === 0, 'preDone=' + preDone + ' /12');
+  });
+  var unsolvable = [];
+  Object.keys(simScenes).forEach(function(k){
+    var sc = simScenes[k], ap0 = sim.ap, sh0 = sim.sh, iso0 = sim.iso;
+    simSceneKey = k;
+    sc.ch.forEach(function(c, ci){
+      var found = false;
+      simAp.forEach(function(n){ simSh.forEach(function(t){ simIso.forEach(function(g){
+        sim.ap = n; sim.sh = t; sim.iso = g;
+        var st = simStops();
+        if(!found && Math.abs(st) <= 1 && c.c(st)) found = true;
+      }); }); });
+      if(!found) unsolvable.push(k + '#' + (ci + 1));
+    });
+    sim.ap = ap0; sim.sh = sh0; sim.iso = iso0;
+  });
+  simSceneKey = 'sunny'; simToRef(); renderSimScene(); newChallenge(true); simUpdate();
+  T('模拟器：8 道挑战全部有解（档位内可达成）', unsolvable.length === 0, unsolvable.join(','));
+
+  /* E 灵感库 */
+  var bad = [];
+  ideas.forEach(function(it, i){
+    ideaOpen = i; renderIdeas();
+    var d = $('ideaList').querySelector('.idea-detail');
+    if(!d){ bad.push(i + ':no-detail'); return; }
+    var rows = d.querySelectorAll('tr').length, tips = d.querySelectorAll('.comp li').length;
+    var labels = Array.prototype.map.call(d.querySelectorAll('th'), function(th){ return th.textContent; }).join(',');
+    if(rows !== 5 || tips < 3 || labels !== '参考模式,光圈,快门,ISO,曝光补偿') bad.push(i + ':rows=' + rows + ',tips=' + tips + ',' + labels);
+    var link = d.querySelector('.idea-link');
+    var prevActive = JSON.stringify(active);
+    clickEl(link);
+    var gok = allGuides.every(function(g){ return (it.g.indexOf(g.key) >= 0) === !!active[g.key]; });
+    if(!gok) bad.push(i + ':guides ' + link.textContent);
+    it.g.forEach(function(g){ if(link.textContent.indexOf(guideNamesOf([g])) < 0) bad.push(i + ':name ' + g); });
+    if(!document.getElementById('tab-cam').classList.contains('active')) bad.push(i + ':tab-not-switched');
+    active = JSON.parse(prevActive);
+  });
+  ideaOpen = -1; renderIdeas();
+  T('灵感库 36 条：参数表+构图建议+应用参考线+跳转取景', bad.length === 0, bad.join('; '));
+  T('灵感库已无旧元素', !$('btnPractice') && !$('jTotal') && !$('journalList'));
+  var catsBad = ideas.filter(function(it){ return ideaCats.indexOf(it.c) < 0; }).length;
+  ideaCats.forEach(function(c){ ideaCat = c; renderIdeas(); var n = $('ideaList').querySelectorAll('.idea').length; if(c !== '全部' && n !== ideas.filter(function(x){ return x.c === c; }).length) catsBad++; });
+  ideaCat = '全部'; renderIdeas();
+  T('灵感库分类筛选数量正确', catsBad === 0, 'bad=' + catsBad);
+
+  /* F 构图方案 */
+  var n0 = 0; cscCats.forEach(function(c){ cscCat = c; renderCsc(); var n = $('cscList').querySelectorAll('.csc-card').length; if(!n) n0++; });
+  T('构图方案：6 个分类均有卡片', n0 === 0);
+  cscCat = '全部'; renderCsc();
+  var cards = $('cscList').querySelectorAll('.csc-card');
+  T('构图方案：全部=8 张', cards.length === 8, 'n=' + cards.length);
+  var undef = Array.prototype.filter.call(cards, function(cd){ return /undefined/.test(cd.innerHTML) || !cd.querySelector('svg'); }).length;
+  T('构图方案：卡片含示意图且无 undefined', undef === 0, 'bad=' + undef);
+  var sbad = [];
+  compSchemes.forEach(function(s){
+    var b = Array.prototype.filter.call($('cscList').querySelectorAll('.idea-link'), function(x){ return x.dataset.k === s.key; })[0];
+    clickEl(b);
+    if(!allGuides.every(function(g){ return (s.g.indexOf(g.key) >= 0) === !!active[g.key]; })) sbad.push(s.key);
+    if(s.suits.some(function(c){ return cscCats.indexOf(c) < 0; })) sbad.push(s.key + ':suits');
+  });
+  T('构图方案：8 张卡应用参考线正确', sbad.length === 0, sbad.join(','));
+
+  /* G 安全快门 */
+  var ssBad = [];
+  [[16, 24, 30, 3, 4], [24, 36, 60, 5, 8], [35, 53, 60, 7, 8], [50, 75, 125, 9, 15]].forEach(function(r){
+    clickEl(chip($('ssFL'), r[0] + 'mm'));
+    var o1 = $('ssOut').textContent;
+    if(o1.indexOf('1/' + r[1] + 's') < 0 || o1.indexOf('≥1/' + r[2] + 's') < 0) ssBad.push('off ' + r[0] + ': ' + o1);
+    clickEl(chip($('ssVr'), '开 VR（约慢 3 档）'));
+    var o2 = $('ssOut').textContent;
+    if(o2.indexOf('1/' + r[3] + 's') < 0 || o2.indexOf('≥1/' + r[4] + 's') < 0) ssBad.push('on ' + r[0] + ': ' + o2);
+    clickEl(chip($('ssVr'), '手持（关 VR）'));
+    if(saved.ssF !== r[0]) ssBad.push('persist ' + r[0]);
+  });
+  T('安全快门：4 焦段×VR 开关计算+持久化', ssBad.length === 0, ssBad.join('; '));
+
+  /* H EV 表：解析参数反算 EV100 校验 */
+  var evBad = [];
+  evRows.forEach(function(r){
+    var m = /f\/([\d.]+) · 1\/(\d+)s · ISO(\d+)/.exec(r.ex);
+    var ev = 2 * Math.log(parseFloat(m[1])) / Math.LN2 + Math.log(parseInt(m[2], 10)) / Math.LN2 - Math.log(parseInt(m[3], 10) / 100) / Math.LN2;
+    if(Math.abs(ev - parseFloat(r.ev)) > 0.25) evBad.push('EV' + r.ev + '(' + r.light + ') 实算 ' + ev.toFixed(2));
+  });
+  T('EV 速查表：10 行参数反算与 EV 标注一致', evBad.length === 0, evBad.join('; '));
+  T('EV 速查表渲染行数', $('evTable').querySelectorAll('tr').length === evRows.length + 2, 'rows=' + $('evTable').querySelectorAll('tr').length);
+
+  /* I 课程完成（不再依赖日志） */
+  var lb = document.querySelector('#lessonList .lesson button') || document.querySelector('.lesson button');
+  if(lb){ clickEl(lb); T('课程完成按钮可用', /已完成/.test(lb.textContent), lb.textContent); }
+
+  var fails = R.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
+  R.unshift('SUMMARY | total=' + R.length + ' fails=' + fails.length);
+  var pre = document.createElement('pre'); pre.id = '__r'; pre.textContent = R.join('\n'); document.body.appendChild(pre);
+} catch(e) {
+  var pre = document.createElement('pre'); pre.id = '__r'; pre.textContent = 'HARNESS-ERROR | ' + e.message + '\n' + e.stack; document.body.appendChild(pre);
+}
+'''
+marker = '})();\n</script>\n</body>'
+assert src.count(marker) == 1, 'IIFE tail marker not found'
+test_html = src.replace(marker, TEST_JS + '\n' + marker)
+tp = os.path.join(R, '_test.html')
+open(tp, 'w', encoding='utf-8').write(test_html)
+
+edge = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+out = subprocess.run([edge, '--headless=new', '--disable-gpu', '--no-first-run', '--virtual-time-budget=6000',
+                      '--window-size=420,900', '--dump-dom', 'http://127.0.0.1:8391/_test.html'],
+                     capture_output=True, timeout=90)
+html = out.stdout.decode('utf-8', 'replace')
+m = re.search(r'<pre id="__r">(.*?)</pre>', html, re.S)
+print('==== TEST RESULTS ====')
+print(m.group(1) if m else 'NO RESULT BLOCK; dom len=%d; stderr=%s' % (len(html), out.stderr.decode('utf-8','replace')[-600:]))
