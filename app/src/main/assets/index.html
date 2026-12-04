@@ -190,6 +190,33 @@
   .lesson .lesson-body ul{margin:8px 0;padding-left:18px}
   .lesson .lesson-body li{margin:6px 0}
 
+  /* ---------- 融合模块：实时监看 / 影调库 / 联机助手 ---------- */
+  #monCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  #scopeCanvas{width:100%;height:96px;display:block;border-radius:9px;background:#0b1017;border:1px solid var(--line);margin-top:9px}
+  .mon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+  .mon-stats div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 4px;text-align:center}
+  .mon-stats b{display:block;font-size:16px;color:var(--accent);line-height:1.3}
+  .mon-stats span{font-size:10px;color:var(--muted)}
+  .tone-card{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:8px 9px;
+    border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-top:6px;cursor:pointer}
+  .tone-card.on{border-color:var(--accent);background:var(--accent-soft)}
+  .tone-card svg{width:64px;height:38px;display:block;background:var(--stage);border-radius:6px}
+  .tone-card b{font-size:12.5px;color:var(--ink);display:block;line-height:1.4}
+  .tone-card em{font-style:normal;font-size:10px;color:var(--muted)}
+  .tone-detail{margin-top:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:11px}
+  .tone-detail h3{margin:0 0 4px;font-size:15px}
+  .tone-detail h3 code{font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 5px;margin-left:5px}
+  .tone-detail p{margin:5px 0;font-size:12px;line-height:1.75;color:#c9d2de}
+  .tone-curve{width:100%;height:110px;display:block;margin:8px 0}
+  #toneCanvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:var(--stage);margin-top:8px}
+  .tone-slots{width:100%;border-collapse:collapse;font-size:12px;margin-top:9px}
+  .tone-slots th,.tone-slots td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+  .tone-slots th{color:var(--muted);font-size:11px;width:3.4em}
+  .tone-slots select{width:100%;max-width:260px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px;font:inherit;font-size:12px}
+  .ptp-pre{white-space:pre-wrap;word-break:break-all;background:#0b1017;border:1px solid var(--line);border-radius:10px;
+    padding:11px;font-size:11.5px;line-height:1.8;color:#cfe3f5;margin-top:9px;font-family:ui-monospace,Consolas,monospace}
+  .ext-link{display:inline-flex;align-items:center;gap:5px;color:var(--accent);background:var(--accent-soft);
+    border:1px solid rgba(246,168,33,.35);border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;margin:4px 6px 0 0}
   /* ---------- 曝光模拟器 ---------- */
   .sim-scene{width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
   .sim-scene svg{display:block;width:100%;height:100%}
@@ -295,6 +322,7 @@
     <div id="stage" class="stage ratio-3-2">
       <video id="cam" autoplay playsinline muted></video>
       <img id="photo" alt="已选择的参考照片">
+      <canvas id="monCanvas" aria-hidden="true"></canvas>
       <div id="empty" class="empty">
         <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -340,6 +368,7 @@
       <button data-h="edge">边缘</button>
       <button data-h="level">水平</button>
       <button data-h="min">极简</button>
+      <button data-h="mon">监看</button>
       <button data-h="shot" class="hud-shot" title="保存带参考线的快照">◉</button>
     </div>
     <div id="tapHint">参考线已隐藏 · 点击画面恢复</div>
@@ -386,6 +415,19 @@
         <div class="chips" id="cropChips" style="flex:1;justify-content:flex-end"></div>
       </div>
       <p class="sub" style="margin:8px 0 0">选题材会自动推荐组合；点击画面可临时隐藏参考线看清真实效果。颜色会同步到「保存练习快照」。</p>
+    </section>
+
+    <section class="panel">
+      <h2>实时监看工具 <sup>[8]</sup></h2>
+      <p class="sub">取自帧澈 ZENCHE 的监看思路，改为在<b>本机画面</b>上实时计算：RGB 直方图/波形、峰值对焦、斑马纹、假色。开启摄像头或选择照片后生效。全部为本地预览处理，<b>不写入机身设置，也不改动原片</b>。</p>
+      <div class="chips" id="monChips"></div>
+      <canvas id="scopeCanvas" width="320" height="96"></canvas>
+      <div class="mon-stats">
+        <div><b id="monOver">—</b><span>过曝像素</span></div>
+        <div><b id="monUnder">—</b><span>欠曝像素</span></div>
+        <div><b id="monMean">—</b><span>平均亮度</span></div>
+      </div>
+      <p class="sub" style="margin:8px 0 0">提示：斑马纹阈值 93% 亮度、峰值对焦为边缘检测近似，用于练习判断，不等同于机身斑马/峰值。</p>
     </section>
 
     <section class="panel">
@@ -492,6 +534,61 @@
     </section>
 
     <section class="panel">
+      <h2>影调曲线库 · Z30 写入端数据 <sup>[7]</sup></h2>
+      <p class="sub">内置 40 套影调曲线，参数来自开源项目 1dlut-z30-filters（MIT）。<b>本页不写入相机</b>：这里用来「先预览、再决定写哪个槽」。选一张照片，看曲线套上去的影调；下面的 C1–C9 只是写前规划表，真正写入需要 USB OTG + 写入端 App。</p>
+      <div class="chips" id="toneCats"></div>
+      <div id="toneList"></div>
+      <div id="toneDetail"></div>
+      <div class="tone-preview">
+        <div class="actions" style="margin:10px 0 4px">
+          <label class="btn" for="toneFile">选择照片</label>
+          <input id="toneFile" type="file" accept="image/*" hidden>
+          <button id="toneDownload" class="mini-btn">下载 PNG</button>
+          <button class="ext-link" data-ext="https://github.com/haotiandi1011-lgtm/1dlut-z30-filters/releases">打开写入端下载页</button>
+        </div>
+        <div class="slider">前后分界 <input id="toneSplit" type="range" min="0" max="100" value="50"><b id="toneSplitOut" style="min-width:3em;text-align:right;color:var(--ink)">50%</b></div>
+        <canvas id="toneCanvas" width="800" height="533"></canvas>
+        <p id="toneNote" class="sub" style="margin:8px 0 0">曲线为单通道 256 点影调映射（与机身 614 字节载荷的 1D 曲线同口径）；饱和度/锐化/清晰度随曲线写入机身，本地预览只套影调，不模拟这三项。</p>
+      </div>
+      <div id="toneSlots"></div>
+    </section>
+
+    <section class="panel">
+      <h2>联机助手 · PTP/IP 与无线收件 <sup>[8]</sup></h2>
+      <p class="sub">整理自帧澈 ZENCHE 的相机档案与连接文档，方便你在两台设备间对参数。本页只生成文字参数与命令，不连接相机、不监听端口。</p>
+      <table class="kv">
+        <tr><th>Z30 身份</th><td>USB Vendor ID <b>0x04B0</b>，Product ID <b>0x0452</b>（EXPEED 6）</td></tr>
+        <tr><th>PTP/IP</th><td>默认端口 <b>15740</b>；AP 直连时相机常见地址 <b>192.168.1.1</b>，STA 局域网用路由器分配的地址</td></tr>
+        <tr><th>无线收件</th><td>FTP/PASV <b>2121</b>（nikonlink / nikonlink）；HTTP PUT/POST 与 WebDAV <b>8080</b>，Basic Auth 同组凭据</td></tr>
+        <tr><th>安全</th><td>这些入口没有 TLS，只在可信局域网临时开启，用完关闭，不要暴露到公网</td></tr>
+      </table>
+      <div class="slider" style="flex-wrap:wrap;gap:8px">相机 IP <input id="ptpCamIp" type="text" value="192.168.1.1" style="width:9em">
+        本机 IP <input id="ptpDevIp" type="text" value="192.168.1.20" style="width:9em">
+        <button id="ptpGen" class="mini-btn primary">生成参数</button>
+        <button id="ptpCopy" class="mini-btn">复制</button>
+      </div>
+      <pre class="ptp-pre" id="ptpCmds"></pre>
+      <table class="kv">
+        <tr><th>快门速度</th><td><code>0x500D ExposureTime</code> — P/A 模式由相机控制</td></tr>
+        <tr><th>光圈</th><td><code>0x5007 FNumber</code> — P/S 模式由相机控制</td></tr>
+        <tr><th>ISO</th><td><code>0x500F ExposureIndex</code></td></tr>
+        <tr><th>曝光补偿</th><td><code>0x5010 ExposureBiasCompensation</code> — M 模式不作为快门/光圈控制</td></tr>
+        <tr><th>对焦模式</th><td><code>0x500A FocusMode</code>；实时取景回退 <code>0xD061</code></td></tr>
+        <tr><th>优化校准</th><td><code>0xD200 Active Picture Control</code> — 与上面 C1–C9 影调写入对应</td></tr>
+      </table>
+      <p style="font-size:12.5px;line-height:1.9;color:#c9d2de;margin:10px 0 0"><b>USB 连接前五步</b><br>
+        1 · 退出 NX Tether / Camera Control Pro / 系统照片导入等占用 PTP 的软件<br>
+        2 · 用数据线直连，首次排查不要经过扩展坞<br>
+        3 · 打开联机 App 并允许 USB 访问<br>
+        4 · 等实时取景出现后再改参数或按快门<br>
+        5 · 确认照片已入库，再断开相机</p>
+      <div style="margin-top:8px">
+        <button class="ext-link" data-ext="https://github.com/Tauber01/ZENCHE/releases">打开 ZENCHE 下载页</button>
+        <button class="ext-link" data-ext="https://github.com/Tauber01/ZENCHE/blob/main/docs/NIKON_TERMINOLOGY.md">查看术语映射原文</button>
+      </div>
+    </section>
+
+    <section class="panel">
       <h2>新手参数速查（Z30 顶部模式拨盘）<sup>[5]</sup></h2>
       <table class="kv">
         <tr><th>AUTO</th><td>全自动，即取即拍。新手第一周建议就用它，先专注构图。</td></tr>
@@ -567,6 +664,10 @@
         对焦区域选择；i 菜单；自定义控制 f2/g2）：https://onlinemanual.nikonimglib.com/z30/zh-cn/</li>
       <li>[6] 黄金时刻/蓝调时刻按太阳高度角估算（黄金 ≈ 太阳高度 +6°～-4°，蓝调 ≈ -4°～-8°），
         使用简化天文公式，未含大气折射与海拔修正，误差约 ±5 分钟；时区取设备本地时区。</li>
+      <li>[7] 影调曲线参数与写入口径：haotiandi1011-lgtm/1dlut-z30-filters（MIT），z30fit/presets.py 的 40 套 BUILTIN 规格；
+        曲线公式在该项目 curve_from_spec 基础上等价改写为 JavaScript：https://github.com/haotiandi1011-lgtm/1dlut-z30-filters</li>
+      <li>[8] 联机参数与监看思路：Tauber01/ZENCHE（帧澈，MIT）README 与 docs/NIKON_TERMINOLOGY.md。
+        本项目仅复用公开事实与术语映射，没有复制其原生代码；本地监看为简化实现：https://github.com/Tauber01/ZENCHE</li>
     </ol>
     <p style="font-size:12px;color:var(--muted);margin:10px 0 0">
       手机摄像头取景仅用于构图练习与思路参考，实际取景范围以 Z30 显示屏为准。
@@ -574,7 +675,7 @@
     </p>
   </details>
 
-  <footer>Z30 构图取景器 PRO v4.4 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
+  <footer>Z30 构图取景器 PRO v4.5 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
 </div>
 <script>
 (function(){
@@ -600,7 +701,9 @@ function save(){
       gcolor: gcolor, crop: currentCrop, topic: currentTopic, focal: currentFocal,
       checklist: checkState, lessons: lessonsDone, ideas: ideasDone,
       scene: currentScene, sim: { k: simSceneKey, ap: sim.ap, sh: sim.sh, iso: sim.iso },
-      ssF: ssF
+      ssF: ssF,
+      tone: { id: toneId, cat: toneCat, slots: toneSlots },
+      mon: monState
     }));
   } catch(e){}
 }
@@ -2423,6 +2526,359 @@ $('evTable').innerHTML = '<tr><th>光线条件</th><th>EV</th><th>参考参数</
   + '<tr><td colspan="3" style="color:var(--muted);font-size:11.5px;line-height:1.6">'
   + '同一 EV 下参数可互换（等效曝光）：开大一档光圈，就用快门快一档或 ISO 降一档来抵消，三者任意组合只要总量不变，亮度就不变。'
   + '到「工具」Tab 的曝光三角模拟里亲手换算一遍，手感来得更快。</td></tr>';
+
+/* ================= 融合：实时监看工具（ZENCHE 思路 [8]） ================= */
+var monState = (saved.mon && typeof saved.mon === 'object') ? saved.mon :
+  { hist:true, wave:false, peak:false, zebra:false, falseC:false };
+var monRunning = false, monLast = 0, monSamp = null, monSctx = null, monOverlay = null, monOctx = null;
+var monNames = [['hist','直方图'],['wave','RGB 波形'],['peak','峰值对焦'],['zebra','斑马纹'],['falseC','假色']];
+function monIsOn(){ return monNames.some(function(x){ return !!monState[x[0]]; }); }
+function renderMonChips(){
+  var box = $('monChips'); box.innerHTML = '';
+  monNames.forEach(function(x){
+    var b = document.createElement('button');
+    b.className = 'chip small' + (monState[x[0]] ? ' on' : '');
+    b.textContent = x[1]; b.dataset.m = x[0];
+    b.addEventListener('click', function(){ monState[x[0]] = !monState[x[0]]; renderMonChips(); monStart(); save(); });
+    box.appendChild(b);
+  });
+  var c = document.querySelector('[data-h="mon"]');
+  if(c) c.classList.toggle('on', monIsOn());
+}
+function monSource(){
+  var v = $('cam'), p = $('photo');
+  if($('stage').classList.contains('has-photo')){
+    return (p && p.complete && p.naturalWidth) ? p : null;
+  }
+  return (v && v.readyState >= 2 && v.videoWidth) ? v : null;
+}
+function monStart(){
+  if(monIsOn() && !monRunning){ monRunning = true; requestAnimationFrame(monLoop); }
+  if(!monIsOn()){
+    monRunning = false;
+    $('monCanvas').getContext('2d').clearRect(0,0,$('monCanvas').width,$('monCanvas').height);
+    var sc = $('scopeCanvas').getContext('2d');
+    sc.clearRect(0,0,320,96);
+    ['monOver','monUnder','monMean'].forEach(function(id){ $(id).textContent = '—'; });
+  }
+}
+function monInitBuffers(){
+  if(monSamp) return;
+  monSamp = document.createElement('canvas'); monSamp.width = 160; monSamp.height = 90;
+  monSctx = monSamp.getContext('2d', { willReadFrequently:true });
+  monOverlay = document.createElement('canvas'); monOverlay.width = 160; monOverlay.height = 90;
+  monOctx = monOverlay.getContext('2d');
+}
+function monFalseColor(l){
+  var st = [[0,0,0,90],[0.18,0,120,190],[0.35,0,200,150],[0.5,140,220,70],
+            [0.7,250,220,40],[0.88,250,90,30],[1,255,255,255]];
+  for(var i=1;i<st.length;i++){
+    if(l <= st[i][0]){
+      var a = st[i-1], b = st[i], t = (l-a[0])/(b[0]-a[0]||1);
+      return [a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t, a[3]+(b[3]-a[3])*t];
+    }
+  }
+  return [255,255,255];
+}
+function monLoop(ts){
+  if(!monRunning || !monIsOn()){ monRunning = false; return; }
+  requestAnimationFrame(monLoop);
+  if(ts - monLast < 110) return;
+  monLast = ts;
+  var src = monSource();
+  if(!src) return;
+  monInitBuffers();
+  try { monSctx.drawImage(src, 0, 0, 160, 90); } catch(e){ return; }
+  var d;
+  try { d = monSctx.getImageData(0,0,160,90); } catch(e){ return; }
+  var p = d.data, n = p.length/4;
+  var hist = new Array(64).fill(0), hr = new Array(64).fill(0), hg = new Array(64).fill(0), hb = new Array(64).fill(0);
+  var colMin = new Array(64).fill(1), colMax = new Array(64).fill(0);
+  var over = 0, under = 0, sum = 0;
+  var gray = new Float32Array(n);
+  for(var i=0;i<n;i++){
+    var k=i*4, r=p[k]/255, g=p[k+1]/255, b=p[k+2]/255;
+    var l = 0.2126*r + 0.7152*g + 0.0722*b;
+    gray[i] = l; sum += l;
+    if(l > 0.93) over++; if(l < 0.06) under++;
+    var bi = Math.min(63, (l*63)|0); hist[bi]++;
+    hr[Math.min(63,(r*63)|0)]++; hg[Math.min(63,(g*63)|0)]++; hb[Math.min(63,(b*63)|0)]++;
+    var cx = Math.min(63, ((i%160)*64/160)|0);
+    if(l<colMin[cx]) colMin[cx]=l; if(l>colMax[cx]) colMax[cx]=l;
+  }
+  $('monOver').textContent = (over/n*100).toFixed(1) + '%';
+  $('monUnder').textContent = (under/n*100).toFixed(1) + '%';
+  $('monMean').textContent = Math.round(sum/n*100) + '%';
+
+  /* 示波器：直方图 + 波形 */
+  var sc = $('scopeCanvas').getContext('2d');
+  sc.clearRect(0,0,320,96);
+  sc.fillStyle = '#0b1017'; sc.fillRect(0,0,320,96);
+  if(monState.hist){
+    var mx = Math.max(1, Math.max.apply(null, hist));
+    for(var j=0;j<64;j++){
+      var h = hist[j]/mx*88;
+      sc.fillStyle = 'rgba(210,225,240,.34)'; sc.fillRect(j*5, 94-h, 5, h);
+      [hr,hg,hb].forEach(function(col,ci){
+        var hh = col[j]/mx*88;
+        sc.fillStyle = ['rgba(255,90,90,.55)','rgba(90,220,120,.5)','rgba(90,150,255,.5)'][ci];
+        sc.fillRect(j*5, 94-hh, 5, Math.min(hh,2));
+      });
+    }
+  }
+  if(monState.wave){
+    sc.strokeStyle = 'rgba(255,255,255,.28)'; sc.lineWidth = 1;
+    for(var q=0;q<64;q++){
+      var x=q*5+2;
+      sc.beginPath(); sc.moveTo(x, 92-colMax[q]*88); sc.lineTo(x, 92-colMin[q]*88); sc.stroke();
+    }
+    [[hr,'#ff5a5a'],[hg,'#5adc78'],[hb,'#5a96ff']].forEach(function(pair){
+      sc.strokeStyle = pair[1]; sc.lineWidth = 1; sc.beginPath();
+      for(var q2=0;q2<64;q2++){
+        var s=0,c=0;
+        for(var z=0;z<64;z++){ s+=z*pair[0][z]; c+=pair[0][z]; }
+        var yy = 92 - (c ? (s/c)/63*88 : 0);
+        if(q2===0) sc.moveTo(q2*5+2, yy); else sc.lineTo(q2*5+2, yy);
+      }
+      sc.stroke();
+    });
+  }
+
+  /* 叠层：峰值 / 斑马 / 假色 */
+  var od = monOctx.createImageData(160,90), op = od.data;
+  var anyOverlay = monState.peak || monState.zebra || monState.falseC;
+  if(anyOverlay){
+    for(var y=1;y<89;y++) for(var x=1;x<159;x++){
+      var idx=y*160+x, o=idx*4;
+      if(monState.peak){
+        var gx = gray[idx+1]-gray[idx-1], gy = gray[idx+160]-gray[idx-160];
+        if(Math.sqrt(gx*gx+gy*gy) > 0.13){ op[o]=70; op[o+1]=255; op[o+2]=110; op[o+3]=210; }
+      }
+      if(monState.zebra && gray[idx] > 0.93){
+        var stripe = ((x+y)%10)<5;
+        op[o]=stripe?255:20; op[o+1]=stripe?224:20; op[o+2]=0; op[o+3]=190;
+      }
+      if(monState.falseC){
+        var fc = monFalseColor(gray[idx]);
+        op[o]=fc[0]; op[o+1]=fc[1]; op[o+2]=fc[2]; op[o+3]=125;
+      }
+    }
+    monOctx.putImageData(od,0,0);
+    var mc = $('monCanvas');
+    if(mc.width !== src.clientWidth || mc.height !== src.clientHeight){
+      mc.width = Math.max(1, src.clientWidth); mc.height = Math.max(1, src.clientHeight);
+    }
+    var mctx = mc.getContext('2d');
+    mctx.clearRect(0,0,mc.width,mc.height);
+    mctx.imageSmoothingEnabled = false;
+    mctx.drawImage(monOverlay,0,0,mc.width,mc.height);
+  } else {
+    $('monCanvas').getContext('2d').clearRect(0,0,$('monCanvas').width,$('monCanvas').height);
+  }
+}
+renderMonChips();
+var monHud = document.querySelector('[data-h="mon"]');
+if(monHud) monHud.addEventListener('click', function(){ monStart(); });
+if(monIsOn()) monStart();
+
+/* ================= 融合：联机助手（ZENCHE 参数 [8]） ================= */
+function ptpGenerate(){
+  var cam = ($('ptpCamIp').value || '').trim() || '192.168.1.1';
+  var dev = ($('ptpDevIp').value || '').trim() || '192.168.1.20';
+  var f = 'DSC_0001.NEF';
+  $('ptpCmds').textContent = [
+    '# 1 · PTP/IP 相机控制（AP 直连常见地址）',
+    'tcp://' + cam + ':15740',
+    '',
+    '# 2 · FTP/PASV 收件（相机 → 本机）',
+    'ftp://' + dev + ':2121   用户 nikonlink / 密码 nikonlink',
+    '',
+    '# 3 · HTTP 上传（Basic Auth 同组凭据）',
+    'curl --user nikonlink:nikonlink --upload-file ' + f + ' http://' + dev + ':8080/upload/' + f,
+    '',
+    '# 4 · WebDAV PUT',
+    'PUT http://' + dev + ':8080/' + f + '   (Basic Auth: nikonlink / nikonlink)',
+    '',
+    '# 注意：无线收件无 TLS，仅可信局域网临时开启'
+  ].join('\n');
+}
+$('ptpGen').addEventListener('click', ptpGenerate);
+$('ptpCopy').addEventListener('click', function(){
+  var t = $('ptpCmds').textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ setNote('参数已复制'); }, function(){ setNote('复制失败，请长按文字手动复制'); });
+  } else { setNote('当前环境不支持一键复制，请长按文字复制'); }
+});
+ptpGenerate();
+
+/* 外部链接：APK 内交给系统浏览器，网页中新标签打开 */
+function openExt(url){
+  if(window.Z30Bridge && typeof window.Z30Bridge.openExternal === 'function'){ window.Z30Bridge.openExternal(url); }
+  else { window.open(url, '_blank'); }
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a[href^="http"]');
+  if(a){ e.preventDefault(); openExt(a.href); return; }
+  var x = e.target.closest('[data-ext]');
+  if(x){ e.preventDefault(); openExt(x.dataset.ext); }
+});
+
+/* ================= 融合：影调曲线库 + 预览台（1dlut 数据 [7]） ================= */
+var tonePresets = [{"id":"neutral","name":"中性直出","cam":"NEUTRAL","desc":"不做任何改动，用来对照","spec":{},"params":{},"cat":"通用"},{"id":"soft-portrait","name":"柔和人像","cam":"SOFT-PORTRAIT","desc":"抬暗部、缓高光，皮肤不容易死白","spec":{"black":0.045,"white":0.965,"gamma":1.02,"contrast":-0.18,"shoulder":0.35,"toe":0.4},"params":{},"cat":"人像"},{"id":"bright-clear","name":"明亮通透","cam":"BRIGHT-CLEAR","desc":"中间调整体提亮，适合室内和阴天","spec":{"black":0.02,"white":1.0,"gamma":0.86,"contrast":0.05,"shoulder":0.15},"params":{},"cat":"风光"},{"id":"hard-street","name":"硬朗街头","cam":"HARD-STREET","desc":"强 S 曲线，暗部压深、高光提亮，适合光影强烈","spec":{"black":0.0,"white":0.995,"gamma":1.0,"contrast":0.42,"shoulder":0.25},"params":{},"cat":"街拍"},{"id":"faded-soft","name":"柔和褪色","cam":"FADED-SOFT","desc":"抬黑压白，反差低，老照片那种蒙一层灰","spec":{"black":0.075,"white":0.93,"gamma":1.04,"contrast":-0.12,"shoulder":0.3},"params":{},"cat":"清淡"},{"id":"cinema-dark","name":"电影暗调","cam":"CINEMA-DARK","desc":"压暗整体、高光缓慢滚降，夜景和室内氛围","spec":{"black":0.0,"white":0.97,"gamma":1.18,"contrast":0.12,"shoulder":0.55},"params":{},"cat":"夜景"},{"id":"retro-grey","name":"复古灰调","cam":"RETRO-GREY","desc":"大幅抬黑，几乎没有纯黑，适合纪实","spec":{"black":0.11,"white":0.95,"gamma":1.0,"contrast":-0.25,"shoulder":0.2},"params":{},"cat":"黑白"},{"id":"backlight","name":"逆光柔化","cam":"BACKLIGHT","desc":"只压高光不动暗部，逆光和大光比场景","spec":{"black":0.0,"white":0.985,"gamma":0.98,"contrast":0.0,"shoulder":0.7},"params":{},"cat":"夜景"},{"id":"crisp-doc","name":"硬朗纪实","cam":"CRISP-DOC","desc":"趾部陡、暗部扎实，适合街拍和人文","spec":{"black":0.0,"white":0.99,"gamma":0.95,"contrast":0.3,"shoulder":0.2,"toe":0.5},"params":{},"cat":"街拍"},{"id":"light-film","name":"轻胶片","cam":"LIGHT-FILM","desc":"轻 S 加轻微抬黑，最接近常见胶片曲线的形态","spec":{"black":0.032,"white":0.975,"gamma":1.0,"contrast":0.22,"shoulder":0.28,"toe":0.2},"params":{},"cat":"街拍"},{"id":"highlight-rolloff","name":"高光滚降","cam":"HIGHLIGHT-ROLLOFF","desc":"只处理高光，暗部原样，适合白色主体","spec":{"black":0.0,"white":1.0,"gamma":1.0,"contrast":-0.05,"shoulder":0.85},"params":{},"cat":"风光"},{"id":"deep-low","name":"深沉低调","cam":"DEEP-LOW","desc":"中间调压暗，画面沉，适合夜景和静物","spec":{"black":0.01,"white":0.98,"gamma":1.22,"contrast":0.18,"shoulder":0.35},"params":{},"cat":"夜景"},{"id":"classic-neg","name":"经典负片 · 抬黑中反差","cam":"CLASSIC-NEG","desc":"影调近似：抬黑、中高反差。不含色彩与颗粒","spec":{"black":0.055,"white":0.97,"gamma":1.05,"contrast":0.28,"shoulder":0.3,"toe":0.25},"params":{},"cat":"通用"},{"id":"soft-shoulder","name":"柔肩人像 · 低反差","cam":"SOFT-SHOULDER","desc":"影调近似：低反差、柔肩，皮肤不易死白。不含色彩","spec":{"black":0.035,"white":0.975,"gamma":1.0,"contrast":-0.14,"shoulder":0.4,"toe":0.35},"params":{},"cat":"人像"},{"id":"deep-landscape","name":"深影风光 · 强 S","cam":"DEEP-LANDSCAPE","desc":"影调近似：强 S、深影。注意：只有影调，没有高饱和","spec":{"black":0.0,"white":0.99,"gamma":1.04,"contrast":0.5,"shoulder":0.22,"toe":0.3},"params":{},"cat":"风光"},{"id":"mid-contrast","name":"中强反差 · 轻抬黑","cam":"MID-CONTRAST","desc":"影调近似：中强 S、轻抬黑。不含暖色","spec":{"black":0.03,"white":0.98,"gamma":1.02,"contrast":0.34,"shoulder":0.26,"toe":0.2},"params":{},"cat":"通用"},{"id":"faded-portrait","name":"褪色人像 · 柔肩","cam":"FADED-PORTRAIT","desc":"影调近似：抬黑、低反差、柔肩。不含肤色处理","spec":{"black":0.06,"white":0.96,"gamma":1.0,"contrast":-0.2,"shoulder":0.32,"toe":0.4},"params":{},"cat":"人像"},{"id":"mono-hard","name":"黑白 · 强对比","cam":"MONO-HARD","desc":"影调近似：强对比。配合机身黑白模式用","spec":{"black":0.0,"white":0.995,"gamma":1.1,"contrast":0.55,"shoulder":0.18,"toe":0.4},"params":{},"cat":"黑白"},{"id":"modern-color","name":"现代彩色 · S 形轻抬黑","cam":"MODERN-COLOR","desc":"影调近似：S 形 + 轻抬黑。不含色彩","spec":{"black":0.028,"white":0.975,"gamma":1.0,"contrast":0.24,"shoulder":0.3,"toe":0.22},"params":{},"cat":"风光"},{"id":"deep-fade","name":"大幅褪色 · 压白","cam":"DEEP-FADE","desc":"影调近似：大幅抬黑压白。不含去饱和","spec":{"black":0.09,"white":0.93,"gamma":1.02,"contrast":-0.16,"shoulder":0.28},"params":{},"cat":"清淡"},{"id":"fl25-cool-mute","name":"胶片 25 · 低饱和冷调","cam":"FL25-COOL","desc":"影调近似：低反差 + 抬黑 + 压高光，观感偏冷偏淡。饱和度 -2 随曲线写入；真正的冷色要把机身白平衡往低色温调","spec":{"black":0.045,"white":0.96,"gamma":1.06,"contrast":-0.1,"shoulder":0.35,"toe":0.3},"params":{"sat":-2,"sharp":1,"clarity":0},"cat":"清淡"},{"id":"fl26-warm-mute","name":"胶片 26 · 低饱和暖调","cam":"FL26-WARM","desc":"影调近似：轻抬黑、中间调略提亮，饱和度压低但暗部不发灰。不含暖色偏移","spec":{"black":0.05,"white":0.97,"gamma":0.97,"contrast":-0.05,"shoulder":0.3,"toe":0.28},"params":{"sat":-1.5,"sharp":1.5,"clarity":0},"cat":"人像"},{"id":"fl27-flat-mute","name":"胶片 27 · 极低饱和","cam":"FL27-FLAT","desc":"影调近似：几乎全平的曲线 + 压白，饱和度 -3 到底。想要灰片质感用它","spec":{"black":0.03,"white":0.94,"gamma":1.0,"contrast":-0.22,"shoulder":0.25,"toe":0.2},"params":{"sat":-3,"sharp":0.5,"clarity":-0.5},"cat":"清淡"},{"id":"fl28-pale-mute","name":"胶片 28 · 淡颜低饱和","cam":"FL28-PALE","desc":"影调近似：中间调提亮 + 低反差，皮肤不容易死白。肤色本身不处理","spec":{"black":0.06,"white":0.975,"gamma":0.93,"contrast":-0.12,"shoulder":0.3,"toe":0.35},"params":{"sat":-1.75,"sharp":1,"clarity":-0.25},"cat":"人像"},{"id":"fl29-grey-mute","name":"胶片 29 · 灰调低饱和","cam":"FL29-GREY","desc":"影调近似：大幅抬黑压白，整幅片子蒙一层灰。饱和度 -2.25","spec":{"black":0.085,"white":0.92,"gamma":1.03,"contrast":-0.18,"shoulder":0.26,"toe":0.24},"params":{"sat":-2.25,"sharp":0.75,"clarity":-0.75},"cat":"清淡"},{"id":"fl30-cool-flat","name":"胶片 30 · 冷调平光","cam":"FL30-COOL","desc":"影调近似：平光低反差、高光缓收，阴天和棚拍最稳。冷色靠白平衡，曲线只管明暗","spec":{"black":0.02,"white":0.955,"gamma":1.02,"contrast":-0.08,"shoulder":0.45,"toe":0.2},"params":{"sat":-1,"sharp":1.5,"clarity":0},"cat":"风光"},{"id":"fl31-cool-high","name":"胶片 31 · 冷调高光","cam":"FL31-HIGH","desc":"影调近似：中间调压一点、高光滚降拉长，逆光下白衣服不会一刀切。不含冷色偏移","spec":{"black":0.0,"white":0.97,"gamma":1.08,"contrast":0.1,"shoulder":0.6,"toe":0.25},"params":{"sat":-0.75,"sharp":1.5,"clarity":0.25},"cat":"风光"},{"id":"fl32-cool-night","name":"胶片 32 · 冷调夜景","cam":"FL32-NIGHT","desc":"影调近似：中间调压暗、高光慢慢滚，夜景灯光不炸。暗部保留一点层次","spec":{"black":0.01,"white":0.95,"gamma":1.24,"contrast":0.14,"shoulder":0.5,"toe":0.3},"params":{"sat":-1.25,"sharp":1,"clarity":0.5},"cat":"夜景"},{"id":"fl33-cool-blue","name":"胶片 33 · 冷调灰蓝","cam":"FL33-BLUE","desc":"影调近似：抬黑 + 低反差 + 缓肩，配低色温白平衡就是灰蓝色调。曲线不含蓝","spec":{"black":0.065,"white":0.94,"gamma":1.05,"contrast":-0.14,"shoulder":0.32,"toe":0.26},"params":{"sat":-1.75,"sharp":0.75,"clarity":-0.25},"cat":"夜景"},{"id":"fl34-cool-press","name":"胶片 34 · 冷调压光","cam":"FL34-PRESS","desc":"影调近似：白位压到 93% + 强肩部，整幅偏沉。适合阴雨、雾天这类平淡光线","spec":{"black":0.0,"white":0.93,"gamma":1.12,"contrast":0.2,"shoulder":0.7,"toe":0.3},"params":{"sat":-1,"sharp":1.25,"clarity":0.5},"cat":"风光"},{"id":"fl35-hard-contrast","name":"胶片 35 · 硬光高反差","cam":"FL35-HARD","desc":"影调近似：强 S 曲线 + 陡趾部，正午硬光下暗部扎实。清晰度 +1 一起写入","spec":{"black":0.0,"white":0.995,"gamma":1.0,"contrast":0.55,"shoulder":0.18,"toe":0.35},"params":{"sat":0,"sharp":2,"clarity":1},"cat":"街拍"},{"id":"fl36-hard-sun","name":"胶片 36 · 硬光直射","cam":"FL36-SUN","desc":"影调近似：反差拉到最满、肩部收紧，直射光下的质感。亮部容易丢细节，注意测光","spec":{"black":0.0,"white":1.0,"gamma":1.04,"contrast":0.62,"shoulder":0.12,"toe":0.45},"params":{"sat":0.25,"sharp":2.5,"clarity":1.5},"cat":"风光"},{"id":"fl37-hard-portrait","name":"胶片 37 · 硬光人像","cam":"FL37-FACE","desc":"影调近似：中反差 + 柔肩，硬光人像里保住高光。肤色不单独处理","spec":{"black":0.005,"white":0.985,"gamma":0.97,"contrast":0.4,"shoulder":0.4,"toe":0.25},"params":{"sat":-0.5,"sharp":1,"clarity":0.75},"cat":"人像"},{"id":"fl38-hard-arch","name":"胶片 38 · 硬朗建筑","cam":"FL38-ARCH","desc":"影调近似：暗部压深、白位保住，线条和材质更清楚。清晰度 +2 随曲线写入","spec":{"black":0.0,"white":0.99,"gamma":1.03,"contrast":0.48,"shoulder":0.22,"toe":0.4},"params":{"sat":-0.25,"sharp":2,"clarity":2},"cat":"风光"},{"id":"fl39-hard-rolloff","name":"胶片 39 · 硬光压制","cam":"FL39-ROLL","desc":"影调近似：反差够硬但肩部拉得很长，大光比场景把高光压回来","spec":{"black":0.0,"white":0.965,"gamma":1.06,"contrast":0.38,"shoulder":0.72,"toe":0.3},"params":{"sat":-0.5,"sharp":1.75,"clarity":1.25},"cat":"街拍"},{"id":"fl40-bright-mute","name":"胶片 40 · 明亮低饱和","cam":"FL40-BRIGHT","desc":"影调近似：整体提亮 + 轻压饱和，室内和阴天不容易闷。不含暖色","spec":{"black":0.025,"white":0.99,"gamma":0.88,"contrast":-0.06,"shoulder":0.25,"toe":0.18},"params":{"sat":-1.25,"sharp":1,"clarity":0},"cat":"清淡"},{"id":"fl41-warm-grey","name":"胶片 41 · 低饱和暖灰","cam":"FL41-WGREY","desc":"影调近似：抬黑压白 + 低反差，暖灰底子，纪实和街头耐看","spec":{"black":0.075,"white":0.945,"gamma":1.02,"contrast":-0.2,"shoulder":0.28,"toe":0.22},"params":{"sat":-2,"sharp":1.25,"clarity":0.25},"cat":"街拍"},{"id":"fl42-cool-hard","name":"胶片 42 · 冷调硬光","cam":"FL42-CHARD","desc":"影调近似：硬反差的骨架 + 压饱和，冷硬的工业感。冷色仍需白平衡配合","spec":{"black":0.0,"white":0.98,"gamma":1.02,"contrast":0.5,"shoulder":0.3,"toe":0.35},"params":{"sat":-1.5,"sharp":2,"clarity":1},"cat":"街拍"},{"id":"fl43-mute-portrait","name":"胶片 43 · 低饱和人像","cam":"FL43-MPORT","desc":"影调近似：低反差 + 长趾部，暗部有细节、肤色不发红。不含肤色调整","spec":{"black":0.04,"white":0.965,"gamma":0.99,"contrast":-0.15,"shoulder":0.42,"toe":0.38},"params":{"sat":-1,"sharp":0.75,"clarity":-0.25},"cat":"人像"},{"id":"fl44-min-grey","name":"胶片 44 · 极简灰调","cam":"FL44-MINGR","desc":"影调近似：黑白位各收 10%、反差拉平，接近灰卡的极简底子。饱和度 -2.5","spec":{"black":0.1,"white":0.9,"gamma":1.0,"contrast":-0.3,"shoulder":0.2,"toe":0.18},"params":{"sat":-2.5,"sharp":0.5,"clarity":-0.75},"cat":"黑白"}];
+
+var toneCats = ['全部','人像','风光','街拍','夜景','清淡','黑白','通用'];
+var toneCat = (saved.tone && saved.tone.cat) || '全部';
+var toneId = (saved.tone && saved.tone.id) || 'soft-portrait';
+var toneSlots = (saved.tone && saved.tone.slots && typeof saved.tone.slots === 'object') ? saved.tone.slots : {};
+var toneImg = null, toneTable = null, toneProc = null;
+function clamp01(t){ return t < 0 ? 0 : (t > 1 ? 1 : t); }
+function smoothJS(t){ t = clamp01(t); return t*t*(3-2*t); }
+/* 等价复现上游 curve_from_spec：黑色/白位 → gamma → 对比 → 肩部 → 趾部 → 单调化 */
+function toneCurve(spec){
+  spec = spec || {};
+  var b = +spec.black || 0, w = spec.white === undefined ? 1 : +spec.white;
+  var g = spec.gamma === undefined ? 1 : +spec.gamma;
+  var c = +spec.contrast || 0, sh = +spec.shoulder || 0, toe = +spec.toe || 0;
+  var y = new Float64Array(256), x0, x1;
+  for(var i=0;i<256;i++){
+    var x=i/255;
+    var v = b + (w-b) * Math.pow(clamp01(x), g);
+    x1 = clamp01(v);
+    if(c>0) v = (1-c)*x1 + c*smoothJS(x1);
+    else if(c<0) v = (1+c)*x1 + (-c)*(0.25+0.5*x1);
+    else v = x1;
+    if(sh>0){
+      var hi = clamp01((v-0.55)/0.45);
+      v = v - sh*0.45*(hi-hi*hi)*0.5;
+    }
+    if(toe>0){
+      var lo = clamp01((0.2-v)/0.2);
+      v = v + toe*0.2*(lo-lo*lo)*0.5;
+    }
+    y[i] = clamp01(v);
+  }
+  for(var j=1;j<256;j++) if(y[j] < y[j-1]) y[j] = y[j-1];
+  return y;
+}
+function toneBytes(spec){
+  var y = toneCurve(spec), t = new Uint8Array(256);
+  for(var i=0;i<256;i++) t[i] = Math.round(y[i]*255);
+  return t;
+}
+function toneSpark(table){
+  var pts = [];
+  for(var i=0;i<17;i++){
+    var v = table[Math.round(i*255/16)] / 255;
+    pts.push((4 + (1-v)*30).toFixed(1));
+  }
+  return '<svg viewBox="0 0 64 38" preserveAspectRatio="none"><rect width="64" height="38" fill="#0b1017"/>'
+    + '<polyline points="' + pts.map(function(y,i){ return (i*4).toFixed(1)+','+y; }).join(' ') +
+    '" fill="none" stroke="#f6a821" stroke-width="1.8"/></svg>';
+}
+function renderToneCats(){
+  var box=$('toneCats'); box.innerHTML='';
+  toneCats.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='chip small'+(c===toneCat?' on':''); b.textContent=c;
+    b.addEventListener('click', function(){ toneCat=c; renderToneCats(); renderToneList(); save(); });
+    box.appendChild(b);
+  });
+}
+function renderToneList(){
+  var box=$('toneList'); box.innerHTML='';
+  tonePresets.forEach(function(p){
+    if(toneCat!=='全部' && p.cat!==toneCat) return;
+    var d=document.createElement('div');
+    d.className='tone-card'+(p.id===toneId?' on':'');
+    d.innerHTML = toneSpark(toneBytes(p.spec)) + '<span><b>'+p.name+'</b><em>'+p.cat+' · '+p.cam+'</em></span>';
+    d.addEventListener('click', function(){ toneId=p.id; renderToneList(); renderToneDetail(); toneDrawSplit(); save(); });
+    box.appendChild(d);
+  });
+}
+function renderToneDetail(){
+  var p = tonePresets.filter(function(x){return x.id===toneId;})[0] || tonePresets[0];
+  toneTable = toneBytes(p.spec);
+  var y = toneCurve(p.spec), pts=[];
+  for(var i=0;i<256;i+=2) pts.push((i/255*300).toFixed(1)+','+((1-y[i])*100).toFixed(1));
+  var pars = p.params || {};
+  var parTxt = Object.keys(pars).length
+    ? '随曲线写入机身的附加参数：饱和度 ' + (pars.sat===undefined?'默认':pars.sat) +
+      ' · 锐化 ' + (pars.sharp===undefined?'默认':pars.sharp) +
+      ' · 清晰度 ' + (pars.clarity===undefined?'默认':pars.clarity) + '。'
+    : '无附加参数，只写影调曲线。';
+  $('toneDetail').innerHTML = '<h3>'+p.name+'<code>'+p.cam+'</code></h3>'
+    + '<p>'+p.desc+'</p>'
+    + '<svg class="tone-curve" viewBox="0 0 300 100" preserveAspectRatio="none"><rect width="300" height="100" fill="#0b1017"/>'
+    + '<path d="M0 100 L300 0" stroke="#334155" stroke-width="1" fill="none"/>'
+    + '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#f6a821" stroke-width="2"/></svg>'
+    + '<p>'+parTxt+' 机身名称限 19 字符 ASCII；中文名只在本应用内显示。 [7]</p>';
+}
+function renderToneSlots(){
+  var opts = tonePresets.map(function(p){ return '<option value="'+p.id+'">'+p.name+'</option>'; }).join('');
+  var html = '<h3 style="font-size:14px;margin:14px 0 2px">C1–C9 槽位规划（写前备份提醒）</h3>'
+    + '<p class="sub" style="margin:0">只在本机记住「打算写哪条」，不会连接相机。写入前请先用写入端 App 读回并备份原槽位；第一次建议写 C9。</p>'
+    + '<table class="tone-slots"><tr><th>槽位</th><th>计划影调</th></tr>';
+  for(var i=1;i<=9;i++){
+    var k='C'+i, v=toneSlots[k]||'';
+    html += '<tr><th>'+k+'</th><td><select data-slot="'+k+'"><option value="">（未规划）</option>'+opts+'</select></td></tr>';
+  }
+  html += '</table>';
+  $('toneSlots').innerHTML = html;
+  Array.prototype.forEach.call($('toneSlots').querySelectorAll('select'), function(s){
+    s.value = toneSlots[s.dataset.slot] || '';
+    s.addEventListener('change', function(){ toneSlots[s.dataset.slot]=s.value; save(); });
+  });
+}
+function toneDrawSplit(){
+  if(!toneImg || !toneTable) return;
+  var cv=$('toneCanvas'), ctx=cv.getContext('2d');
+  var w=cv.width, h=cv.height;
+  cv.height = Math.max(1, Math.round(w * toneImg.naturalHeight / toneImg.naturalWidth));
+  h = cv.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(toneImg,0,0,w,h);
+  var split = Math.max(0, Math.min(100, +$('toneSplit').value)) / 100;
+  if(split < 1){
+    if(!toneProc){ toneProc=document.createElement('canvas'); }
+    toneProc.width=w; toneProc.height=h;
+    var pc=toneProc.getContext('2d');
+    pc.drawImage(toneImg,0,0,w,h);
+    var dat;
+    try{ dat=pc.getImageData(0,0,w,h); }catch(e){ return; }
+    var a=dat.data, L=toneTable;
+    for(var i=0;i<a.length;i+=4){
+      a[i]=L[a[i]]; a[i+1]=L[a[i+1]]; a[i+2]=L[a[i+2]];
+    }
+    pc.putImageData(dat,0,0);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(split*w,0,w-split*w,h); ctx.clip();
+    ctx.drawImage(toneProc,0,0);
+    ctx.restore();
+    ctx.strokeStyle='#f6a821'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(split*w,0); ctx.lineTo(split*w,h); ctx.stroke();
+    ctx.font='12px sans-serif'; ctx.fillStyle='#fff';
+    ctx.fillText('原图',8,18); ctx.textAlign='right'; ctx.fillText('影调',w-8,18); ctx.textAlign='left';
+  }
+  $('toneSplitOut').textContent = Math.round(split*100)+'%';
+}
+$('toneSplit').addEventListener('input', toneDrawSplit);
+$('toneFile').addEventListener('change', function(e){
+  var f=e.target.files && e.target.files[0]; if(!f) return;
+  var url=URL.createObjectURL(f);
+  var im=new Image();
+  im.onload=function(){ toneImg=im; URL.revokeObjectURL(url); toneDrawSplit(); setNote('照片已载入，拖动滑杆对比前后影调'); };
+  im.onerror=function(){ URL.revokeObjectURL(url); setNote('这张照片无法解码，换一张 JPG/PNG 试试'); };
+  im.src=url;
+});
+$('toneDownload').addEventListener('click', function(){
+  if(!toneImg){ setNote('先选一张照片再导出'); return; }
+  toneDrawSplit();
+  var a=document.createElement('a');
+  a.href=$('toneCanvas').toDataURL('image/png');
+  a.download='Z30-影调预览-'+toneId+'.png';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+});
+renderToneCats(); renderToneList(); renderToneDetail(); renderToneSlots(); toneDrawSplit();
 
 /* ================= 初始化 ================= */
 stage.classList.remove('ratio-3-2','ratio-23','ratio-1','ratio-169');

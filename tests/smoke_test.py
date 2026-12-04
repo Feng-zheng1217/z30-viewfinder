@@ -190,6 +190,59 @@ try {
   var lb = document.querySelector('#lessonList .lesson button') || document.querySelector('.lesson button');
   if(lb){ clickEl(lb); T('课程完成按钮可用', /已完成/.test(lb.textContent), lb.textContent); }
 
+  /* J 融合：影调曲线库（1dlut-z30-filters 数据） */
+  T('影调库：40 套预设齐全', tonePresets.length === 40, 'count=' + tonePresets.length);
+  var toneBad = [];
+  tonePresets.forEach(function(p){
+    if(!p.id || !p.name || !p.cam || !p.spec || !p.cat) toneBad.push(p.id || '?');
+    if(toneCats.indexOf(p.cat) < 0) toneBad.push('cat:' + p.id);
+  });
+  T('影调库：字段与分类完整', toneBad.length === 0, toneBad.join(','));
+  var curveBad = [];
+  [['soft-portrait',[0.095753,0.189215,0.290341,0.500438,0.694565,0.911998]],
+   ['hard-street',[0,0.090429,0.210336,0.499336,0.774496,0.996705]],
+   ['cinema-dark',[0,0.076111,0.178374,0.42598,0.676026,0.966371]],
+   ['neutral',[0,0.12549,0.25098,0.501961,0.752941,1]]].forEach(function(r){
+    var p = tonePresets.filter(function(x){return x.id===r[0];})[0];
+    var y = toneCurve(p.spec), idx=[0,32,64,128,192,255];
+    r[1].forEach(function(v,i){ if(Math.abs(y[idx[i]]-v) > 0.00001) curveBad.push(r[0]+'@'+idx[i]); });
+    for(var j=1;j<256;j++) if(y[j]+1e-9 < y[j-1]) curveBad.push(r[0]+':nonmono@'+j);
+  });
+  T('影调库：曲线与上游公式逐点一致且单调', curveBad.length === 0, curveBad.join(','));
+  var tb = toneBytes(tonePresets[0].spec);
+  T('影调库：256 点量化字节', tb.length===256 && tb[0]>=0 && tb[255]<=255 && tb[0]<=tb[255]);
+  var allCards = $('toneList').querySelectorAll('.tone-card').length;
+  clickEl(chip($('toneCats'), '人像'));
+  var portraitCards = $('toneList').querySelectorAll('.tone-card').length;
+  T('影调库：分类筛选生效', allCards===40 && portraitCards>0 && portraitCards<40, allCards+'→'+portraitCards);
+  clickEl(chip($('toneCats'), '全部'));
+  clickEl($('toneList').querySelectorAll('.tone-card')[1]);
+  T('影调库：点卡片切换详情', $('toneDetail').textContent.indexOf(tonePresets[1].name)>=0 && !!$('toneDetail').querySelector('.tone-curve'));
+  var sl = $('toneSlots').querySelector('select[data-slot="C1"]');
+  sl.value = 'cinema-dark'; sl.dispatchEvent(new Event('change', {bubbles:true}));
+  var st = JSON.parse(localStorage.getItem('z30tool-v3') || '{}');
+  T('影调库：C1–C9 槽位规划持久化', !!(st.tone && st.tone.slots.C1 === 'cinema-dark'), JSON.stringify(st.tone && st.tone.slots));
+  T('影调库：槽位共 9 行', $('toneSlots').querySelectorAll('select').length === 9);
+
+  /* K 融合：ZENCHE 联机助手与监看 */
+  $('ptpCamIp').value = '192.168.1.1'; $('ptpDevIp').value = '192.168.1.20';
+  clickEl($('ptpGen'));
+  var cmd = $('ptpCmds').textContent;
+  T('联机助手：PTP/IP 与收件命令生成', cmd.indexOf('tcp://192.168.1.1:15740')>=0 && cmd.indexOf('ftp://192.168.1.20:2121')>=0 && cmd.indexOf('http://192.168.1.20:8080/upload/')>=0, cmd.slice(0,50));
+  var extUrl = null, oldBridge = window.Z30Bridge;
+  window.Z30Bridge = { openExternal: function(u){ extUrl = u; } };
+  clickEl(document.querySelector('[data-ext]'));
+  T('联机助手：外链走系统浏览器桥', extUrl && extUrl.indexOf('1dlut-z30-filters')>0, String(extUrl));
+  window.Z30Bridge = oldBridge;
+  T('监看：5 种工具按钮齐全', $('monChips').querySelectorAll('.chip').length === 5);
+  var mon0 = monIsOn();
+  clickEl($('monChips').querySelector('.chip'));
+  T('监看：开关切换生效', monIsOn() !== mon0, 'on=' + monIsOn());
+  clickEl($('monChips').querySelector('.chip'));
+  var fc = monFalseColor(0.5);
+  T('监看：假色映射返回 RGB', fc.length===3 && fc.every(function(v){return typeof v === 'number';}), fc.join(','));
+  T('监看：画布存在', !!$('monCanvas') && !!$('scopeCanvas'));
+
   var fails = R.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
   R.unshift('SUMMARY | total=' + R.length + ' fails=' + fails.length);
   var pre = document.createElement('pre'); pre.id = '__r'; pre.textContent = R.join('\n'); document.body.appendChild(pre);
