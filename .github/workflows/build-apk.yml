@@ -27,7 +27,7 @@ jobs:
         run: |
           base64 -d z30.keystore.b64 > z30.keystore
 
-      - name: Sync PWA files into assets (single source: repo root)
+      - name: "Sync PWA files into assets (single source: repo root)"
         run: |
           mkdir -p app/src/main/assets/icons
           cp index.html manifest.json sw.js app/src/main/assets/
