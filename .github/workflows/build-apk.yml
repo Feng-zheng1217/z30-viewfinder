@@ -27,6 +27,15 @@ jobs:
         run: |
           base64 -d z30.keystore.b64 > z30.keystore
 
+      - name: Sync PWA files into assets (single source: repo root)
+        run: |
+          mkdir -p app/src/main/assets/icons
+          cp index.html manifest.json sw.js app/src/main/assets/
+          cp icons/*.png app/src/main/assets/icons/
+          # 校验：assets 内页脚必须与根一致，防止旧副本混入 APK
+          grep -o 'PRO v[0-9.]*' index.html | head -1
+          grep -o 'PRO v[0-9.]*' app/src/main/assets/index.html | head -1
+
       - name: Build debug APK
         run: |
           gradle wrapper --gradle-version 8.7

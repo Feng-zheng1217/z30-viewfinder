@@ -22,6 +22,15 @@ cg = set(re.findall(r"'(\w+)'", ' '.join(re.findall(r"g:\[([^\]]+)\]", csc_blk))
 print('schemes:', len(re.findall(r"key:'(\w+)', name", csc_blk)), '| unresolved guide keys:', sorted(cg - guides))
 mini_blk = src[src.find('var cscMini'): src.find('var compSchemes')]
 print('scheme keys without mini svg:', sorted(set(re.findall(r"key:'(\w+)', name", csc_blk)) - set(re.findall(r"^\s+(\w+): '<rect", mini_blk, re.M))))
+# 单一来源防脱节：assets 不得再持有根 index.html 的副本（由 CI 构建时复制）
+import os as _os
+_stale = _os.path.join(R, 'app/src/main/assets/index.html')
+if _os.path.exists(_stale):
+    print('STALE ASSETS COPY: app/src/main/assets/index.html exists and must not (CI copies from root)')
+    sys.exit(1)
+_wf = open(_os.path.join(R, '.github/workflows/build-apk.yml'), encoding='utf-8').read()
+assert 'cp index.html manifest.json sw.js app/src/main/assets/' in _wf, 'CI sync step missing'
+print('assets single-source: OK (CI copies from repo root)')
 
 # ---------- 注入交互测试 ----------
 TEST_JS = r'''
