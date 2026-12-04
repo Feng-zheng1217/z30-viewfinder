@@ -243,6 +243,57 @@ try {
   T('监看：假色映射返回 RGB', fc.length===3 && fc.every(function(v){return typeof v === 'number';}), fc.join(','));
   T('监看：画布存在', !!$('monCanvas') && !!$('scopeCanvas'));
 
+  /* K2 监看回归（v1.5 修复）：叠层 contain 对齐 + RGB 波形非水平 */
+  var monSaved = JSON.parse(JSON.stringify(monState));
+  monState = { hist:false, wave:true, peak:true, zebra:false, falseC:false };
+  renderMonChips();
+  var tCv = document.createElement('canvas'); tCv.width = 320; tCv.height = 180; /* 16:9 左暗右亮 */
+  var tCx = tCv.getContext('2d');
+  var tG = tCx.createLinearGradient(0,0,320,0);
+  tG.addColorStop(0,'#141414'); tG.addColorStop(.5,'#a0a0a0'); tG.addColorStop(.55,'#d04040'); tG.addColorStop(1,'#f5f5f5');
+  tCx.fillStyle = tG; tCx.fillRect(0,0,320,180);
+  tCx.fillStyle = '#ffffff'; tCx.fillRect(150, 55, 20, 70);   /* 中央硬边白块：触发峰值对焦 */
+  var pEl = $('photo');
+  pEl.src = tCv.toDataURL('image/png');
+  function monRegWait(){
+    if(!(pEl.complete && pEl.naturalWidth)){ setTimeout(monRegWait, 40); return; }
+    try {
+      $('stage').classList.add('has-photo');
+      monRunning = true; monLast = 0; monLoop(600);
+      T('监看回归：采样缓冲随画面比例变形（16:9→160×90）', monSamp.width === 160 && monSamp.height === 90, monSamp.width + '×' + monSamp.height);
+      /* stage 默认 3:2，内容 16:9 → 左右 letterbox：边缘叠层应为透明，画面区应有峰值内容 */
+      var mctx2 = $('monCanvas').getContext('2d');
+      var mcd = mctx2.getImageData(0, 0, $('monCanvas').width, $('monCanvas').height);
+      var aL = 0, aC = 0, cy2 = Math.round(mcd.height/2);
+      for(var lx = 0; lx < 5; lx++) aL = Math.max(aL, mcd.data[(cy2*mcd.width + lx)*4 + 3]);
+      for(var cx3 = Math.round(mcd.width*0.42); cx3 <= Math.round(mcd.width*0.58); cx3++)
+        for(var cy3 = -10; cy3 <= 10; cy3++)
+          aC = Math.max(aC, mcd.data[((cy2+cy3)*mcd.width + cx3)*4 + 3]);
+      T('监看回归：叠层 contain 对齐（letterbox 透明、画面区有内容）', aL === 0 && aC > 0, 'edgeα=' + aL + ' centerα=' + aC);
+      /* RGB 波形轨迹随画面亮度起伏：左半波形应低于右半（y 值更大） */
+      var sd = $('scopeCanvas').getContext('2d').getImageData(0, 0, 320, 96);
+      function yMean(x0, x1){
+        var sy = 0, c = 0;
+        for(var xx = x0; xx < x1; xx++) for(var yy = 0; yy < 96; yy++){
+          var o2 = (yy*320 + xx)*4;
+          if((sd.data[o2] + sd.data[o2+1] + sd.data[o2+2]) / 3 > 40){ sy += yy; c++; }
+        }
+        return c ? sy/c : -1;
+      }
+      var yl = yMean(4, 80), yr = yMean(240, 316);
+      T('监看回归：RGB 波形随画面亮度起伏（非水平直线）', yl > 0 && yr > 0 && (yl - yr) > 6, 'yLeft=' + yl.toFixed(1) + ' yRight=' + yr.toFixed(1));
+      /* 还原 */
+      $('stage').classList.remove('has-photo'); pEl.removeAttribute('src');
+      monState = monSaved; renderMonChips(); monStart();
+      var pre2 = $('__r');
+      if(pre2){
+        var rows = R.slice(1), f2 = rows.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
+        pre2.textContent = 'SUMMARY | total=' + (rows.length + 1) + ' fails=' + f2.length + '\n' + rows.join('\n');
+      }
+    } catch(e){ R.push('JSERR | 监看回归 | ' + e.message); }
+  }
+  setTimeout(monRegWait, 40);
+
   var fails = R.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
   R.unshift('SUMMARY | total=' + R.length + ' fails=' + fails.length);
   var pre = document.createElement('pre'); pre.id = '__r'; pre.textContent = R.join('\n'); document.body.appendChild(pre);

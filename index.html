@@ -675,7 +675,7 @@
     </p>
   </details>
 
-  <footer>Z30 构图取景器 PRO v4.5 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
+  <footer>Z30 构图取景器 PRO v4.6 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
 </div>
 <script>
 (function(){
@@ -2562,11 +2562,15 @@ function monStart(){
     ['monOver','monUnder','monMean'].forEach(function(id){ $(id).textContent = '—'; });
   }
 }
-function monInitBuffers(){
-  if(monSamp) return;
-  monSamp = document.createElement('canvas'); monSamp.width = 160; monSamp.height = 90;
+function monInitBuffers(cw, ch){
+  /* 采样缓冲按画面内容比例取形，避免 16:9 缓冲铺到 3:2/竖幅画面时叠层错位 */
+  var ar = ch / cw, w, h;
+  if(ar >= 1){ h = 160; w = Math.max(40, Math.round(160 / ar)); }
+  else { w = 160; h = Math.max(40, Math.round(160 * ar)); }
+  if(monSamp && monSamp.width === w && monSamp.height === h) return;
+  monSamp = document.createElement('canvas'); monSamp.width = w; monSamp.height = h;
   monSctx = monSamp.getContext('2d', { willReadFrequently:true });
-  monOverlay = document.createElement('canvas'); monOverlay.width = 160; monOverlay.height = 90;
+  monOverlay = document.createElement('canvas'); monOverlay.width = w; monOverlay.height = h;
   monOctx = monOverlay.getContext('2d');
 }
 function monFalseColor(l){
@@ -2587,13 +2591,20 @@ function monLoop(ts){
   monLast = ts;
   var src = monSource();
   if(!src) return;
-  monInitBuffers();
-  try { monSctx.drawImage(src, 0, 0, 160, 90); } catch(e){ return; }
+  var cw = src.videoWidth || src.naturalWidth, ch = src.videoHeight || src.naturalHeight;
+  if(!cw || !ch) return;
+  monInitBuffers(cw, ch);
+  var w = monSamp.width, h = monSamp.height;
+  try { monSctx.drawImage(src, 0, 0, w, h); } catch(e){ return; }
   var d;
-  try { d = monSctx.getImageData(0,0,160,90); } catch(e){ return; }
+  try { d = monSctx.getImageData(0, 0, w, h); } catch(e){ return; }
   var p = d.data, n = p.length/4;
   var hist = new Array(64).fill(0), hr = new Array(64).fill(0), hg = new Array(64).fill(0), hb = new Array(64).fill(0);
-  var colMin = new Array(64).fill(1), colMax = new Array(64).fill(0);
+  var cols = w;
+  var colMin = new Array(cols).fill(1), colMax = new Array(cols).fill(0);
+  var rMin = new Array(cols).fill(1), rMax = new Array(cols).fill(0);
+  var gMin = new Array(cols).fill(1), gMax = new Array(cols).fill(0);
+  var bMin = new Array(cols).fill(1), bMax = new Array(cols).fill(0);
   var over = 0, under = 0, sum = 0;
   var gray = new Float32Array(n);
   for(var i=0;i<n;i++){
@@ -2603,8 +2614,11 @@ function monLoop(ts){
     if(l > 0.93) over++; if(l < 0.06) under++;
     var bi = Math.min(63, (l*63)|0); hist[bi]++;
     hr[Math.min(63,(r*63)|0)]++; hg[Math.min(63,(g*63)|0)]++; hb[Math.min(63,(b*63)|0)]++;
-    var cx = Math.min(63, ((i%160)*64/160)|0);
+    var cx = i % cols;
     if(l<colMin[cx]) colMin[cx]=l; if(l>colMax[cx]) colMax[cx]=l;
+    if(r<rMin[cx]) rMin[cx]=r; if(r>rMax[cx]) rMax[cx]=r;
+    if(g<gMin[cx]) gMin[cx]=g; if(g>gMax[cx]) gMax[cx]=g;
+    if(b<bMin[cx]) bMin[cx]=b; if(b>bMax[cx]) bMax[cx]=b;
   }
   $('monOver').textContent = (over/n*100).toFixed(1) + '%';
   $('monUnder').textContent = (under/n*100).toFixed(1) + '%';
@@ -2627,31 +2641,32 @@ function monLoop(ts){
     }
   }
   if(monState.wave){
+    var colW = 320 / cols;
     sc.strokeStyle = 'rgba(255,255,255,.28)'; sc.lineWidth = 1;
-    for(var q=0;q<64;q++){
-      var x=q*5+2;
+    for(var q=0;q<cols;q++){
+      var x=q*colW+colW/2;
       sc.beginPath(); sc.moveTo(x, 92-colMax[q]*88); sc.lineTo(x, 92-colMin[q]*88); sc.stroke();
     }
-    [[hr,'#ff5a5a'],[hg,'#5adc78'],[hb,'#5a96ff']].forEach(function(pair){
-      sc.strokeStyle = pair[1]; sc.lineWidth = 1; sc.beginPath();
-      for(var q2=0;q2<64;q2++){
-        var s=0,c=0;
-        for(var z=0;z<64;z++){ s+=z*pair[0][z]; c+=pair[0][z]; }
-        var yy = 92 - (c ? (s/c)/63*88 : 0);
-        if(q2===0) sc.moveTo(q2*5+2, yy); else sc.lineTo(q2*5+2, yy);
+    /* RGB 三条轨迹线：每列取该分量 min/max 的中点连线（原来误用全图直方图均值，画成了水平线） */
+    [[rMin,rMax,'#ff5a5a'],[gMin,gMax,'#5adc78'],[bMin,bMax,'#5a96ff']].forEach(function(pair){
+      sc.strokeStyle = pair[2]; sc.lineWidth = 1.2; sc.beginPath();
+      for(var q2=0;q2<cols;q2++){
+        var x2=q2*colW+colW/2;
+        var y2=92-(pair[0][q2]+pair[1][q2])/2*88;
+        if(q2===0) sc.moveTo(x2, y2); else sc.lineTo(x2, y2);
       }
       sc.stroke();
     });
   }
 
   /* 叠层：峰值 / 斑马 / 假色 */
-  var od = monOctx.createImageData(160,90), op = od.data;
+  var od = monOctx.createImageData(w, h), op = od.data;
   var anyOverlay = monState.peak || monState.zebra || monState.falseC;
   if(anyOverlay){
-    for(var y=1;y<89;y++) for(var x=1;x<159;x++){
-      var idx=y*160+x, o=idx*4;
+    for(var y=1;y<h-1;y++) for(var x=1;x<w-1;x++){
+      var idx=y*w+x, o=idx*4;
       if(monState.peak){
-        var gx = gray[idx+1]-gray[idx-1], gy = gray[idx+160]-gray[idx-160];
+        var gx = gray[idx+1]-gray[idx-1], gy = gray[idx+w]-gray[idx-w];
         if(Math.sqrt(gx*gx+gy*gy) > 0.13){ op[o]=70; op[o+1]=255; op[o+2]=110; op[o+3]=210; }
       }
       if(monState.zebra && gray[idx] > 0.93){
@@ -2664,14 +2679,18 @@ function monLoop(ts){
       }
     }
     monOctx.putImageData(od,0,0);
+    /* 按画面内容比例做 contain 对齐：叠层只画到视频/照片实际显示区域，letterbox 留黑 */
     var mc = $('monCanvas');
-    if(mc.width !== src.clientWidth || mc.height !== src.clientHeight){
-      mc.width = Math.max(1, src.clientWidth); mc.height = Math.max(1, src.clientHeight);
-    }
+    var elW = src.clientWidth, elH = src.clientHeight;
+    if(elW < 1 || elH < 1) return;
+    if(mc.width !== elW || mc.height !== elH){ mc.width = elW; mc.height = elH; }
     var mctx = mc.getContext('2d');
     mctx.clearRect(0,0,mc.width,mc.height);
+    var sAr = cw/ch, eAr = elW/elH, dx=0, dy=0, dw=elW, dh=elH;
+    if(sAr > eAr + 0.001){ dh = elW/sAr; dy = (elH-dh)/2; }
+    else if(sAr < eAr - 0.001){ dw = elH*sAr; dx = (elW-dw)/2; }
     mctx.imageSmoothingEnabled = false;
-    mctx.drawImage(monOverlay,0,0,mc.width,mc.height);
+    mctx.drawImage(monOverlay, dx, dy, dw, dh);
   } else {
     $('monCanvas').getContext('2d').clearRect(0,0,$('monCanvas').width,$('monCanvas').height);
   }
