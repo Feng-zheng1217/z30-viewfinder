@@ -156,6 +156,26 @@ try {
   });
   T('安全快门：4 焦段×VR 开关计算+持久化', ssBad.length === 0, ssBad.join('; '));
 
+  /* G2 景深计算器：35mm 定焦可用 f/1.4，套机焦段禁用；切焦段自动收拢光圈 */
+  var dofBad = [];
+  [[16, true, 'f/3.5'], [24, true, 'f/5.6'], [35, false, null], [50, true, 'f/8']].forEach(function(r){
+    clickEl(chip($('dofFL'), r[0] + 'mm'));
+    var b14 = chip($('dofAP'), 'f/1.4');
+    if(!!b14.disabled !== r[1]) dofBad.push(r[0] + 'mm f/1.4 disabled=' + b14.disabled);
+    if(r[2] && $('dofOut').textContent.indexOf(r[2]) < 0) dofBad.push(r[0] + 'mm 未收拢到 ' + r[2] + '：' + $('dofOut').textContent.slice(0, 40));
+  });
+  clickEl(chip($('dofFL'), '35mm'));
+  clickEl(chip($('dofAP'), 'f/1.4'));
+  T('景深：35mm 用 f/1.4，套机焦段禁用并收拢', dofBad.length === 0 && /35mm · f\/1\.4/.test($('dofOut').textContent), dofBad.join('; ') + ' | ' + $('dofOut').textContent.slice(0, 30));
+  var H = dofCalc(35, 1.4, 2).H;
+  T('景深：35mm f/1.4 超焦距数值合理', H > 43 && H < 44, 'H=' + H.toFixed(2) + 'm');
+  clickEl(chip($('dofFL'), '16mm'));
+  clickEl(chip($('dofAP'), 'f/8'));
+  clickEl(chip($('dofFL'), '35mm'));
+
+  /* H2 摄像头切换按钮（v4.3 用户改动） */
+  T('摄像头：切换按钮存在且默认隐藏', !!$('btnLens') && $('btnLens').style.display === 'none');
+
   /* H EV 表：解析参数反算 EV100 校验 */
   var evBad = [];
   evRows.forEach(function(r){

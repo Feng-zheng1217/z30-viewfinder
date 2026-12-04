@@ -286,7 +286,7 @@
 
   <header class="app-header">
     <h1>Z30 构图取景器 <span class="badge-pro">PRO</span></h1>
-    <p>取景 · 学习 · 工具 · 玩练 —— 单文件离线，适配尼康 Z30（DX 画幅 / 16-50mm 套机头）</p>
+    <p>取景 · 学习 · 工具 · 玩练 —— 单文件离线，适配尼康 Z30（DX 画幅 / 16-50mm 套机头 + 35mm f/1.4 定焦）</p>
   </header>
 
   <main>
@@ -351,6 +351,7 @@
 
     <div class="actions">
       <button id="btnCam" class="primary"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg> 开启摄像头</button>
+      <button id="btnLens" style="display:none"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg> 切换镜头</button>
       <label class="btn" for="fileInput"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg> 选择照片</label>
       <input id="fileInput" type="file" accept="image/*" hidden>
       <button id="btnFull"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> 全屏</button>
@@ -396,14 +397,14 @@
 
     <section class="panel">
       <h2>场景参数速查（光圈 · 快门 · ISO）<sup>[4][5]</sup></h2>
-      <p class="sub">按场景给出推荐的 Z30 设置。套机头最大光圈随焦距变化（16mm 端 f/3.5，50mm 端 f/6.3），各场景提示里已注明。取景页顶部的「推荐参数条」会跟随你选的题材自动切换。</p>
+      <p class="sub">按场景给出推荐的 Z30 设置。套机头最大光圈随焦距变化（16mm 端 f/3.5，50mm 端 f/6.3）；35mm f/1.4 定焦的档位已并入各场景，弱光和虚化优先用定焦。取景页顶部的「推荐参数条」会跟随你选的题材自动切换。</p>
       <div class="chips" id="sceneChips"></div>
       <div id="sceneDetail"></div>
     </section>
 
     <section class="panel">
-      <h2>16-50mm 镜头焦距速查 <sup>[2]</sup></h2>
-      <p class="sub">点击焦距档位，画面出现黄色虚线框，示意该焦距大致框住手机画面中的哪一块（按等效视角比例估算）。</p>
+      <h2>镜头焦距速查 · 16-50mm 套机 + 35mm f/1.4 定焦 <sup>[2]</sup></h2>
+      <p class="sub">点击焦距档位，画面出现黄色虚线框，示意该焦距大致框住手机画面中的哪一块（按等效视角比例估算）。35mm 档对应你的 f/1.4 定焦。</p>
       <div class="focal-strip" id="focalStrip"></div>
       <p id="focalOut">点击焦距档位（镜头实际焦距），按 1.5× 换算为 35mm 等效视角。再点一次取消。</p>
     </section>
@@ -495,7 +496,7 @@
       <table class="kv">
         <tr><th>AUTO</th><td>全自动，即取即拍。新手第一周建议就用它，先专注构图。</td></tr>
         <tr><th>P 程序自动</th><td>相机自动定光圈和快门，日常记录的万能档。</td></tr>
-        <tr><th>A 光圈优先</th><td>你定光圈、相机配快门。<b>想虚化背景就用它</b>：调到最小 f 值（套机头广角端 f/3.5）[4]。</td></tr>
+        <tr><th>A 光圈优先</th><td>你定光圈、相机配快门。<b>想虚化背景就用它</b>：调到最小 f 值（35mm 定焦开到 f/1.4；套机头广角端 f/3.5）[4]。</td></tr>
         <tr><th>S 快门优先</th><td>你定快门、相机配光圈。拍宠物、孩子、运动：1/250s 起步[4]。</td></tr>
         <tr><th>M 手动</th><td>光圈快门全手动，适合夜景等进阶场景，后期再学。</td></tr>
         <tr><th>U1 / U2</th><td>自定义档：可把常用参数存进去一键切换[5]。</td></tr>
@@ -573,7 +574,7 @@
     </p>
   </details>
 
-  <footer>Z30 构图取景器 PRO v4.2 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
+  <footer>Z30 构图取景器 PRO v4.4 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
 </div>
 <script>
 (function(){
@@ -884,7 +885,7 @@ var focals = [
   { f:18, zoom:'广角端', use:'广角向标准过渡，适合交代环境的日常记录[4]' },
   { f:24, zoom:'广角端', use:'接近传统 35mm 视角，适合街拍与旅行记录[4]' },
   { f:28, zoom:'标准段', use:'标准视角，兼顾主体与环境，适合半身人像与美食[4]' },
-  { f:35, zoom:'标准段', use:'标准偏中长，主体占画面更大，背景更易简化[4]' },
+  { f:35, zoom:'35mm 定焦', use:'你的 35mm f/1.4：标准视角 + 大光圈，暗光、人像虚化、扫街通吃[4]' },
   { f:40, zoom:'中长端', use:'中长视角，背景更简洁，适合特写与静物[4]' },
   { f:50, zoom:'长焦端', use:'官方称可贴近拍特写[2]；空间压缩明显，注意背景取舍[4]' }
 ];
@@ -1015,30 +1016,30 @@ topics.forEach(function(t){
 
 /* ================= 场景参数速查 ================= */
 var sceneParams = [
-  { key:'sp', name:'人像特写', mode:'A 光圈优先', ap:'f/3.5（16-24mm 端最大）', sh:'1/125s', iso:'AUTO（上限 3200）', ec:'0',
-    tips:['想更虚：50mm 端贴近拍（长焦端最大只有 f/6.3，虚化靠走近 + 拉开与背景距离）','对焦眼睛，Z30 开眼睛侦测 AF','半身像别把关节切在边缘'] },
-  { key:'ep', name:'环境人像', mode:'A 光圈优先', ap:'f/4 ~ f/5.6', sh:'1/125s', iso:'AUTO', ec:'0',
-    tips:['f/5.6 让人和环境都清楚','快门低于 1/60s 手持容易糊','人放三分交点，脚下留边'] },
+  { key:'sp', name:'人像特写', mode:'A 光圈优先', ap:'f/1.4 ~ f/2.8（35mm 定焦）/ f/3.5（套机头 16-24mm 端）', sh:'1/125s', iso:'AUTO（上限 3200）', ec:'0',
+    tips:['35mm 定焦开 f/1.4~f/2 贴近半身：虚化比套机头明显得多，注意对焦必须落在眼睛','套机头想更虚：50mm 端贴近拍（最大只有 f/6.3，虚化靠走近 + 拉开与背景距离）','对焦眼睛，Z30 开眼睛侦测 AF','半身像别把关节切在边缘'] },
+  { key:'ep', name:'环境人像', mode:'A 光圈优先', ap:'f/2.8 ~ f/4（35mm 定焦）/ f/4 ~ f/5.6（套机头）', sh:'1/125s', iso:'AUTO', ec:'0',
+    tips:['f/2.8~f/4 让人和环境都清楚','快门低于 1/60s 手持容易糊','人放三分交点，脚下留边'] },
   { key:'ls', name:'风光 / 城市', mode:'A 光圈优先', ap:'f/8 ~ f/11', sh:'1/125s 起步（按光线放慢）', iso:'ISO 100 ~ 200', ec:'0 ~ +0.3',
     tips:['f/11 前后都清晰','先保证快门安全，不够亮就升 ISO','找前景增加纵深'] },
   { key:'bd', name:'建筑 / 室内大堂', mode:'A 光圈优先', ap:'f/8', sh:'≥1/60s', iso:'AUTO（上限 6400）', ec:'0',
     tips:['开参考线竖线校准垂直线，镜头保持水平','室内暗就靠 ISO 撑快门'] },
-  { key:'food', name:'美食俯拍', mode:'A 光圈优先', ap:'f/4 ~ f/5.6', sh:'1/125s', iso:'AUTO', ec:'+0.3（白盘常见）',
+  { key:'food', name:'美食俯拍', mode:'A 光圈优先', ap:'f/2 ~ f/4（35mm 定焦）/ f/4 ~ f/5.6（套机头）', sh:'1/125s', iso:'AUTO', ec:'+0.3（白盘常见）',
     tips:['自然光从侧后方来最好','白盘子骗测光会发灰：+0.3EV','贴近注意边缘完整'] },
   { key:'st', name:'街拍白天', mode:'P 或 A', ap:'f/5.6', sh:'≥1/250s', iso:'AUTO', ec:'0',
     tips:['抓运动瞬间换 S 档 1/500s','先定背景，等人走进三分点','景深中等即可，别一直开最大光圈'] },
   { key:'pet', name:'宠物 / 儿童', mode:'S 快门优先', ap:'交给相机', sh:'1/250 ~ 1/500s', iso:'AUTO（上限 6400）', ec:'0',
     tips:['快门优先保清晰，光圈交给相机配','AF-C 连续对焦 + 宽区域','蹲下与视线齐平'] },
-  { key:'nightH', name:'夜景手持', mode:'A 光圈优先', ap:'f/3.5（最大）', sh:'≥1/30s（开 VR）', iso:'1600 ~ 6400', ec:'-0.3',
-    tips:['找栏杆、台面压稳手肘','宁要噪点不要糊：ISO 放开拉','大面积暗部当留白'] },
+  { key:'nightH', name:'夜景手持', mode:'A 光圈优先', ap:'f/1.4（35mm 定焦）/ f/3.5（套机头最大）', sh:'≥1/30s（开 VR）', iso:'1600 ~ 6400', ec:'-0.3',
+    tips:['f/1.4 比 f/3.5 大约 2.7 档光圈：同 ISO 下快门能快约 3 档，定焦是夜景手持的首选','找栏杆、台面压稳手肘','宁要噪点不要糊：ISO 放开拉','大面积暗部当留白'] },
   { key:'nightT', name:'夜景车流 / 光绘', mode:'M 全手动', ap:'f/8 ~ f/11', sh:'2 ~ 8s', iso:'ISO 100', ec:'0',
     tips:['必须三脚架或把相机稳放','看屏幕直方图，宁欠勿过','用倒计时自拍防按快门抖动'] },
   { key:'sil', name:'逆光剪影', mode:'M 或 A 减曝光', ap:'f/5.6', sh:'相机自动', iso:'ISO 100', ec:'-1 ~ -2EV',
     tips:['对着亮背景测光，让主体欠曝成剪影','轮廓干净：单独的树 / 人 / 桥最好','对焦框点在主体边缘'] },
   { key:'moon', name:'拍月亮（创意）', mode:'M 全手动', ap:'f/8', sh:'1/125 ~ 1/250s', iso:'ISO 100 ~ 200', ec:'0',
     tips:['50mm 端月亮仍很小，适合「小月亮大场景」构图','对焦无限远（拉到最近再回一点）','月亮很亮，别被夜空骗成 30s 长曝'] },
-  { key:'dim', name:'室内暗光', mode:'A 光圈优先', ap:'f/3.5（最大）', sh:'≥1/60s', iso:'AUTO（上限 6400）', ec:'0',
-    tips:['先挪到窗边用自然光','Z30 暗光对焦能力强，放心拍','防抖靠 VR + 双肘夹紧'] }
+  { key:'dim', name:'室内暗光', mode:'A 光圈优先', ap:'f/1.4（35mm 定焦）/ f/3.5（套机头最大）', sh:'≥1/60s', iso:'AUTO（上限 6400）', ec:'0',
+    tips:['定焦 f/1.4 在室内基本告别高 ISO；套机头则先挪到窗边用自然光','Z30 暗光对焦能力强，放心拍','防抖靠 VR + 双肘夹紧'] }
 ];
 var sceneByTopicMap = { portrait:'sp', landscape:'ls', street:'st', food:'food', vlog:'sp', pet:'pet', lowlight:'nightH' };
 var currentScene = saved.scene || 'sp';
@@ -1132,16 +1133,29 @@ function stopCamera(){
     stream = null;
   }
   resetTorch();
+  var lb = $('btnLens');
+  if(lb) lb.style.display = 'none';
   var p = $('camCtlPanel');
   if(p) p.style.display = 'none';
 }
-function startCamera(){
+var camFacing = 'environment';
+function camDiagnose(err){
+  if(!window.isSecureContext){
+    return '当前不是安全上下文（' + location.protocol + '），浏览器禁用了摄像头。网页方式请用 HTTPS 访问；APK 方式请在打包设置里开启「允许摄像头」和「WebView 允许不安全内容」。';
+  }
+  var name = err && err.name ? err.name : '';
+  if(name === 'NotAllowedError') return '摄像头权限被拒绝。请在系统设置 → 应用权限里允许本应用使用相机，再重试。';
+  if(name === 'NotFoundError') return '没有找到可用的摄像头设备。';
+  if(name === 'NotReadableError') return '摄像头被其他应用占用，关闭后重试。';
+  return '摄像头不可用（' + (name || '未知原因') + '）。可改用「选择照片」叠加参考线。';
+}
+function startCamera(facing){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    setNote('当前环境不支持浏览器摄像头。可改用「选择照片」叠加参考线。');
+    setNote(camDiagnose(null));
     return;
   }
   navigator.mediaDevices.getUserMedia({
-    video:{ facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080} },
+    video:{ facingMode:{ideal: facing || camFacing}, width:{ideal:1920}, height:{ideal:1080} },
     audio:false
   }).then(function(s){
     stopCamera();
@@ -1152,12 +1166,22 @@ function startCamera(){
     stage.classList.add('has-media');
     setNote('');
     $('btnCam').textContent = '摄像头已开启';
+    var lb = $('btnLens');
+    if(lb){
+      lb.style.display = 'inline-block';
+      lb.textContent = (camFacing === 'environment' ? '🔄 切换前置' : '🔄 切换后置');
+    }
     setupCamControls();
-  }).catch(function(){
-    setNote('摄像头不可用：浏览器通常要求 HTTPS 或 localhost 环境。可改用「选择照片」叠加参考线。');
+  }).catch(function(err){
+    setNote(camDiagnose(err));
   });
 }
-$('btnCam').addEventListener('click', startCamera);
+$('btnCam').addEventListener('click', function(){ startCamera(); });
+$('btnLens').addEventListener('click', function(){
+  if(!stream){ setNote('先开启摄像头，再切换前后镜头。'); return; }
+  camFacing = camFacing === 'environment' ? 'user' : 'environment';
+  startCamera(camFacing);
+});
 
 /* 补光灯（手电筒）与变焦：取决于设备能力 */
 var torchOn = false;
@@ -1409,7 +1433,7 @@ var lessons = [
     task:'练习：用「三分法」参考线拍 3 张不同题材的照片。' },
   { t:'靠近一点：焦距与景深', body:[
       '「拍得不够好，是因为离得不够近」——先用脚走近，再考虑变焦。',
-      '想背景虚化：A 档 + 最小光圈（套机头 f/3.5）+ 走近主体 + 拉开主体与背景的距离。',
+      '想背景虚化：A 档 + 最小光圈（35mm 定焦 f/1.4）+ 走近主体 + 拉开主体与背景的距离。',
       '工具 Tab 的「景深计算器」可以精确算清楚虚化范围。'],
     task:'练习：同一个主体，分别用 16mm 和 50mm 各拍一张，对比背景变化。' },
   { t:'边缘与背景：细节决定成败', body:[
@@ -1653,7 +1677,7 @@ var simScenes = {
       + '</g>' + simTail }
 };
 
-var simAp  = [1.8, 2.8, 3.5, 4, 5.6, 8, 11, 16];   /* 含 f/3.5：16-50mm 套机头广角端最大光圈 [1] */
+var simAp  = [1.4, 1.8, 2.8, 3.5, 4, 5.6, 8, 11, 16];   /* 含 f/1.4（35mm 定焦）与 f/3.5（套机头广角端）[1] */
 var simSh  = [1000, 500, 250, 125, 60, 30, 8];   /* 1/x 秒 */
 var simIso = [100, 200, 400, 800, 1600, 3200, 6400];
 var savedSim = saved.sim || {};
@@ -1867,11 +1891,15 @@ simUpdate();
 
 /* ================= 景深计算器 ================= */
 var dofFL = [16, 24, 35, 50];
-var dofAP = [3.5, 5.6, 8, 11, 16, 22];
-var dof = { f:35, n:5.6, s:2 };
+var dofAP = [1.4, 2, 2.8, 3.5, 5.6, 8, 11, 16, 22];
+var dof = { f:35, n:2, s:2 };
 var COC = 0.02;   /* mm，DX APS-C 常用弥散圆 */
 
-function maxAperture(f){ return 3.5 + (6.3 - 3.5) * (f - 16) / 34; }
+/* 各焦段最大光圈：35mm 按定焦 f/1.4，其余按 16-50mm 套机头 f/3.5-6.3 插值 */
+function maxAperture(f){
+  if(f === 35) return 1.4;
+  return 3.5 + (6.3 - 3.5) * (f - 16) / 34;
+}
 function dofCalc(f, N, s){
   var fm = f / 1000;                         /* m */
   var H = (f * f) / (N * COC) / 1000;        /* m 超焦距 */
@@ -1888,6 +1916,9 @@ function renderDofChips(){
     b.textContent = f + 'mm';
     b.addEventListener('click', function(){
       dof.f = f;
+      if(dof.n < maxAperture(f) - 0.01){          /* 切换焦段后当前光圈超限：收拢到该焦段可用的最小档 */
+        dof.n = dofAP.filter(function(x){ return x >= maxAperture(f); })[0] || dofAP[dofAP.length - 1];
+      }
       renderDofChips();
       dofRender();
     });
@@ -1901,7 +1932,9 @@ function renderDofChips(){
     b.className = 'chip small' + (n === dof.n ? ' on' : '');
     b.textContent = 'f/' + n;
     b.disabled = n < maxAp - 0.01;
-    b.title = n < maxAp ? '套机头 ' + dof.f + 'mm 端最大只能开到 f/' + maxAp.toFixed(1) : '';
+    b.title = (dof.f === 35)
+      ? (n < 1.4 ? '' : n < 5 ? '35mm 定焦可直接用 f/' + n + '；套机头 35mm 端最大约 f/5' : '')
+      : (n < maxAp ? '套机头 ' + dof.f + 'mm 端最大只能开到 f/' + maxAp.toFixed(1) : '');
     b.addEventListener('click', function(){
       dof.n = n;
       renderDofChips();
