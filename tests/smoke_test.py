@@ -303,6 +303,41 @@ try {
   }
   setTimeout(monRegWait, 40);
 
+  /* L 拍摄模式（自由 / 会议 / 风景） */
+  T('模式：三个模式 chips', $('modeChips').querySelectorAll('.chip').length === 3);
+  function clickMode(k){ clickEl(Array.prototype.filter.call($('modeChips').children, function(c){ return c.dataset.key === k; })[0]); }
+  var opSaved2 = +$('opacity').value;
+  clickMode('meeting');
+  T('模式：会议徽章显示', $('modeBadge').style.display === 'block' && $('modeBadge').textContent === '会议');
+  T('模式：会议指南含三段建议', $('modeGuide').style.display === 'block'
+    && $('modeGuide').textContent.indexOf('主体放置') >= 0
+    && $('modeGuide').textContent.indexOf('留白') >= 0
+    && $('modeGuide').textContent.indexOf('背景处理') >= 0);
+  T('模式：会议参考线独占（九宫格+上三分）', active.thirds === true && active.portrait === true && active.golden === false && active.landscape === false);
+  T('模式：会议低干扰（浓度45+监看全关）', +$('opacity').value === 45 && !monIsOn(), 'op=' + $('opacity').value + ' mon=' + monIsOn());
+  T('模式：会议裁切框关闭', currentCrop === 'none');
+  T('模式：会议场景联动', currentScene === 'mtg');
+  T('模式：会议参数条切换', $('cpbScene').textContent.indexOf('正式会议') >= 0);
+  T('模式：会议九宫格图示存在', $('modeGuide').querySelectorAll('svg').length >= 1);
+  clickMode('landscape');
+  T('模式：风景参考线（九宫格+下三分地平线）', active.thirds === true && active.landscape === true && active.portrait === false);
+  T('模式：风景场景与参数条', currentScene === 'lsm' && $('cpbScene').textContent.indexOf('日常风景') >= 0);
+  T('模式：风景徽章', $('modeBadge').textContent === '风景');
+  T('模式：风景浓度 70', +$('opacity').value === 70);
+  var lsChip = Array.prototype.filter.call($('modeChips').children, function(c){ return c.dataset.key === 'landscape'; })[0];
+  var freeChip = Array.prototype.filter.call($('modeChips').children, function(c){ return c.dataset.key === 'free'; })[0];
+  T('模式：chips 高亮与当前模式一致', lsChip.classList.contains('on') && !freeChip.classList.contains('on'));
+  T('模式：参数条无「ISO ISO」重复', $('cpbScene').textContent.indexOf('ISO ISO') < 0, $('cpbScene').textContent.slice(0, 80));
+  clickMode('free');
+  T('模式：自由模式收起指南与徽章', $('modeGuide').style.display === 'none' && $('modeBadge').style.display === 'none');
+  T('模式：自由模式恢复浓度', +$('opacity').value === opSaved2, opSaved2 + '→' + $('opacity').value);
+  var stM = JSON.parse(localStorage.getItem('z30tool-v3') || '{}');
+  T('模式：持久化 mode=free', stM.mode === 'free');
+  clickMode('meeting');
+  var stM2 = JSON.parse(localStorage.getItem('z30tool-v3') || '{}');
+  T('模式：持久化 mode=meeting 与 preOp', stM2.mode === 'meeting' && stM2.preOp === opSaved2, JSON.stringify({m: stM2.mode, p: stM2.preOp}));
+  clickMode('free');
+
   var fails = R.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
   R.unshift('SUMMARY | total=' + R.length + ' fails=' + fails.length);
   var pre = document.createElement('pre'); pre.id = '__r'; pre.textContent = R.join('\n'); document.body.appendChild(pre);

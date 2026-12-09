@@ -192,6 +192,20 @@
 
   /* ---------- 融合模块：实时监看 / 影调库 / 联机助手 ---------- */
   #monCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  #modeBadge{position:absolute;left:10px;top:10px;z-index:7;display:none;font-size:11px;font-weight:700;
+    letter-spacing:1px;color:#151a21;background:var(--accent);border-radius:6px;padding:2px 8px;
+    pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  #modeGuide{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .mg-grid{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:start}
+  @media (max-width:480px){ .mg-grid{grid-template-columns:1fr} }
+  .mg-fig svg{width:100%;height:auto;display:block;border-radius:9px;background:#05070a;border:1px solid var(--line)}
+  .mg-cap{font-size:11px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+  .mg-advice{font-size:12.5px;line-height:1.7}
+  .mg-advice h4{margin:0 0 4px;font-size:12.5px;color:var(--accent);font-weight:700}
+  .mg-advice p{margin:0 0 9px;color:#c9d2de}
+  .mg-params{margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12.5px;line-height:1.8}
+  .mg-params b{color:var(--accent)}
+  .mg-note{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
   #scopeCanvas{width:100%;height:96px;display:block;border-radius:9px;background:#0b1017;border:1px solid var(--line);margin-top:9px}
   .mon-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
   .mon-stats div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 4px;text-align:center}
@@ -376,6 +390,7 @@
       <div id="level" class="level"><span class="dot" id="levelDot"></span></div>
       <div id="levelDeg">0.0°</div>
       <div class="stage-label" id="stageLabel">3:2 · DX 5568×3712</div>
+      <div id="modeBadge"></div>
     </div>
 
     <div class="actions">
@@ -397,6 +412,14 @@
       <div class="cpb" id="cpbScene"></div>
       <div class="cpb" id="cpbLight"></div>
     </div>
+
+    <section class="panel" id="modePanel">
+      <h2>拍摄模式</h2>
+      <p class="sub">一键布置取景器：切换后自动应用九宫格参考线、该模式的默认参数预设与构图指南。自由拍摄不改变任何设置。</p>
+      <div class="chips" id="modeChips"></div>
+      <div id="modeGuide" style="display:none"></div>
+    </section>
+
     <section class="panel" id="camCtlPanel" style="display:none">
       <h2>摄像头控制</h2>
       <p class="sub">以下控制取决于手机硬件能力，不支持时自动隐藏。摄像头开启后生效。</p>
@@ -675,7 +698,7 @@
     </p>
   </details>
 
-  <footer>Z30 构图取景器 PRO v4.6 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
+  <footer>Z30 构图取景器 PRO v4.7 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
 </div>
 <script>
 (function(){
@@ -699,6 +722,7 @@ function save(){
     localStorage.setItem(STORE_KEY, JSON.stringify({
       ratio: currentRatio.key, active: active, opacity: +$('opacity').value,
       gcolor: gcolor, crop: currentCrop, topic: currentTopic, focal: currentFocal,
+      mode: currentMode, preOp: preModeOpacity,
       checklist: checkState, lessons: lessonsDone, ideas: ideasDone,
       scene: currentScene, sim: { k: simSceneKey, ap: sim.ap, sh: sim.sh, iso: sim.iso },
       ssF: ssF,
@@ -1142,7 +1166,11 @@ var sceneParams = [
   { key:'moon', name:'拍月亮（创意）', mode:'M 全手动', ap:'f/8', sh:'1/125 ~ 1/250s', iso:'ISO 100 ~ 200', ec:'0',
     tips:['50mm 端月亮仍很小，适合「小月亮大场景」构图','对焦无限远（拉到最近再回一点）','月亮很亮，别被夜空骗成 30s 长曝'] },
   { key:'dim', name:'室内暗光', mode:'A 光圈优先', ap:'f/1.4（35mm 定焦）/ f/3.5（套机头最大）', sh:'≥1/60s', iso:'AUTO（上限 6400）', ec:'0',
-    tips:['定焦 f/1.4 在室内基本告别高 ISO；套机头则先挪到窗边用自然光','Z30 暗光对焦能力强，放心拍','防抖靠 VR + 双肘夹紧'] }
+    tips:['定焦 f/1.4 在室内基本告别高 ISO；套机头则先挪到窗边用自然光','Z30 暗光对焦能力强，放心拍','防抖靠 VR + 双肘夹紧'] },
+  { key:'mtg', name:'正式会议', mode:'A 光圈优先', ap:'f/2 ~ f/4（35mm 定焦）/ f/4.5 ~ f/5.6（套机头）', sh:'1/125 ~ 1/160s', iso:'AUTO（上限 3200）', ec:'0；对投影幕/白板 -0.3 ~ -0.7',
+    tips:['主讲人半身：35mm 定焦 f/2 虚化背景，面部清晰、后排不抢镜','全场记录：套机头 16-24mm 端收小光圈，横幅与主席台完整入画','投影屏亮、人脸暗：对脸测光，宁让屏幕略过也要保人脸','快门不低于 1/125s：中长焦段手持的安全底线[4][5]'] },
+  { key:'lsm', name:'日常风景', mode:'A 光圈优先', ap:'f/5.6 ~ f/11', sh:'1/250s 白天 / 1/60s 黄金时刻', iso:'ISO 100 ~ 400', ec:'+0 ~ +0.3（顺光）',
+    tips:['f/8 前后景都清晰；光线不足先放慢快门，ISO 尽量压在 100[4]','黄金时刻（本页顶部「光线」条可查）白平衡偏暖，自然色更浓郁','天空云层丰富就给 2/3，平淡无云就压到 1/3','前景找树、栏杆、道路作引导线，空间层次立刻出来[4]'] }
 ];
 var sceneByTopicMap = { portrait:'sp', landscape:'ls', street:'st', food:'food', vlog:'sp', pet:'pet', lowlight:'nightH' };
 var currentScene = saved.scene || 'sp';
@@ -1168,16 +1196,24 @@ sceneParams.forEach(function(sc){
   b.addEventListener('click', function(){ renderScene(sc.key); });
   $('sceneChips').appendChild(b);
 });
+function isoText(v){
+  /* 场景字段的 ISO 值部分自带前缀，避免拼出「ISO ISO 100」 */
+  return (/^ISO/i.test(v) ? v : 'ISO ' + v);
+}
+function modeSceneKey(){
+  /* 拍摄模式优先于题材：会议/风景模式强制使用自己的参数预设 */
+  return (currentMode && currentMode !== 'free' && sceneByModeMap[currentMode]) || sceneByTopicMap[currentTopic];
+}
 function updateCamParams(){
-  var sc = sceneParams.filter(function(x){ return x.key === sceneByTopicMap[currentTopic]; })[0];
+  var sc = sceneParams.filter(function(x){ return x.key === modeSceneKey(); })[0];
   if($('cpbScene')) $('cpbScene').innerHTML = '📷 <b>' + sc.name + '</b>推荐：' + sc.mode + ' · ' + sc.ap
-    + ' · ' + sc.sh + ' · ISO ' + sc.iso + '（点看详情）';
+    + ' · ' + sc.sh + ' · ' + isoText(sc.iso) + '（点看详情）';
   if($('cpbLight')) $('cpbLight').innerHTML = '🌅 光线：' + (sunInfo
     ? sunInfo.short + (sunInfo.pm !== null ? ' · 今日黄昏黄金时刻 ' + fmtH(sunInfo.pm) : '')
     : '计算中…') + '（点看详情）';
 }
 $('cpbScene').addEventListener('click', function(){
-  renderScene(sceneByTopicMap[currentTopic]);
+  renderScene(modeSceneKey());
   var p = $('sceneChips').closest('.panel');
   if(p) p.scrollIntoView({ behavior:'smooth' });
 });
@@ -1185,6 +1221,141 @@ $('cpbLight').addEventListener('click', function(){
   var p = $('sunTimeline').closest('.panel');
   if(p) p.scrollIntoView({ behavior:'smooth' });
 });
+/* ================= 拍摄模式（自由 / 正式会议 / 日常风景） ================= */
+var sceneByModeMap = { meeting:'mtg', landscape:'lsm' };
+var currentMode = saved.mode || 'free';
+var preModeOpacity = (typeof saved.preOp === 'number' ? saved.preOp : 70);
+
+var shootModes = [
+  { key:'free', name:'自由拍摄' },
+  { key:'meeting', name:'正式会议',
+    badge:'会议', guides:['thirds','portrait'], opacity:45, clean:true, scene:'mtg',
+    intro:'低干扰布置：参考线自动降为半透明，监看叠层、边缘框、裁切框自动关闭，只留九宫格与上三分线辅助构图，拍完即走。',
+    fig: '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect width="300" height="200" fill="#101623"/>'
+      /* 顶部横幅 */
+      + '<rect x="72" y="18" width="156" height="17" rx="3" fill="#a33434"/>'
+      + '<rect x="82" y="24" width="70" height="4.5" rx="2" fill="#e8c88a"/>'
+      + '<rect x="82" y="25.5" width="0" height="0" fill="none"/>'
+      + '<rect x="158" y="24" width="60" height="4.5" rx="2" fill="#e8c88a" opacity=".8"/>'
+      /* 九宫格参考线 */
+      + '<g stroke="#f6a821" stroke-width="1.2" opacity=".55">'
+      + '<line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/>'
+      + '<line x1="0" y1="66.7" x2="300" y2="66.7"/><line x1="0" y1="133.3" x2="300" y2="133.3"/>'
+      + '</g>'
+      /* 上三分线加亮（人物/面部基准） */
+      + '<line x1="0" y1="66.7" x2="300" y2="66.7" stroke="#f6a821" stroke-width="2" opacity=".95"/>'
+      /* 人物 + 讲台 */
+      + '<circle cx="103" cy="74" r="9" fill="#39424e"/>'
+      + '<path d="M91 90 L115 90 L117 132 L89 132 Z" fill="#39424e"/>'
+      + '<path d="M80 132 L126 132 L132 156 L74 156 Z" fill="#2a323c"/>'
+      /* 面部交点强调 */
+      + '<circle cx="100" cy="66.7" r="11" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 2.5" opacity=".9"/>'
+      /* 标注（深色描边底衬，压在任何元素上都可读） */
+      + '<g font-size="9.5" fill="#93a0b4" stroke="#0d1420" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'
+      + '<text x="234" y="12" text-anchor="middle">横幅完整入画</text>'
+      + '<line x1="234" y1="14" x2="230" y2="18" stroke="#93a0b4" stroke-width=".8"/>'
+      + '<text x="103" y="176" text-anchor="middle">面部靠近上三分交点</text>'
+      + '<text x="220" y="122" text-anchor="middle">讲台压下 1/3</text>'
+      + '</g></svg>',
+    cap:'图示：横幅完整入画 · 面部靠近上三分交点 · 讲台落在下三分之一',
+    advice:[
+      ['主体放置','主讲人与讲台压住上三分线，面部贴近九宫格交点；拍全场记录时让主席台完整落在中格，横幅置顶、左右不切字。'],
+      ['留白','人物头顶留 5–10% 呼吸空间；视线朝向的一侧多留空白；画面下缘别让前排听众的头贴边抢镜。'],
+      ['背景处理','35mm 定焦开 f/2 虚化后排与杂物；投影幕、白板是全场最亮面，减 0.3–0.7EV 防死白；避开 LED 大屏的高光反射角度。']
+    ]},
+  { key:'landscape', name:'日常风景',
+    badge:'风景', guides:['thirds','landscape'], opacity:70, scene:'lsm',
+    intro:'地平线构图布置：九宫格 + 下三分地平线参考线；参数按白天户外预设，黄金时刻记得抬 ISO、白平衡偏暖。',
+    fig: '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">'
+      + '<defs><linearGradient id="mgSky" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="#2c4a7c"/><stop offset=".62" stop-color="#7c8db0"/><stop offset="1" stop-color="#e8b06a"/></linearGradient></defs>'
+      + '<rect width="300" height="134" fill="url(#mgSky)"/>'
+      /* 远山 */
+      + '<path d="M0 134 L54 84 L120 134 Z" fill="#3d4a5e"/>'
+      + '<path d="M86 134 L168 70 L252 134 Z" fill="#2e3a4c"/>'
+      /* 地面 */
+      + '<rect y="133.3" width="300" height="67" fill="#28402c"/>'
+      /* 前景引导线（道路） */
+      + '<path d="M96 200 L132 200 L176 138 L156 138 Z" fill="#4a5a50" opacity=".85"/>'
+      /* 主体树在交点 */
+      + '<rect x="224" y="108" width="4" height="26" rx="1.2" fill="#5b4632"/>'
+      + '<circle cx="226" cy="99" r="13" fill="#35592f"/><circle cx="218" cy="106" r="8" fill="#2e4f2a"/><circle cx="234" cy="104" r="7" fill="#3f6638"/>'
+      /* 九宫格 + 下三分地平线加粗 */
+      + '<g stroke="#f6a821" stroke-width="1.2" opacity=".55">'
+      + '<line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/>'
+      + '<line x1="0" y1="66.7" x2="300" y2="66.7"/><line x1="0" y1="133.3" x2="300" y2="133.3"/>'
+      + '</g>'
+      + '<line x1="0" y1="133.3" x2="300" y2="133.3" stroke="#f6a821" stroke-width="2" opacity=".95"/>'
+      /* 交点强调 */
+      + '<circle cx="200" cy="133.3" r="11" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 2.5" opacity=".9"/>'
+      /* 标注（深色描边底衬，压在山体/地面上也可读） */
+      + '<g font-size="9.5" fill="#d7dee8" stroke="#0d1420" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'
+      + '<text x="46" y="60">天空 1/3</text>'
+      + '<text x="40" y="182">前景引导线</text>'
+      + '<text x="150" y="126" text-anchor="end">地平线压下 1/3</text>'
+      + '<text x="228" y="182" text-anchor="middle">主体落在交点</text>'
+      + '</g></svg>',
+    cap:'图示：地平线压下 1/3 · 主体树落在右下交点 · 前景道路引导视线',
+    advice:[
+      ['主体放置','地平线压在上或下三分线，忌正中二分；主体（树、塔、山头）落在九宫格交点上，比居中更活。'],
+      ['留白','天空云层出彩就给 2/3，平淡无云压到 1/3；主体朝向与光源一侧留出空白，画面不闷。'],
+      ['背景处理','搭「前景—中景—远景」三层增加空间层次；用道路、栏杆、河流作引导线；顺光拍自然色彩，逆光减 1–2EV 拍剪影。']
+    ]}
+];
+
+function applyMode(key, user){
+  var prev = currentMode;
+  currentMode = key;
+  var m = shootModes.filter(function(x){ return x.key === key; })[0];
+  Array.prototype.forEach.call($('modeChips').children, function(c){
+    c.classList.toggle('on', c.dataset.key === key);
+  });
+  var badge = $('modeBadge');
+  if(m && m.badge){ badge.textContent = m.badge; badge.style.display = 'block'; }
+  else { badge.style.display = 'none'; }
+  var g = $('modeGuide');
+  if(key === 'free'){
+    g.style.display = 'none'; g.innerHTML = '';
+    if(user){ $('opacity').value = preModeOpacity; drawAllOverlays(); }
+  } else {
+    g.style.display = 'block';
+    var sc = sceneParams.filter(function(x){ return x.key === (m.scene || sceneByModeMap[key]); })[0];
+    g.innerHTML = '<div class="mg-grid">'
+      + '<div class="mg-fig">' + m.fig + '<p class="mg-cap">' + m.cap + '</p></div>'
+      + '<div class="mg-advice">'
+      + m.advice.map(function(a){ return '<h4>' + a[0] + '</h4><p>' + a[1] + '</p>'; }).join('')
+      + '<div class="mg-params"><b>默认参数预设（' + sc.name + '）</b><br>'
+      + sc.mode + ' · 光圈 ' + sc.ap + '<br>快门 ' + sc.sh + ' · ' + isoText(sc.iso) + ' · 曝光补偿 ' + sc.ec
+      + '</div><p class="mg-note">' + m.intro + '</p></div></div>';
+    if(user){
+      if(prev === 'free') preModeOpacity = +$('opacity').value;
+      allGuides.forEach(function(x){ active[x.key] = m.guides.indexOf(x.key) >= 0; });
+      renderGuideChips();
+      $('opacity').value = m.opacity;
+      currentCrop = 'none'; renderCropChips(); drawCrop();
+      if(m.clean){
+        stage.classList.remove('edge-on'); $('btnEdge').classList.remove('on');
+        if(monIsOn()){
+          monState = { hist:false, wave:false, peak:false, zebra:false, falseC:false };
+          renderMonChips();
+        }
+        monStart();
+      }
+      drawAllOverlays();
+    }
+    renderScene(m.scene || sceneByModeMap[key]);
+  }
+  updateCamParams();
+  save();
+}
+shootModes.forEach(function(md){
+  var b = document.createElement('button');
+  b.className = 'chip'; b.dataset.key = md.key; b.textContent = md.name;
+  b.addEventListener('click', function(){ applyMode(md.key, true); });
+  $('modeChips').appendChild(b);
+});
+
 renderScene(currentScene);
 updateCamParams();
 
@@ -2914,6 +3085,8 @@ if(currentFocal){
     + 'mm）取景示意，再点一次该档位可取消。';
 }
 window.addEventListener('resize', drawAllOverlays);
+/* 启动时恢复上次拍摄模式（参考线与浓度已随 saved 恢复，此处仅同步界面） */
+applyMode(currentMode, false);
 /* PWA：http(s) 环境下注册离线缓存（本地 file:// 打开时自动跳过） */
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register('sw.js').catch(function(){});
