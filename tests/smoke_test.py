@@ -263,11 +263,15 @@ try {
   tCx.fillStyle = tG; tCx.fillRect(0,0,320,180);
   tCx.fillStyle = '#ffffff'; tCx.fillRect(150, 55, 20, 70);   /* 中央硬边白块：触发峰值对焦 */
   var pEl = $('photo');
+  var k2Done = false;                        /* K2 完成标记：后续会改动 photo.src 的测试须等它结束 */
   pEl.src = tCv.toDataURL('image/png');
   function monRegWait(){
     if(!(pEl.complete && pEl.naturalWidth)){ setTimeout(monRegWait, 40); return; }
     try {
       $('stage').classList.add('has-photo');
+      /* 本段异步完成时，前面同步执行的模式段已改掉共享的监看状态；此处显式重建自身前置状态 */
+      monState = { hist:false, wave:true, peak:true, zebra:false, falseC:false };
+      monIdle = 0;
       monRunning = true; monLast = 0; monLoop(600);
       T('监看回归：采样缓冲随画面比例变形（16:9→160×90）', monSamp.width === 160 && monSamp.height === 90, monSamp.width + '×' + monSamp.height);
       /* stage 默认 3:2，内容 16:9 → 左右 letterbox：边缘叠层应为透明，画面区应有峰值内容 */
@@ -300,6 +304,13 @@ try {
         pre2.textContent = 'SUMMARY | total=' + (rows.length + 1) + ' fails=' + f2.length + '\n' + rows.join('\n');
       }
     } catch(e){ R.push('JSERR | 监看回归 | ' + e.message); }
+    k2Done = true;
+    /* 无论成败都刷新汇总：否则异步段推入的 FAIL/JSERR 不会出现在最终输出里 */
+    var preK = $('__r');
+    if(preK){
+      var rowsK = R.slice(1), fK = rowsK.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
+      preK.textContent = 'SUMMARY | total=' + (rowsK.length + 1) + ' fails=' + fK.length + '\n' + rowsK.join('\n');
+    }
   }
   setTimeout(monRegWait, 40);
 
@@ -382,26 +393,52 @@ try {
   /* M6 水平仪权限请求带 catch 兜底（静态检查） */
   T('稳定：水平仪权限请求有异常兜底', /requestPermission\(\)\.then[\s\S]{0,200}?\.catch/.test(document.documentElement.innerHTML));
 
-  /* M7 损坏图片走真实 change 流程：解码失败后回退空态并提示（异步） */
+  /* M7 损坏图片走真实 change 流程：解码失败后回退空态并提示（异步；须等 K2 结束，否则会替换它正在等待的 photo.src） */
   try {
-    var dtBad = new DataTransfer();
-    dtBad.items.add(new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00])], 'bad.png', { type: 'image/png' }));
-    $('fileInput').files = dtBad.files;
-    $('fileInput').dispatchEvent(new Event('change', { bubbles: true }));
-    var mTries = 0;
-    function mBadWait(){
-      if(stage.classList.contains('has-photo') && mTries < 100){ mTries++; setTimeout(mBadWait, 40); return; }
-      T('稳定：损坏照片解码失败回退空态并提示', !stage.classList.contains('has-media') && !stage.classList.contains('has-photo')
-        && note.textContent.indexOf('无法解码') >= 0, note.textContent.slice(0, 40) + ' tries=' + mTries);
-      setNote('');
+    var m7WaitK = 0;
+    function m7Start(){
+      if(!k2Done && m7WaitK < 150){ m7WaitK++; setTimeout(m7Start, 40); return; }
+      if(!k2Done){ R.push('FAIL | 稳定：等待 K2 超时，损坏照片测试未执行 | waits=' + m7WaitK); m7Report(); return; }
+      var dtBad = new DataTransfer();
+      dtBad.items.add(new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00])], 'bad.png', { type: 'image/png' }));
+      $('fileInput').files = dtBad.files;
+      $('fileInput').dispatchEvent(new Event('change', { bubbles: true }));
+      var mTries = 0;
+      (function mBadWait(){
+        if(stage.classList.contains('has-photo') && mTries < 100){ mTries++; setTimeout(mBadWait, 40); return; }
+        T('稳定：损坏照片解码失败回退空态并提示', !stage.classList.contains('has-media') && !stage.classList.contains('has-photo')
+          && note.textContent.indexOf('无法解码') >= 0, note.textContent.slice(0, 40) + ' tries=' + mTries);
+        setNote('');
+        m7Report();
+      })();
+    }
+    function m7Report(){
       var preR = $('__r');
       if(preR){
         var rowsR = R.slice(1), fR = rowsR.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
         preR.textContent = 'SUMMARY | total=' + (rowsR.length + 1) + ' fails=' + fR.length + '\n' + rowsR.join('\n');
       }
     }
-    setTimeout(mBadWait, 40);
+    setTimeout(m7Start, 40);
   } catch(e){ R.push('JSERR | 稳定：损坏照片回退 | ' + e.message); }
+
+  /* M8 监看开着但无画面源：空转约 3 秒（25 个采样周期）后循环自停且不再续帧，monStart 可重新唤醒
+     无头环境 rAF 不触发，故同步推进 monLoop 模拟帧 */
+  try {
+    var monSaved3 = monState;
+    monState = { hist:false, wave:true, peak:false, zebra:false, falseC:false };
+    renderMonChips();
+    monRunning = true; monLast = 0; monIdle = 0;
+    var m8Frames = 0, m8Ts = 0;
+    while(monRunning && m8Frames < 60){ m8Frames++; m8Ts += 120; monLoop(m8Ts); }
+    var m8Stopped = !monRunning && m8Frames === 26;
+    monStart();                                /* 唤醒后应重新在跑 */
+    var m8Woke = monRunning;
+    monRunning = false;                        /* 收尾：停循环、还原监看状态 */
+    monState = monSaved3; renderMonChips(); monStart();
+    T('稳定：监看无源时空转 25 个周期后自停', m8Stopped, 'frames=' + m8Frames + ' running=' + monRunning);
+    T('稳定：自停后 monStart 可唤醒', m8Woke);
+  } catch(e){ R.push('JSERR | 稳定：监听空转自停 | ' + e.message); }
 
   var fails = R.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
   R.unshift('SUMMARY | total=' + R.length + ' fails=' + fails.length);
@@ -424,3 +461,20 @@ html = out.stdout.decode('utf-8', 'replace')
 m = re.search(r'<pre id="__r">(.*?)</pre>', html, re.S)
 print('==== TEST RESULTS ====')
 print(m.group(1) if m else 'NO RESULT BLOCK; dom len=%d; stderr=%s' % (len(html), out.stderr.decode('utf-8','replace')[-600:]))
+
+# 异步段完整性校验：汇总数字可能掩盖未执行的异步测试（汇总在其完成前已写出）
+# 此处核对关键行确实存在，缺失即判定失败并以非零码退出
+text = m.group(1) if m else ''
+REQUIRED = [
+  '监看回归：采样缓冲随画面比例变形',
+  '监看回归：叠层 contain 对齐',
+  '监看回归：RGB 波形随画面亮度起伏',
+  '稳定：损坏照片解码失败回退空态并提示',
+]
+missing = [x for x in REQUIRED if x not in text]
+if not text.startswith('SUMMARY') or missing:
+    print('HARNESS-INCOMPLETE | 异步测试行缺失或汇总未刷新 | ' + '; '.join(missing))
+    sys.exit(1)
+if not re.search(r'^SUMMARY \| total=\d+ fails=0\r?$', text, re.M):
+    sys.exit(1)
+sys.exit(0)

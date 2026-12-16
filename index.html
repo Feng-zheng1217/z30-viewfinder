@@ -698,7 +698,7 @@
     </p>
   </details>
 
-  <footer>Z30 构图取景器 PRO v4.7.1 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
+  <footer>Z30 构图取景器 PRO v4.7.2 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
 </div>
 <script>
 (function(){
@@ -2747,7 +2747,7 @@ $('evTable').innerHTML = '<tr><th>光线条件</th><th>EV</th><th>参考参数</
 /* ================= 融合：实时监看工具（ZENCHE 思路 [8]） ================= */
 var monState = (saved.mon && typeof saved.mon === 'object') ? saved.mon :
   { hist:true, wave:false, peak:false, zebra:false, falseC:false };
-var monRunning = false, monLast = 0, monSamp = null, monSctx = null, monOverlay = null, monOctx = null;
+var monRunning = false, monLast = 0, monIdle = 0, monSamp = null, monSctx = null, monOverlay = null, monOctx = null;
 var monNames = [['hist','直方图'],['wave','RGB 波形'],['peak','峰值对焦'],['zebra','斑马纹'],['falseC','假色']];
 function monIsOn(){ return monNames.some(function(x){ return !!monState[x[0]]; }); }
 function renderMonChips(){
@@ -2770,6 +2770,7 @@ function monSource(){
   return (v && v.readyState >= 2 && v.videoWidth) ? v : null;
 }
 function monStart(){
+  monIdle = 0;
   if(monIsOn() && !monRunning){ monRunning = true; requestAnimationFrame(monLoop); }
   if(!monIsOn()){
     monRunning = false;
@@ -2803,10 +2804,14 @@ function monFalseColor(l){
 }
 function monLoop(ts){
   if(!monRunning || !monIsOn()){ monRunning = false; return; }
-  requestAnimationFrame(monLoop);
-  if(ts - monLast < 110) return;
+  if(ts - monLast < 110){ requestAnimationFrame(monLoop); return; }
   monLast = ts;
   var src = monSource();
+  if(!src){
+    /* 无画面源（摄像头未开/已关、照片未载入）：空转约 3 秒后停循环；停时不再续帧，避免残留回调与 monStart() 重启的循环并行；源就绪时由 monStart() 重新唤醒 */
+    if(++monIdle > 25){ monRunning = false; monIdle = 0; return; }
+  } else { monIdle = 0; }
+  requestAnimationFrame(monLoop);
   if(!src) return;
   var cw = src.videoWidth || src.naturalWidth, ch = src.videoHeight || src.naturalHeight;
   if(!cw || !ch) return;
