@@ -338,6 +338,71 @@ try {
   T('模式：持久化 mode=meeting 与 preOp', stM2.mode === 'meeting' && stM2.preOp === opSaved2, JSON.stringify({m: stM2.mode, p: stM2.preOp}));
   clickMode('free');
 
+  /* M 稳定性回归：摄像头生命周期 / 照片载入失败 / 输入清空 */
+  function fakeStream(){
+    return { getTracks: function(){ return [{ stop: function(){} }]; },
+             getVideoTracks: function(){ return [{ stop: function(){}, getCapabilities: function(){ return {}; }, getSettings: function(){ return {}; }, applyConstraints: function(){ return Promise.resolve(); } }]; } };
+  }
+  /* M1 stopCamera 全量清理（流、残影、状态类、按钮文字、监看画布） */
+  stream = fakeStream();
+  var srcSets = [];
+  Object.defineProperty(cam, 'srcObject', { configurable: true, get: function(){ return null; }, set: function(v){ srcSets.push(v); } });
+  stage.classList.add('has-media');
+  $('monCanvas').getContext('2d').fillRect(0, 0, $('monCanvas').width, $('monCanvas').height);
+  stopCamera();
+  T('稳定：stopCamera 关流并清残影', stream === null && srcSets.length === 1 && srcSets[0] === null);
+  T('稳定：stopCamera 回到空态并复位按钮', !stage.classList.contains('has-media') && $('btnCam').textContent === '开启摄像头');
+  var monClr = $('monCanvas').getContext('2d').getImageData(0, 0, $('monCanvas').width, $('monCanvas').height).data;
+  var monLeft = 0;
+  for(var mi = 3; mi < monClr.length; mi += 4) if(monClr[mi] !== 0) monLeft++;
+  T('稳定：stopCamera 清监看叠层', monLeft === 0, 'px=' + monLeft);
+  /* M2 btnCam 开关切换 */
+  stream = fakeStream();
+  clickEl($('btnCam'));
+  T('稳定：btnCam 开启状态下点击即关闭', stream === null && note.textContent.indexOf('已关闭') >= 0, note.textContent.slice(0, 40));
+  /* M3 离开取景 Tab 自动关摄像头 */
+  stream = fakeStream();
+  var learnBtn = Array.prototype.filter.call(document.querySelectorAll('.tabbar button'), function(b){ return b.dataset.tab === 'tab-learn'; })[0];
+  clickEl(learnBtn);
+  T('稳定：切出取景页自动关摄像头', stream === null && note.textContent.indexOf('自动关闭') >= 0);
+  gotoTab('tab-cam');
+  setNote('');
+  T('稳定：回到取景页 Tab 正常', document.getElementById('tab-cam').classList.contains('active'));
+  /* M4 非图片文件选择被拦截（同步路径） */
+  try {
+    var dt = new DataTransfer();
+    dt.items.add(new File(['x'], 'a.txt', { type: 'text/plain' }));
+    $('fileInput').files = dt.files;
+    $('fileInput').dispatchEvent(new Event('change', { bubbles: true }));
+    T('稳定：非图片文件被拦截并提示', note.textContent.indexOf('不是图片') >= 0 && !stage.classList.contains('has-media'), note.textContent.slice(0, 40));
+  } catch(e){ R.push('JSERR | 稳定：非图片拦截 | ' + e.message); }
+  setNote('');
+  /* M5 选择照片后 input 值已清空 */
+  T('稳定：选择后 input 值已清空', $('fileInput').value === '', 'val="' + $('fileInput').value + '"');
+  /* M6 水平仪权限请求带 catch 兜底（静态检查） */
+  T('稳定：水平仪权限请求有异常兜底', /requestPermission\(\)\.then[\s\S]{0,200}?\.catch/.test(document.documentElement.innerHTML));
+
+  /* M7 损坏图片走真实 change 流程：解码失败后回退空态并提示（异步） */
+  try {
+    var dtBad = new DataTransfer();
+    dtBad.items.add(new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00])], 'bad.png', { type: 'image/png' }));
+    $('fileInput').files = dtBad.files;
+    $('fileInput').dispatchEvent(new Event('change', { bubbles: true }));
+    var mTries = 0;
+    function mBadWait(){
+      if(stage.classList.contains('has-photo') && mTries < 100){ mTries++; setTimeout(mBadWait, 40); return; }
+      T('稳定：损坏照片解码失败回退空态并提示', !stage.classList.contains('has-media') && !stage.classList.contains('has-photo')
+        && note.textContent.indexOf('无法解码') >= 0, note.textContent.slice(0, 40) + ' tries=' + mTries);
+      setNote('');
+      var preR = $('__r');
+      if(preR){
+        var rowsR = R.slice(1), fR = rowsR.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
+        preR.textContent = 'SUMMARY | total=' + (rowsR.length + 1) + ' fails=' + fR.length + '\n' + rowsR.join('\n');
+      }
+    }
+    setTimeout(mBadWait, 40);
+  } catch(e){ R.push('JSERR | 稳定：损坏照片回退 | ' + e.message); }
+
   var fails = R.filter(function(x){ return /^(FAIL|JSERR)/.test(x); });
   R.unshift('SUMMARY | total=' + R.length + ' fails=' + fails.length);
   var pre = document.createElement('pre'); pre.id = '__r'; pre.textContent = R.join('\n'); document.body.appendChild(pre);

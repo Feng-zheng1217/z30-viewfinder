@@ -698,7 +698,7 @@
     </p>
   </details>
 
-  <footer>Z30 构图取景器 PRO v4.7 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
+  <footer>Z30 构图取景器 PRO v4.7.1 · 单文件离线工具 · 取景/学习/工具/玩练四合一</footer>
 </div>
 <script>
 (function(){
@@ -734,12 +734,19 @@ function save(){
 
 /* ================= Tab 切换 ================= */
 var tabBtns = document.querySelectorAll('.tabbar button');
+/* 离开取景页时自动关闭摄像头：省电、隐私指示灯不再常亮（stopCamera 为函数声明，已提升） */
+function camAutoOff(){
+  if(!stream) return;
+  stopCamera();
+  setNote('已切出取景页，摄像头自动关闭；回到取景页点「开启摄像头」即可。');
+}
 tabBtns.forEach(function(b){
   b.addEventListener('click', function(){
     tabBtns.forEach(function(x){ x.classList.toggle('on', x === b); });
     document.querySelectorAll('.tab').forEach(function(t){
       t.classList.toggle('active', t.id === b.dataset.tab);
     });
+    if(b.dataset.tab !== 'tab-cam') camAutoOff();
     window.scrollTo(0,0);
   });
 });
@@ -748,6 +755,7 @@ function gotoTab(id){
   document.querySelectorAll('.tab').forEach(function(t){
     t.classList.toggle('active', t.id === id);
   });
+  if(id !== 'tab-cam') camAutoOff();
   window.scrollTo(0,0);
 }
 
@@ -1407,10 +1415,20 @@ function stopCamera(){
     stream = null;
   }
   resetTorch();
+  var v = $('cam');
+  if(v) v.srcObject = null;                 /* 清掉最后一帧残影，回到空态引导页 */
+  stage.classList.remove('has-media','has-photo');
+  $('btnCam').textContent = '开启摄像头';
   var lb = $('btnLens');
   if(lb) lb.style.display = 'none';
   var p = $('camCtlPanel');
   if(p) p.style.display = 'none';
+  /* 源已断：清掉监看叠层与读数，避免残留上一帧的斑马/假色盖在空态引导页上 */
+  var mc = $('monCanvas');
+  if(mc) mc.getContext('2d').clearRect(0,0,mc.width,mc.height);
+  var sc2 = $('scopeCanvas');
+  if(sc2) sc2.getContext('2d').clearRect(0,0,320,96);
+  ['monOver','monUnder','monMean'].forEach(function(id){ var el = $(id); if(el) el.textContent = '—'; });
 }
 var camFacing = 'environment';
 function camDiagnose(err){
@@ -1446,11 +1464,22 @@ function startCamera(facing){
       lb.textContent = (camFacing === 'environment' ? '🔄 切换前置' : '🔄 切换后置');
     }
     setupCamControls();
+    monStart();                               /* 画面就绪：若监看开着则确保循环在跑 */
   }).catch(function(err){
     setNote(camDiagnose(err));
   });
 }
-$('btnCam').addEventListener('click', function(){ startCamera(); });
+$('btnCam').addEventListener('click', function(){
+  if(stream){ stopCamera(); setNote('摄像头已关闭。需要时再点「开启摄像头」。'); return; }
+  startCamera();
+});
+/* 应用切后台时自动关闭摄像头：省电、隐私指示灯不再常亮 */
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden && stream){
+    stopCamera();
+    setNote('切到后台时已自动关闭摄像头，回到应用后可重新开启。');
+  }
+});
 $('btnLens').addEventListener('click', function(){
   if(!stream){ setNote('先开启摄像头，再切换前后镜头。'); return; }
   camFacing = camFacing === 'environment' ? 'user' : 'environment';
@@ -1502,10 +1531,25 @@ function setupCamControls(){
 }
 $('fileInput').addEventListener('change', function(e){
   var f = e.target.files && e.target.files[0];
+  e.target.value = '';                        /* 清空选择：否则同一文件第二次选不触发 change */
   if(!f) return;
+  if(f.type && f.type.indexOf('image/') !== 0){
+    setNote('选中的不是图片文件（' + f.type + '），请选 JPG/PNG/WebP 等照片。');
+    return;
+  }
   stopCamera();
   if(photoUrl) URL.revokeObjectURL(photoUrl);
   photoUrl = URL.createObjectURL(f);
+  photo.onload = function(){
+    drawAllOverlays();                        /* 画面比例可能随照片变化，参考线按新尺寸重绘 */
+    monStart();
+  };
+  photo.onerror = function(){
+    stage.classList.remove('has-media','has-photo');
+    photo.removeAttribute('src');
+    if(photoUrl){ URL.revokeObjectURL(photoUrl); photoUrl = null; }
+    setNote('这张照片无法解码，可能已损坏或格式不受支持，换一张试试。');
+  };
   photo.src = photoUrl;
   stage.classList.remove('has-media');
   stage.classList.add('has-media','has-photo');
@@ -1611,6 +1655,8 @@ $('btnLevel').addEventListener('click', function(){
     DOE.requestPermission().then(function(res){
       if(res === 'granted') enable();
       else setNote('未获得动作传感器权限，水平仪不可用。参考线功能不受影响。');
+    }).catch(function(){
+      setNote('无法请求动作传感器权限（可能在权限弹窗中选了拒绝），水平仪不可用。参考线功能不受影响。');
     });
   } else if(DOE){ enable(); }
   else { setNote('此设备不提供方向传感器，水平仪不可用。'); }
@@ -3053,7 +3099,13 @@ function toneDrawSplit(){
 }
 $('toneSplit').addEventListener('input', toneDrawSplit);
 $('toneFile').addEventListener('change', function(e){
-  var f=e.target.files && e.target.files[0]; if(!f) return;
+  var f=e.target.files && e.target.files[0];
+  e.target.value='';                          /* 同一文件二次选择也能触发 */
+  if(!f) return;
+  if(f.type && f.type.indexOf('image/') !== 0){
+    setNote('选中的不是图片文件（' + f.type + '），请选 JPG/PNG/WebP 等照片');
+    return;
+  }
   var url=URL.createObjectURL(f);
   var im=new Image();
   im.onload=function(){ toneImg=im; URL.revokeObjectURL(url); toneDrawSplit(); setNote('照片已载入，拖动滑杆对比前后影调'); };
